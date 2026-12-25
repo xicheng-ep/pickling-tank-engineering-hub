@@ -1,61 +1,55 @@
-<div class="hero-stage">
-  <section class="cinema-hero" aria-labelledby="home-hero-title">
-    <div class="container">
-      <div class="hero-split">
-        <div class="hero-copy">
-          <span class="hero-kicker">XICHENG EP TANK ENGINEERING · DVS 2205</span>
-          <h1 id="home-hero-title">{{HERO_TITLE}}</h1>
-          <div class="hero-glass-summary" aria-label="Direct tank engineering summary">
-            <p class="hero-direct-text">{{DIRECT_ANSWER_TEXT}}</p>
-          </div>
-          <div class="hero-cta-row">
-            <a class="btn btn-amber" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open 2-Mode Tank Calculator</a>
-            <a class="btn btn-ghost-light" href="{{BASE_PATH}}/standards/#matrix-heading">View DVS 2205 Matrix</a>
-          </div>
-          <span class="sr-only">{{HERO_EYEBROW}} — {{HERO_SUBTITLE}} · Canonical: {{CANONICAL_URL}}</span>
+<section class="editorial-hero" aria-labelledby="home-hero-title">
+  <div class="container">
+    <div class="hero-split">
+      <div class="hero-copy">
+        <span class="section-kicker">XICHENG EP LTD · Tank Engineering Standards</span>
+        <h1 id="home-hero-title">{{HERO_TITLE}}</h1>
+        <p class="hero-direct-text">{{DIRECT_ANSWER_TEXT}}</p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open 2-Mode Tank Calculator</a>
+          <a class="btn btn-outline" href="{{BASE_PATH}}/standards/#matrix-heading">View DVS 2205 Matrix</a>
         </div>
-
-        <figure class="hero-proof-card">
-          <div class="hero-proof-media">
-            <img src="{{BASE_PATH}}/assets/media/fat-hydrostatic-leak-test-yard.webp" alt="Engineers conducting outdoor 24-hour hydrostatic water-fill Factory Acceptance Testing and L/300 wall deflection verification on multi-cell PP-H industrial pickling tanks" width="1280" height="960" decoding="async">
-            <span class="cinema-tag hero-proof-tag">25 KV SPARK · 24H HYDROSTATIC FAT</span>
-            <div class="cinema-scrim" aria-hidden="true"></div>
-          </div>
-          <figcaption class="hero-proof-caption">
-            <strong>Full-Depth Hydrostatic Proof Test &amp; 25 kV Weld QA</strong>
-            <span>Every PP-H / PVDF pickling tank verified to DVS 2205-5 deflection &le; L/300 before 40HQ dispatch</span>
-          </figcaption>
-        </figure>
+        <span class="sr-only">{{HERO_EYEBROW}} — {{HERO_SUBTITLE}} · Canonical: {{CANONICAL_URL}}</span>
       </div>
-    </div>
-  </section>
 
-  <section class="hero-kpi-band" aria-label="Registry quantitative coverage">
-    <div class="container">
-      {{STATS_SUMMARY_HTML}}
+      <figure class="hero-figure">
+        <div class="photo-frame">
+          <img src="{{BASE_PATH}}/assets/media/fat-hydrostatic-leak-test-yard.webp" alt="Engineers conducting outdoor 24-hour hydrostatic water-fill Factory Acceptance Testing and L/300 wall deflection verification on multi-cell PP-H industrial pickling tanks" width="1280" height="960" decoding="async" fetchpriority="high">
+        </div>
+        <figcaption class="photo-caption">
+          <span class="photo-fig-id mono">FIG 00</span>
+          <span>Outdoor 24-hour hydrostatic proof test &amp; 25 kV spark FAT on PP-H pickling tanks (DVS 2205-5 deflection &le; L/300)</span>
+        </figcaption>
+      </figure>
     </div>
-  </section>
-</div>
+  </div>
+</section>
+
+<section class="hero-kpi-band" aria-label="Registry quantitative coverage">
+  <div class="container">
+    {{STATS_SUMMARY_HTML}}
+  </div>
+</section>
 
 <section class="section" aria-labelledby="home-screener-heading">
   <div class="container">
-    <section id="geo-tank-screener" class="screener-section" data-screener-mode="compact" aria-labelledby="home-screener-heading">
-      <div class="screener-topbar">
-        <div>
-          <span class="section-kicker">Interactive Tank &amp; Containment Workbench</span>
-          <h2 id="home-screener-heading">DVS 2205 Rectangular &amp; Cylindrical Tank + Rim-Exhaust Calculator</h2>
-        </div>
-        <a class="btn btn-sm btn-primary" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open Full Screener &rarr;</a>
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Parametric Tank &amp; Containment Workbench</span>
+        <h2 id="home-screener-heading">DVS 2205 Rectangular &amp; Cylindrical Tank Calculation Sheet</h2>
       </div>
+      <a class="section-link" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open Full Standards Workbench &rarr;</a>
+    </div>
 
+    <section id="geo-tank-screener" class="screener-section" data-screener-mode="compact" aria-labelledby="home-screener-heading">
       <div class="screener-interactive-mount" data-screener-root></div>
 
       <div class="screener-fallback-wrap" data-screener-fallback>
         <div class="section-header" style="margin-bottom:0.75rem;">
           <h3 style="margin:0;">7 Governing Tank, 110% Bunding &amp; Rim-Exhaust Standards</h3>
-          <a class="mono" style="font-size:0.8rem;" href="{{BASE_PATH}}/standards/">Full Code Details &amp; Design Factors &rarr;</a>
+          <a class="section-link" href="{{BASE_PATH}}/standards/">Full Code Details &amp; Design Factors &rarr;</a>
         </div>
-        <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe table horizontally to inspect all 7 governing codes &rarr;</p>
+        <p class="table-swipe-hint" aria-hidden="true">&larr; Scroll horizontally to inspect all columns &rarr;</p>
         <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Seven governing industrial pickling tank standards summary">
           {{SCREENER_PREVIEW_FALLBACK_HTML}}
         </div>
@@ -64,31 +58,32 @@
   </div>
 </section>
 
-<section id="engineering-guides" class="section section-surface" aria-labelledby="guides-heading">
+<section id="engineering-guides" class="section section-stone" aria-labelledby="guides-heading">
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Tank Engineering Field Guides</span>
+        <span class="section-kicker">Technical Field Guides</span>
         <h2 id="guides-heading">DVS 2205 Sizing, Rim Exhaust, 110% Bunding &amp; FAT Guides</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/standards/">Standards Matrix &rarr;</a>
+      <a class="section-link" href="{{BASE_PATH}}/standards/">Standards Matrix &rarr;</a>
     </div>
-    <div class="card-grid card-grid-3x2">
+
+    <div class="swiss-grid swiss-grid-3">
       {{ARTICLES_GRID_HTML}}
 
-      <article class="card card-is-linked card-companion-faq">
-        <div class="card-meta">
-          <span class="badge badge-warn">Q&amp;A + GLOSSARY</span>
+      <article class="swiss-cell card-is-linked">
+        <div class="cell-meta">
+          <span>06 · Q&amp;A &amp; Terminology</span>
           <span class="mono">18 FAQs · 20 Terms</span>
         </div>
-        <h3 class="card-title"><a class="card-stretched-link" href="{{BASE_PATH}}/faq/">Technical FAQ &amp; Tank Glossary &rarr;</a></h3>
-        <p class="card-excerpt">
-          Searchable direct answers covering DVS 2205 creep derating, steel girth rib pitch, ACGIH push-pull hood sizing,
+        <h3 class="cell-title"><a class="card-stretched-link" href="{{BASE_PATH}}/faq/">Technical FAQ &amp; Tank Engineering Glossary</a></h3>
+        <p class="cell-excerpt">
+          Direct engineering answers covering DVS 2205 creep derating, steel girth rib pitch, ACGIH push-pull hood sizing,
           EPA 40 CFR 264.175 110% bunding, HNO&#8323;+HF material bans, and 25 kV spark / 24h hydrostatic FAT checkpoints.
         </p>
-        <div class="card-footer">
-          <span class="card-link-cue">Browse Technical FAQ &rarr;</span>
-          <span class="mono" style="color:var(--ink-muted);">Quick Lookup</span>
+        <div class="cell-footer">
+          <span class="cell-cue">Browse Technical FAQ &rarr;</span>
+          <span class="mono">Quick Reference</span>
         </div>
       </article>
     </div>
@@ -102,110 +97,105 @@
         <span class="section-kicker">Representative Acid Bath &amp; Silo Envelopes</span>
         <h2 id="benchmarks-heading">Industrial Pickling, Plating &amp; Acid Storage Tank Benchmarks</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV Dataset</a>
+      <a class="btn btn-outline btn-sm" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
     </div>
 
     <div class="table-filter-bar no-print">
       <label for="filter-home-benchmarks" class="sr-only">Filter industrial pickling and storage tank benchmarks</label>
       <input id="filter-home-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter by service (HCl, H2SO4, HNO3+HF, plating), material, or shipping class..." autocomplete="off">
-      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="benchmarks-table">12 Tank Benchmarks</span>
+      <span class="table-row-count mono" data-table-count="benchmarks-table">12 Tank Benchmarks</span>
     </div>
 
-    <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe table horizontally to inspect dimensions, volume, containment &amp; rim exhaust &rarr;</p>
+    <p class="table-swipe-hint" aria-hidden="true">&larr; Scroll horizontally to inspect dimensions, volume, containment &amp; rim exhaust &rarr;</p>
     <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Industrial pickling and acid storage tank benchmarks">
       {{BENCHMARKS_TABLE_HTML}}
     </div>
   </div>
 </section>
 
-<section id="engineering-schematics" class="section section-surface" aria-labelledby="schematics-heading">
+<section id="engineering-schematics" class="section section-stone" aria-labelledby="schematics-heading">
   <div class="container">
     <div class="section-header">
       <div>
         <span class="section-kicker">Engineering Cross-Sections &amp; Airflow Diagrams</span>
         <h2 id="schematics-heading">DVS 2205 Structural Rib &amp; Rim-Exhaust Capture Schematics</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/">Sizing Equations &rarr;</a>
+      <a class="section-link" href="{{BASE_PATH}}/methodology/">Sizing Equations &rarr;</a>
     </div>
 
     <div class="editorial-diagrams-stack">
-      <figure class="figure-diagram figure-editorial">
-        <div class="figure-header">
-          <span>FIG 1. DVS 2205-5 Rectangular Tank Ribs &amp; 110% Bund Cross-Section</span>
-          <a href="{{DIAGRAM_RIB_URL}}">Open Full SVG &rarr;</a>
-        </div>
-        <div class="figure-canvas">
+      <figure class="din-figure">
+        <div class="din-figure-canvas">
           <img src="{{DIAGRAM_RIB_URL}}" alt="DVS 2205-5 cross-section of a rectangular PP-H pickling tank showing triangular hydrostatic load distribution, PP-encapsulated steel reinforcing girth ribs, 150 to 250 mm freeboard, 110 percent secondary containment bund, sloped drain sump, and 25 kV spark-test weld zone" width="960" height="610" decoding="async">
         </div>
-        <figcaption class="figure-caption">
-          Triangular hydrostatic pressure (<code>P = &rho;&middot;g&middot;h</code>), progressive PP-encapsulated steel girth ribs (<code>&le; L/300</code>),
-          <code>150–250 mm</code> freeboard, <code>110%</code> outer bund (<code>EPA 40 CFR 264.175</code>), and <code>25 kV</code> spark-test weld zones.
+        <figcaption class="din-figure-caption">
+          <span><strong>Fig. 1 — DVS 2205-5 Rectangular Tank Ribs &amp; 110% Bund Cross-Section.</strong> Triangular hydrostatic pressure (<code>P = &rho;&middot;g&middot;h</code>), progressive PP-encapsulated steel girth ribs (<code>&le; L/300</code>), <code>150–250 mm</code> freeboard, <code>110%</code> outer bund (<code>EPA 40 CFR 264.175</code>), and <code>25 kV</code> spark-test weld zones.</span>
+          <a class="din-figure-link" href="{{DIAGRAM_RIB_URL}}">Open SVG &nearr;</a>
         </figcaption>
       </figure>
 
-      <figure class="figure-diagram figure-editorial">
-        <div class="figure-header">
-          <span>FIG 2. Open-Surface Acid Bath Push-Pull Rim Exhaust Hood (ACGIH VS-70)</span>
-          <a href="{{DIAGRAM_HOOD_URL}}">Open Full SVG &rarr;</a>
-        </div>
-        <div class="figure-canvas">
+      <figure class="din-figure">
+        <div class="din-figure-canvas">
           <img src="{{DIAGRAM_HOOD_URL}}" alt="Open-surface hot acid pickling tank operating at 40 to 85 degrees Celsius with ACGIH VS-70 push air manifold for wide tanks, 10 m/s lateral slot pull exhaust hood, acid-mist capture envelope, and downstream exhaust collar relay to wet scrubber hub" width="960" height="580" decoding="async">
         </div>
-        <figcaption class="figure-caption">
-          <code>ACGIH VS-70</code> push-pull rim capture (<code>W &gt; 1.2 m</code>, <code>10 m/s</code> slot velocity) keeping acid mist below the crane breathing zone;
-          flanged exhaust collar relays downstream gas scrubbing to the Wet Scrubber Hub.
+        <figcaption class="din-figure-caption">
+          <span><strong>Fig. 2 — Open-Surface Acid Bath Push-Pull Rim Exhaust Hood (ACGIH VS-70).</strong> Push-pull rim capture (<code>W &gt; 1.2 m</code>, <code>10 m/s</code> slot velocity) keeping acid mist below the crane breathing zone; flanged collar relays downstream gas scrubbing to the Wet Scrubber Hub.</span>
+          <a class="din-figure-link" href="{{DIAGRAM_HOOD_URL}}">Open SVG &nearr;</a>
         </figcaption>
       </figure>
     </div>
 
-    <aside class="screener-handoff" style="margin-top:1.75rem;" aria-label="Tank engineering quote and scrubber relay">
-      <div>
-        <strong style="display:block;color:var(--ink-primary);margin-bottom:0.2rem;">Clean Scope Boundary: Tank Fabrication vs. Downstream Acid-Mist Scrubbing</strong>
-        <p>
-          Request stamped DVS 2205 structural calculations and tank GA drawings directly from XICHENG EP Tank Engineering,
-          or relay your computed rim-exhaust airflow to the Wet Scrubber Hub or full-line flagship portal.
-        </p>
+    <aside class="inline-handoff" aria-label="Tank engineering quote and scrubber relay">
+      <div class="inline-handoff-copy">
+        <strong>Clean Scope Boundary: Tank Fabrication vs. Downstream Acid-Mist Scrubbing</strong>
+        <p>Request stamped DVS 2205 structural calculations and tank GA drawings from XICHENG EP Tank Engineering, or relay rim-exhaust airflow to the Wet Scrubber Hub.</p>
       </div>
-      <div class="screener-handoff-actions">
+      <div class="inline-handoff-actions">
         <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">Request Tank Quote &rarr;</a>
-        <a class="btn btn-teal" href="{{SCRUBBER_RELAY_URL}}" rel="noopener">Wet Scrubber Relay &rarr;</a>
-        <a class="btn" href="{{FLAGSHIP_RELAY_URL}}" target="_blank" rel="noopener">Flagship Portal</a>
+        <a class="relay-link" href="{{SCRUBBER_RELAY_URL}}" rel="noopener">Wet Scrubber Relay &rarr;</a>
+        <a class="relay-link" href="{{FLAGSHIP_RELAY_URL}}" target="_blank" rel="noopener">Flagship Portal &nearr;</a>
       </div>
     </aside>
   </div>
 </section>
 
-<section id="manufacturing-evidence" class="cinema-band" aria-labelledby="home-provenance-heading">
+<section id="manufacturing-evidence" class="section" aria-labelledby="home-provenance-heading">
   <div class="container">
-    <div class="section-header cinema-section-header">
+    <div class="section-header">
       <div>
-        <span class="hero-kicker">VERIFIED GLOBAL OEM TANK PROVENANCE</span>
+        <span class="section-kicker">Verified Global OEM Tank Provenance</span>
         <h2 id="home-provenance-heading">Direct In-House Extrusion Welding &amp; 24-Hour Hydrostatic FAT</h2>
       </div>
-      <a class="btn btn-ghost-light btn-sm" href="{{BASE_PATH}}/methodology/#manufacturing-footprint">Full Footprint &amp; 6-Photo FAT Gallery &rarr;</a>
+      <a class="section-link" href="{{BASE_PATH}}/methodology/#manufacturing-footprint">Full Footprint &amp; 6-Photo FAT Gallery &rarr;</a>
     </div>
-    <p class="cinema-section-lead">
+    <p class="section-lead">
       Every tank benchmark is backed by direct in-house CNC plate routing, DVS 2205/2207 extrusion welding up to DN3000&nbsp;mm,
       100% 25&nbsp;kV spark testing, and 24-hour full hydrostatic leak inspection across 4 major China production bases,
       30+ domestic subsidiary factories, and 2 Vietnam overseas branches (Bac Giang &amp; Ho Chi Minh City).
     </p>
-
-    <p class="cinema-swipe-hint" aria-hidden="true">&larr; Swipe factory gallery horizontally &rarr;</p>
+    <p class="gallery-swipe-hint" aria-hidden="true">&larr; Swipe gallery horizontally &rarr;</p>
     <div class="media-gallery-slot media-gallery-preview">
       {{HOME_MEDIA_PREVIEW_HTML}}
     </div>
   </div>
 </section>
 
-<section class="section" aria-label="Verified manufacturing network and quality credentials">
+<section class="section section-stone" aria-label="Verified manufacturing network and quality credentials">
   <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Entity &amp; Production Registry</span>
+        <h2>Verified Manufacturing Network &amp; Quality Credentials</h2>
+      </div>
+      <a class="section-link" href="{{BASE_PATH}}/methodology/">Methodology &amp; FAT Policy &rarr;</a>
+    </div>
     <div class="footprint-slot footprint-compact">
       {{MANUFACTURING_FOOTPRINT_HTML}}
     </div>
   </div>
 </section>
 
-<section id="companion-ecosystem" class="section section-surface" aria-labelledby="companion-heading">
+<section id="companion-ecosystem" class="section" aria-labelledby="companion-heading">
   <div class="container">
     <div class="section-header">
       <div>
@@ -213,7 +203,7 @@
         <h2 id="companion-heading">Companion Corrosion, Mass-Transfer &amp; Fabrication Hubs</h2>
       </div>
     </div>
-    <div class="card-grid-2">
+    <div class="swiss-grid swiss-grid-2">
       {{COMPANION_TOOLS_CARDS_HTML}}
     </div>
 
@@ -224,11 +214,11 @@
       </summary>
       <div class="machine-drawer-body">
         <div class="machine-drawer-bar">
-          <span>Direct open-data exports for procurement scripts, ERP lookup, and technical RAG pipelines:</span>
+          <span>Static, zero-auth exports for procurement scripts, ERP lookup, and technical RAG pipelines:</span>
           <div class="machine-drawer-links">
-            <a class="btn btn-sm" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Page Markdown (.md)</a>
-            <a class="btn btn-sm" href="{{BASE_PATH}}/llms.txt">llms.txt</a>
-            <a class="btn btn-sm" href="{{BASE_PATH}}/llms-full.txt">llms-full.txt</a>
+            <a class="btn btn-outline btn-sm" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Page Markdown (.md)</a>
+            <a class="btn btn-outline btn-sm" href="{{BASE_PATH}}/llms.txt">llms.txt</a>
+            <a class="btn btn-outline btn-sm" href="{{BASE_PATH}}/llms-full.txt">llms-full.txt</a>
           </div>
         </div>
         <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Static machine-readable tank engineering API endpoints">

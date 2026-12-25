@@ -2,31 +2,30 @@
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="hero-kicker">PICKLING TANK Q&amp;A &amp; TERMINOLOGY REGISTRY</span>
-        <h1>{{PAGE_HEADING}}</h1>
         <div class="subhero-meta">
-          <span><strong>{{FAQ_COUNT}}</strong> Indexed Engineering Answers</span>
-          <span>DVS 2205 · EN 12573 · EPA 264.175 · ACGIH VS-70</span>
+          <span>Pickling Tank Q&amp;A &amp; Terminology Registry</span>
+          <span><strong class="mono">{{FAQ_COUNT}}</strong> Indexed Engineering Answers</span>
         </div>
+        <h1>{{PAGE_HEADING}}</h1>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-amber btn-sm" href="#glossary">Jump to Glossary</a>
+        <a class="btn btn-outline btn-sm" href="#glossary">Glossary &darr;</a>
         <details class="cite-popover">
-          <summary class="btn btn-ghost-light btn-sm">Cite &amp; Export &#9662;</summary>
+          <summary class="btn btn-outline btn-sm">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-panel" role="group" aria-label="FAQ citation and export options">
             <span class="cite-popover-heading">Copy FAQ Citation</span>
             <div class="cite-popover-grid">
-              <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-              <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-              <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-              <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="apa">APA</button>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="ieee">IEEE</button>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="bibtex">BibTeX</button>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="markdown">Markdown</button>
             </div>
             <hr class="cite-popover-divider">
             <a class="cite-popover-link" href="{{BASE_PATH}}/api/faqs.json">Download faqs.json</a>
             <a class="cite-popover-link" href="{{BASE_PATH}}/api/glossary.json">Download glossary.json</a>
             <a class="cite-popover-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Page Markdown (.md)</a>
-            <button type="button" class="btn btn-sm cite-popover-print" data-print-page>Print A4 Reference</button>
+            <button type="button" class="btn btn-outline btn-sm cite-popover-print" data-print-page>Print A4 Reference</button>
             <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
           </div>
         </details>
@@ -35,24 +34,18 @@
   </div>
 </header>
 
-<div class="container" style="padding-top:1.25rem;">
-  <section class="geo-answer-box" aria-label="Direct FAQ registry summary">
-    <div class="geo-answer-label">
-      <span>Direct Tank Engineering Summary</span>
-      <span class="badge badge-info">{{FAQ_COUNT}} Verified Q&amp;As</span>
-    </div>
-    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-  </section>
-</div>
-
 <section class="section" aria-labelledby="faq-registry-heading">
   <div class="container">
-    <div class="section-header">
+    <section class="geo-answer-box" aria-label="Direct FAQ registry summary">
+      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+    </section>
+
+    <div class="section-header" style="margin-top:1.75rem;">
       <div>
         <span class="section-kicker">Searchable Engineering Q&amp;A</span>
         <h2 id="faq-registry-heading">Frequently Asked Pickling Tank, Bunding &amp; Rim-Exhaust Questions</h2>
       </div>
-      <span class="mono" style="font-size:0.82rem;color:var(--ink-muted);" data-faq-count>{{FAQ_COUNT}} Technical Q&amp;A Entries</span>
+      <span class="table-row-count mono" data-faq-count>{{FAQ_COUNT}} Technical Q&amp;A Entries</span>
     </div>
 
     <div class="faq-controls no-print">
@@ -69,14 +62,14 @@
   </div>
 </section>
 
-<section id="glossary" class="section section-surface" aria-labelledby="glossary-heading">
+<section id="glossary" class="section section-stone" aria-labelledby="glossary-heading">
   <div class="container">
     <div class="section-header">
       <div>
         <span class="section-kicker">Structural, Containment &amp; Ventilation Terms</span>
         <h2 id="glossary-heading">Industrial Pickling &amp; Chemical Tank Glossary</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/api/glossary.json">glossary.json API</a>
+      <a class="btn btn-outline btn-sm" href="{{BASE_PATH}}/api/glossary.json">glossary.json API</a>
     </div>
 
     <div class="glossary-wrap">

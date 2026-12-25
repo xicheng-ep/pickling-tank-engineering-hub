@@ -2,32 +2,30 @@
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="hero-kicker">DVS 2205 · EN 12573 · EPA 40 CFR 264.175 · ACGIH VS-70</span>
-        <h1>{{PAGE_HEADING}}</h1>
         <div class="subhero-meta">
-          <span><strong>7</strong> Governing Tank &amp; Bund Codes</span>
-          <span>Rectangular Baths &amp; Vertical Acid Silos</span>
-          <span>Verified <time datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
+          <nav class="subhero-crumb" aria-label="Breadcrumb"><a href="{{BASE_PATH}}/">Overview</a><span aria-hidden="true">/</span><span aria-current="page">Tank Standards</span></nav>
+          <span class="mono">DVS 2205 · EN 12573 · EPA 264.175 · ACGIH VS-70</span>
+          <span>Verified <time class="mono" datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
         </div>
+        <h1>{{PAGE_HEADING}}</h1>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-amber btn-sm" href="#geo-tank-screener">Jump to Calculator</a>
+        <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
         <details class="cite-popover">
-          <summary class="btn btn-ghost-light btn-sm">Cite &amp; Export &#9662;</summary>
+          <summary class="btn btn-outline btn-sm">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-panel" role="group" aria-label="Citation and export options">
             <span class="cite-popover-heading">Copy Dataset Citation</span>
             <div class="cite-popover-grid">
-              <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-              <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-              <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-              <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="apa">APA</button>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="ieee">IEEE</button>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="bibtex">BibTeX</button>
+              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="markdown">Markdown</button>
             </div>
             <hr class="cite-popover-divider">
             <a class="cite-popover-link" href="{{BASE_PATH}}/api/tank-standards.json">Download tank-standards.json</a>
             <a class="cite-popover-link" href="{{BASE_PATH}}/api/benchmarks.csv">Download benchmarks.csv</a>
             <a class="cite-popover-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Page Markdown (.md)</a>
-            <button type="button" class="btn btn-sm cite-popover-print" data-print-page>Print A4 Datasheet</button>
             <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
           </div>
         </details>
@@ -36,75 +34,90 @@
   </div>
 </header>
 
-<div class="container" style="padding-top:1rem;">
-  <section class="geo-answer-box" style="margin-block:0.5rem 0;" aria-label="Direct tank standards summary">
-    <div class="geo-answer-label">
-      <span>Direct Tank Engineering Summary</span>
-      <span class="badge badge-info">Verified {{LAST_VERIFIED}}</span>
-    </div>
-    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-    <p class="geo-disclaimer-note" role="note"><strong>Design Basis Notice:</strong> {{STANDARDS_DISCLAIMER}}</p>
-  </section>
-</div>
-
-<section class="section" style="padding-top:1.5rem;" aria-labelledby="screener-heading">
+<section class="section workbench-lead-section" aria-labelledby="screener-heading">
   <div class="container">
-    <section id="geo-tank-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
-      <div class="screener-topbar">
-        <div>
-          <span class="section-kicker">Interactive 2-Mode Structural &amp; Ventilation Workbench</span>
-          <h2 id="screener-heading">DVS 2205 Tank Wall, 110% Bund &amp; ACGIH Rim-Exhaust Screener</h2>
-        </div>
-        <span class="badge badge-info">Rectangular &amp; Cylindrical · Zero Login · Instant Spec Export</span>
-      </div>
+    <section class="geo-answer-box" aria-label="Direct tank standards summary">
+      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+    </section>
 
+    <h2 id="screener-heading" class="sr-only">DVS 2205 Tank Wall, 110% Bund and ACGIH Rim-Exhaust Calculation Sheet</h2>
+    <section id="geo-tank-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
       <div class="screener-interactive-mount" data-screener-root></div>
 
       <div class="screener-fallback-wrap" data-screener-fallback>
         <div class="section-header" style="margin-bottom:0.75rem;">
           <div>
-            <span class="section-kicker">Complete Reference Standards Matrix</span>
+            <span class="section-kicker">Reference Standards Matrix</span>
             <h3 id="matrix-heading" style="margin:0;">7 Governing Industrial Tank, Bunding &amp; Rim-Exhaust Codes</h3>
           </div>
-          <a class="btn btn-sm" href="{{BASE_PATH}}/api/standards.json">Raw JSON API</a>
+          <a class="btn btn-outline btn-sm" href="{{BASE_PATH}}/api/standards.json">Raw JSON API</a>
         </div>
 
         <div class="table-filter-bar no-print">
           <label for="filter-standards-matrix" class="sr-only">Filter 7 tank engineering standards table</label>
           <input id="filter-standards-matrix" type="search" class="table-search-input" data-table-filter="standards-matrix-table" placeholder="Filter by code (DVS 2205, EN 12573, EPA 264.175, ACGIH VS-70) or FAT..." autocomplete="off">
-          <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="standards-matrix-table">7 Tank &amp; Containment Standards</span>
+          <span class="table-row-count mono" data-table-count="standards-matrix-table">7 Tank &amp; Containment Standards</span>
         </div>
 
-        <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe table horizontally to inspect design basis, safety factors &amp; FAT requirements &rarr;</p>
+        <p class="table-swipe-hint" aria-hidden="true">&larr; Scroll horizontally to inspect design envelope, safety factors &amp; FAT gates &rarr;</p>
         <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Seven governing industrial tank engineering standards matrix">
           {{STANDARDS_MATRIX_TABLE_HTML}}
         </div>
       </div>
     </section>
+
+    <p class="standards-basis-footnote" role="note"><strong>Design Basis Notice:</strong> {{STANDARDS_DISCLAIMER}}</p>
   </div>
 </section>
 
-<section class="section section-surface" aria-labelledby="tank-redflags-heading">
+<section class="section section-stone" aria-labelledby="tank-redflags-heading">
   <div class="container">
-    <span class="section-kicker">Mandatory Structural, Chemical &amp; Export Gates</span>
-    <h2 id="tank-redflags-heading" style="margin-top:0;border:0;padding:0;">Five Critical Pickling &amp; Chemical Tank Engineering Red Flags</h2>
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Mandatory Structural, Chemical &amp; Export Gates</span>
+        <h2 id="tank-redflags-heading">Five Critical Pickling &amp; Chemical Tank Engineering Gates</h2>
+      </div>
+    </div>
 
-    <div class="card-grid" style="margin-top:1.25rem;">
-      <div class="callout callout-danger" style="margin:0;">
-        <span class="callout-title">Gate 1 &amp; 2 · HF Ban &amp; Heavy-Acid SG Load</span>
-        <p><strong>HNO&#8323; + HF Stainless Pickling:</strong> Strictly ban glass-fiber FRP shells (silica etching); specify Beta-nucleated Virgin PP-H (<code>&le;60&deg;C</code>) or solid PVDF (<code>&gt;60&deg;C</code>).</p>
-        <p><strong>High Density (SG &ge; 1.35):</strong> Concentrated <code>H&#8322;SO&#8324;</code> (<code>SG 1.84</code>) increases bottom knuckle hydrostatic stress by 84% &mdash; thicken base course and prevent exothermic dilution shock.</p>
+    <div class="gate-ledger">
+      <div class="gate-row gate-danger">
+        <span class="gate-code mono">01 · HF BAN</span>
+        <div class="gate-body">
+          <strong>HNO&#8323; + HF Stainless Pickling Strictly Bans Glass-Fiber FRP</strong>
+          <p>Hydrofluoric acid etches silica glass reinforcement (<code>SiO&#8322; + 4HF</code>). Specify Beta-nucleated Virgin PP-H (<code>&le;60&deg;C</code>) or solid PVDF (<code>&gt;60&deg;C</code>) with PTFE heating coils.</p>
+        </div>
       </div>
 
-      <div class="callout callout-warn" style="margin:0;">
-        <span class="callout-title">Gate 3 &amp; 4 · &gt;60&deg;C Creep &amp; 40HQ Split Logistics</span>
-        <p><strong>Thermal Creep Derating:</strong> Above <code>60&deg;C</code> (<code>55&deg;C</code> for PVC-U), apply 10-year <code>E<sub>c</sub>(t,T)</code> derating, tighter PP-encapsulated steel girth ribs, or upgrade to PVDF/CPVC.</p>
-        <p><strong>40HQ Envelope:</strong> Width/OD <code>&gt;2,200 mm</code> or length <code>&gt;11,500 mm</code> requires modular sub-cells with onsite DVS 2207 extrusion splice + 25 kV spark test.</p>
+      <div class="gate-row gate-danger">
+        <span class="gate-code mono">02 · HEAVY SG</span>
+        <div class="gate-body">
+          <strong>High-Density Acid Hydrostatic Load (SG &ge; 1.35)</strong>
+          <p>Concentrated <code>H&#8322;SO&#8324;</code> (<code>SG 1.84</code>) increases bottom knuckle hydrostatic stress by 84%. Thicken base course, install flat plinth with elastomer pad, and prevent exothermic dilution shock.</p>
+        </div>
       </div>
 
-      <div class="callout callout-info" style="margin:0;">
-        <span class="callout-title">Gate 5 · 110% Bunding &amp; Downstream Scrubber Relay</span>
-        <p>Single-wall acid vessels without a <code>110%</code> secondary containment bund fail <code>EPA 40 CFR 264.175</code> / HSE spill audits. Wide hot pickling baths (<code>W &gt; 1.2 m</code>) require push-pull rim capture relaying acid mist to a dedicated wet scrubber.</p>
+      <div class="gate-row gate-warn">
+        <span class="gate-code mono">03 · CREEP &gt;60&deg;C</span>
+        <div class="gate-body">
+          <strong>DVS 2205-1 Long-Term Creep Modulus Derating</strong>
+          <p>Above <code>60&deg;C</code> continuous duty (<code>55&deg;C</code> for PVC-U), apply 25-year <code>E<sub>c</sub>(t,T)</code> curves, dense PP-encapsulated steel girth ribs (<code>&le; L/300</code>), or upgrade liner to PVDF / CPVC.</p>
+        </div>
+      </div>
+
+      <div class="gate-row gate-warn">
+        <span class="gate-code mono">04 · 40HQ SPLIT</span>
+        <div class="gate-body">
+          <strong>ISO 40HQ Container Envelope (&gt;2,200 mm W/OD or &gt;11,500 mm L)</strong>
+          <p>Oversize galvanizing lines and silos require factory-trialled modular sub-cells with CNC splice flanges and onsite DVS 2207 extrusion welding + 25 kV spark verification.</p>
+        </div>
+      </div>
+
+      <div class="gate-row gate-info">
+        <span class="gate-code mono">05 · 110% BUND</span>
+        <div class="gate-body">
+          <strong>EPA 40 CFR 264.175 Secondary Containment &amp; Scrubber Relay</strong>
+          <p>Hazardous acid tanks require <code>&ge;110%</code> net secondary bunding. Open hot baths wider than <code>1.2 m</code> mandate ACGIH VS-70 push-pull rim capture relaying acid mist to a dedicated wet scrubber.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -114,18 +127,18 @@
   <div class="container">
     <div class="section-header">
       <div>
-        <span class="section-kicker">Code-by-Code Design Basis &amp; FAT Checkpoints</span>
+        <span class="section-kicker">Complete Code Reference</span>
         <h2 id="detail-cards-heading">Governing Tank, Bunding &amp; Rim-Exhaust Code Profiles</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/">Equations &amp; Creep Basis &rarr;</a>
+      <a class="section-link" href="{{BASE_PATH}}/methodology/">Equations &amp; Creep Basis &rarr;</a>
     </div>
-    <div class="card-grid-2 standards-profiles-grid">
+    <div class="swiss-grid swiss-grid-2 standards-profiles-grid">
       {{STANDARDS_DETAIL_CARDS_HTML}}
     </div>
   </div>
 </section>
 
-<section class="section section-surface" aria-labelledby="standards-diagrams-heading">
+<section class="section section-stone" aria-labelledby="standards-diagrams-heading">
   <div class="container">
     <div class="section-header">
       <div>
@@ -135,26 +148,24 @@
     </div>
 
     <div class="editorial-diagrams-stack">
-      <figure class="figure-diagram figure-editorial">
-        <div class="figure-header">
-          <span>FIG 1. DVS 2205-5 Tank Structural Ribs &amp; 110% Bund</span>
-          <a href="{{DIAGRAM_RIB_URL}}">Open Full SVG &rarr;</a>
-        </div>
-        <div class="figure-canvas">
+      <figure class="din-figure">
+        <div class="din-figure-canvas">
           <img src="{{DIAGRAM_RIB_URL}}" alt="DVS 2205-5 rectangular PP-H pickling tank cross-section with hydrostatic load triangle, steel girth ribs, freeboard, 110 percent bund, and 25 kV spark-test zone" width="960" height="610" decoding="async">
         </div>
-        <figcaption class="figure-caption">Hydrostatic load distribution, progressive steel girth ribs (&le; L/300), and 110% containment bunding.</figcaption>
+        <figcaption class="din-figure-caption">
+          <span><strong>Fig. 1 — DVS 2205-5 Structural Ribs &amp; 110% Bund.</strong> Hydrostatic load distribution, progressive PP-encapsulated steel girth ribs (&le; L/300), and 110% containment bunding.</span>
+          <a class="din-figure-link" href="{{DIAGRAM_RIB_URL}}">Open SVG &nearr;</a>
+        </figcaption>
       </figure>
 
-      <figure class="figure-diagram figure-editorial">
-        <div class="figure-header">
-          <span>FIG 2. Open-Surface Acid Bath Push-Pull Rim Exhaust (ACGIH VS-70)</span>
-          <a href="{{DIAGRAM_HOOD_URL}}">Open Full SVG &rarr;</a>
-        </div>
-        <div class="figure-canvas">
+      <figure class="din-figure">
+        <div class="din-figure-canvas">
           <img src="{{DIAGRAM_HOOD_URL}}" alt="Open-surface acid pickling tank push-pull rim exhaust hood per ACGIH VS-70 with 10 m/s slot velocity and wet scrubber relay collar" width="960" height="580" decoding="async">
         </div>
-        <figcaption class="figure-caption">ACGIH VS-70 push-pull acid mist containment and clean downstream wet scrubber relay.</figcaption>
+        <figcaption class="din-figure-caption">
+          <span><strong>Fig. 2 — Open-Surface Push-Pull Rim Exhaust (ACGIH VS-70).</strong> Acid-mist capture below breathing zone with clean exhaust collar relay to downstream wet scrubber sizing.</span>
+          <a class="din-figure-link" href="{{DIAGRAM_HOOD_URL}}">Open SVG &nearr;</a>
+        </figcaption>
       </figure>
     </div>
   </div>
@@ -167,32 +178,29 @@
         <span class="section-kicker">Applied Pickling, Plating &amp; Silo Design Cases</span>
         <h2 id="standards-bench-heading">Industrial Tank Engineering Benchmark Matrix (TNK-01 to TNK-12)</h2>
       </div>
-      <a class="btn btn-sm" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
+      <a class="btn btn-outline btn-sm" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
     </div>
 
     <div class="table-filter-bar no-print">
       <label for="filter-standards-benchmarks" class="sr-only">Filter applied tank engineering benchmarks</label>
       <input id="filter-standards-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter tank cases by application, acid service, geometry, or standard..." autocomplete="off">
-      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="benchmarks-table">12 Applied Tank Scenarios</span>
+      <span class="table-row-count mono" data-table-count="benchmarks-table">12 Applied Tank Scenarios</span>
     </div>
 
-    <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe table horizontally to compare all tank benchmark columns &rarr;</p>
+    <p class="table-swipe-hint" aria-hidden="true">&larr; Scroll horizontally to compare all tank benchmark columns &rarr;</p>
     <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Applied industrial pickling and storage tank benchmarks">
       {{BENCHMARKS_TABLE_HTML}}
     </div>
 
-    <aside class="screener-handoff" style="margin-top:1.5rem;" aria-label="Tank RFQ and scrubber relay links">
-      <div>
-        <strong style="display:block;color:var(--ink-primary);margin-bottom:0.2rem;">Ready for Stamped DVS 2205 Calculations or Downstream Scrubber Matching?</strong>
-        <p>
-          Submit tank dimensions, chemical concentration, bath temperature, and crane clearance for formal DVS 2205 engineering drawings,
-          or size downstream acid-mist scrubbing in our companion emissions hub.
-        </p>
+    <aside class="inline-handoff" aria-label="Tank RFQ and scrubber relay links">
+      <div class="inline-handoff-copy">
+        <strong>Ready for Stamped DVS 2205 Calculations or Downstream Scrubber Matching?</strong>
+        <p>Submit tank dimensions, acid concentration, bath temperature, and crane clearance for formal DVS 2205 drawings, or size downstream acid-mist scrubbing in our companion emissions hub.</p>
       </div>
-      <div class="screener-handoff-actions">
+      <div class="inline-handoff-actions">
         <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">Request Tank Quote &rarr;</a>
-        <a class="btn btn-teal" href="{{SCRUBBER_RELAY_URL}}" rel="noopener">Size Wet Scrubber &rarr;</a>
-        <a class="btn" href="{{FLAGSHIP_RELAY_URL}}" target="_blank" rel="noopener">Flagship Portal</a>
+        <a class="relay-link" href="{{SCRUBBER_RELAY_URL}}" rel="noopener">Size Wet Scrubber &rarr;</a>
+        <a class="relay-link" href="{{FLAGSHIP_RELAY_URL}}" target="_blank" rel="noopener">Flagship Portal &nearr;</a>
       </div>
     </aside>
   </div>

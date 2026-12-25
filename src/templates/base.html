@@ -10,6 +10,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <link rel="icon" type="image/webp" href="{{BASE_PATH}}/assets/media/xicheng-logo.webp">
+  <link rel="preload" href="{{BASE_PATH}}/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="{{CANONICAL_URL}}">
   <link rel="alternate" type="text/markdown" title="Markdown version for AI agents and engineering tools" href="{{MARKDOWN_ALT_URL}}">
   <link rel="describedby" type="text/markdown" title="Machine-readable AI directory (llms.txt)" href="{{LLMS_TXT_URL}}">
@@ -28,7 +29,7 @@
   <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
 
   <link rel="stylesheet" href="{{BASE_PATH}}/assets/styles.css">
-  <style>:root { --accent-primary: {{ACCENT_COLOR}}; --accent-amber: {{ACCENT_SECONDARY}}; }</style>
+  <style>:root { --brand-primary: {{ACCENT_COLOR}}; --brand-hover: {{ACCENT_SECONDARY}}; }</style>
   {{JSON_LD_SCRIPTS}}
 </head>
 <body class="{{BODY_CLASS}}">
@@ -37,7 +38,8 @@
   <header class="site-header" role="banner">
     <div class="container header-inner">
       <a class="site-brand" href="{{BASE_PATH}}/" aria-label="{{SITE_NAME}} — Home">
-        <span class="brand-mark brand-mark-logo"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="34" height="34" decoding="async" fetchpriority="high"></span>
+        <span class="brand-mark-logo"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="36" height="36" decoding="async" fetchpriority="high"></span>
+        <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
           <span class="brand-name">XICHENG EP</span>
           <span class="brand-sub">Tank Engineering</span>
@@ -51,7 +53,7 @@
       </nav>
 
       <div class="header-actions">
-        <a class="btn btn-amber btn-sm header-cta-desktop" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open Tank Tool</a>
+        <a class="btn btn-primary btn-sm header-cta-desktop" href="{{BASE_PATH}}/standards/#geo-tank-screener">Tank Calculator</a>
 
         <details class="mobile-nav-details">
           <summary class="mobile-nav-summary" aria-label="Open navigation menu">&#9776; Menu</summary>
@@ -59,10 +61,10 @@
             <ul class="mobile-nav-list">
               {{NAV_LINKS_HTML}}
             </ul>
-            <a class="btn btn-amber mobile-drawer-cta" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open 2-Mode Tank Tool &rarr;</a>
+            <a class="btn btn-primary mobile-drawer-cta" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open Tank Calculator &rarr;</a>
             <hr class="mobile-drawer-divider">
             <a class="mobile-drawer-meta" href="{{LLMS_TXT_URL}}">Machine Index (llms.txt)</a>
-            <a class="mobile-drawer-meta" href="{{REPO_URL}}" rel="noopener">GitHub Source Repository</a>
+            <a class="mobile-drawer-meta" href="{{REPO_URL}}" rel="noopener">GitHub Repository</a>
           </div>
         </details>
       </div>
@@ -80,36 +82,37 @@
       <div class="footer-grid">
         <div class="footer-col">
           <div class="footer-brand-lockup">
-            <span class="footer-logo-badge"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="30" height="30" decoding="async"></span>
-            <strong class="footer-brand-title">XICHENG EP LTD</strong>
+            <span class="footer-logo-native"><img src="{{BASE_PATH}}/assets/media/xicheng-logo.webp" alt="XICHENG EP LTD logo" width="36" height="36" decoding="async"></span>
+            <span class="footer-brand-divider" aria-hidden="true"></span>
+            <div class="footer-brand-meta">
+              <strong class="footer-brand-title">XICHENG EP LTD</strong>
+              <span class="footer-brand-sub">Tank Engineering Registry</span>
+            </div>
           </div>
-          <p class="footer-heading">Tank Engineering Registry &amp; Attribution</p>
           <p class="footer-desc">
-            <strong>{{SITE_NAME}}</strong> — Maintained by <strong>{{PUBLISHER_NAME}}</strong>,
-            a specialized industrial tank engineering division of
+            Maintained by <strong>{{PUBLISHER_NAME}}</strong>, an industrial thermoplastic tank division of
             <a href="{{PARENT_ORG_URL}}" rel="nofollow noopener"><strong>{{PARENT_ORG_NAME}}</strong></a>.
             Published under <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a>.
           </p>
-          <p class="footer-desc mono footer-contact">
-            Engineering Desk: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> · {{CONTACT_PHONE}}
+          <p class="footer-desc footer-contact">
+            Engineering Desk: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> · <span class="mono">{{CONTACT_PHONE}}</span>
           </p>
           <p class="footer-desc footer-disclaimer">
-            Notice: DVS 2205 wall estimates, steel rib spacings, 110% bund volumes, and ACGIH rim-exhaust airflows are for
-            preliminary EPC screening. Verify final finite-element calculations and local environmental permits prior to fabrication.
+            DVS 2205 wall estimates, steel rib spacings, 110% bund volumes, and ACGIH rim-exhaust airflows are for preliminary EPC screening. Verify final FEA and local permits prior to fabrication.
           </p>
         </div>
 
         <div class="footer-col">
-          <p class="footer-heading">Machine Index &amp; Open Data</p>
-          <ul class="footer-list mono footer-list-compact">
-            <li><a href="{{LLMS_TXT_URL}}">llms.txt (AI Directory)</a></li>
-            <li><a href="{{BASE_PATH}}/llms-full.txt">llms-full.txt (Full Corpus)</a></li>
+          <p class="footer-heading">Open Data &amp; Index</p>
+          <ul class="footer-list footer-list-compact mono">
+            <li><a href="{{LLMS_TXT_URL}}">llms.txt</a></li>
+            <li><a href="{{BASE_PATH}}/llms-full.txt">llms-full.txt</a></li>
             <li><a href="{{BASE_PATH}}/api/standards.json">api/standards.json</a></li>
             <li><a href="{{BASE_PATH}}/api/tank-standards.json">api/tank-standards.json</a></li>
             <li><a href="{{BASE_PATH}}/api/benchmarks.csv">api/benchmarks.csv</a></li>
             <li><a href="{{BASE_PATH}}/api/site-manifest.json">api/site-manifest.json</a></li>
             <li><a href="{{BASE_PATH}}/CITATION.cff">CITATION.cff</a></li>
-            <li><a href="{{RSS_URL}}">feed.xml (RSS 2.0)</a></li>
+            <li><a href="{{RSS_URL}}">feed.xml</a></li>
             <li><a href="{{BASE_PATH}}/sitemap.xml">sitemap.xml</a></li>
           </ul>
         </div>
@@ -120,7 +123,7 @@
             {{COMPANION_TOOLS_HTML}}
           </ul>
           <p class="footer-repo-link">
-            <a class="mono" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
+            <a href="{{REPO_URL}}" rel="noopener">GitHub Source Repository &rarr;</a>
           </p>
         </div>
 
@@ -134,7 +137,7 @@
 
       <div class="footer-bottom">
         <span>Maintained by {{PUBLISHER_NAME}} · {{PARENT_ORG_NAME}} · License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
-        <span>Last Updated: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
+        <span>Last Updated: <time class="mono" datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
       </div>
     </div>
   </footer>

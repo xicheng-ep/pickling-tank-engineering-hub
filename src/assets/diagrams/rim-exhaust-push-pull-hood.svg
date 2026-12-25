@@ -4,113 +4,121 @@
 
   <defs>
     <marker id="arr-push" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#1e3a5f"/>
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0056A3"/>
     </marker>
     <marker id="arr-mist" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/>
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#B45309"/>
     </marker>
     <marker id="arr-pull" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#9a4e12"/>
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#111827"/>
     </marker>
     <marker id="arr-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 9 5 L 0 9 z" fill="#0f172a"/>
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#111827"/>
     </marker>
   </defs>
 
-  <!-- Canvas & Frame -->
-  <rect x="0" y="0" width="960" height="580" fill="#ffffff"/>
-  <rect x="10" y="10" width="940" height="560" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
+  <!-- Architectural Pure White Canvas & Hairline Technical Frame -->
+  <rect x="0" y="0" width="960" height="580" fill="#FFFFFF"/>
+  <rect x="10" y="10" width="940" height="560" fill="none" stroke="#CFD7E0" stroke-width="1.2"/>
 
-  <!-- Two-Line Header Strip (Zero Collision) -->
-  <rect x="10" y="10" width="940" height="62" fill="#0b1628"/>
-  <rect x="10" y="69" width="940" height="3" fill="#d97706"/>
-  <text x="26" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="700" fill="#f8fafc">FIG 2. OPEN-SURFACE ACID BATH PUSH-PULL RIM EXHAUST HOOD (ACGIH VS-70)</text>
-  <text x="26" y="57" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#fbbf24">BATH: 40–85°C · SLOT VELOCITY Vs ≈ 10 m/s (2,000 FPM) · PUSH-PULL WHEN W &gt; 1.2 m</text>
+  <!-- Swiss-DIN Light-Stone CAD Title Block (2px #0056A3 Top Rule) -->
+  <rect x="10" y="10" width="940" height="62" fill="#F4F6F8"/>
+  <rect x="10" y="10" width="940" height="2.5" fill="#0056A3"/>
+  <line x1="10" y1="72" x2="950" y2="72" stroke="#CFD7E0" stroke-width="1"/>
+  <text x="26" y="36" font-family="'IBM Plex Sans', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#111827">FIG 2. OPEN-SURFACE ACID BATH PUSH-PULL RIM EXHAUST HOOD (ACGIH VS-70)</text>
+  <text x="26" y="57" font-family="'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace" font-size="12" fill="#5B6675">BATH: 40–85°C · SLOT VELOCITY Vs ≈ 10 m/s (2,000 FPM) · PUSH-PULL WHEN W &gt; 1.2 m</text>
 
   <!-- Overhead Crane Clearance & Breathing Zone Line -->
-  <line x1="28" y1="112" x2="646" y2="112" stroke="#15803d" stroke-width="1.8" stroke-dasharray="6,4"/>
-  <text x="336" y="102" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#14532d">CLEAN BREATHING ZONE &amp; OVERHEAD CRANE CLEARANCE</text>
+  <line x1="28" y1="112" x2="646" y2="112" stroke="#15803D" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="336" y="102" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="600" fill="#15803D">CLEAN BREATHING ZONE &amp; OVERHEAD CRANE CLEARANCE</text>
 
   <!-- Acid Mist Capture Envelope Shaded Band -->
-  <path d="M 152 224 Q 338 200 528 216 L 528 272 L 152 272 Z" fill="#fffbeb" opacity="0.9" stroke="#fcd34d" stroke-width="1.4" stroke-dasharray="4,2"/>
-  <text x="340" y="196" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#b45309">CONFINED ACID-MIST CAPTURE ENVELOPE</text>
+  <path d="M 152 224 Q 338 200 528 216 L 528 272 L 152 272 Z" fill="#F4F6F8" opacity="0.95" stroke="#CFD7E0" stroke-width="1.4" stroke-dasharray="4,2"/>
+  <text x="340" y="196" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="600" fill="#B45309">CONFINED ACID-MIST CAPTURE ENVELOPE</text>
 
   <!-- LEFT: PUSH AIR MANIFOLD (For Wide Tanks W > 1.2 m) -->
-  <rect x="52" y="210" width="98" height="50" rx="3" fill="#eff6ff" stroke="#1e3a5f" stroke-width="2"/>
-  <polygon points="150,228 168,235 150,242" fill="#1e3a5f"/>
-  <text x="101" y="232" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1e3a5f">PUSH AIR</text>
-  <text x="101" y="249" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#1e3a5f">MANIFOLD</text>
+  <rect x="52" y="210" width="98" height="50" rx="2" fill="#EDF4FB" stroke="#0056A3" stroke-width="1.8"/>
+  <polygon points="150,228 168,235 150,242" fill="#0056A3"/>
+  <text x="101" y="232" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#0056A3">PUSH AIR</text>
+  <text x="101" y="249" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#0056A3">MANIFOLD</text>
   <!-- Push Jet Supply Pipe -->
-  <polyline points="34,170 101,170 101,210" fill="none" stroke="#1e3a5f" stroke-width="2.5"/>
-  <line x1="34" y1="170" x2="88" y2="170" stroke="#1e3a5f" stroke-width="2.5" marker-end="url(#arr-push)"/>
-  <text x="28" y="158" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1e3a5f">Push Jet (10–15% Q)</text>
+  <polyline points="34,170 101,170 101,210" fill="none" stroke="#0056A3" stroke-width="2.2"/>
+  <line x1="34" y1="170" x2="88" y2="170" stroke="#0056A3" stroke-width="2.2" marker-end="url(#arr-push)"/>
+  <text x="28" y="158" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#0056A3">Push Jet (10–15% Q)</text>
 
   <!-- Push Curtain & Swept Mist Streamlines -->
-  <path d="M 172 235 Q 348 230 516 236" fill="none" stroke="#1e3a5f" stroke-width="2.4" marker-end="url(#arr-push)"/>
-  <path d="M 224 282 Q 250 250 512 248" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-mist)"/>
-  <path d="M 328 282 Q 358 256 512 258" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-mist)"/>
-  <path d="M 426 282 Q 452 262 514 264" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-mist)"/>
+  <path d="M 172 235 Q 348 230 516 236" fill="none" stroke="#0056A3" stroke-width="2.2" marker-end="url(#arr-push)"/>
+  <path d="M 224 282 Q 250 250 512 248" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-mist)"/>
+  <path d="M 328 282 Q 358 256 512 258" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-mist)"/>
+  <path d="M 426 282 Q 452 262 514 264" fill="none" stroke="#B45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-mist)"/>
 
   <!-- OPEN PICKLING TANK BODY -->
-  <rect x="134" y="280" width="398" height="128" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
-  <path d="M 136 302 Q 236 296 333 302 T 530 302" fill="none" stroke="#1e3a5f" stroke-width="2"/>
-  <text x="333" y="340" text-anchor="middle" font-family="ui-monospace, monospace" font-size="13" font-weight="700" fill="#0f172a">OPEN-SURFACE HOT ACID BATH</text>
-  <text x="333" y="361" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#334155">40–85°C Thermal Vapor (HCl / H₂SO₄ / HNO₃+HF)</text>
-  <text x="333" y="381" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#9a4e12">PTFE / Graphite Immersion Coils</text>
+  <rect x="134" y="280" width="398" height="128" fill="#EDF4FB" stroke="#111827" stroke-width="2"/>
+  <path d="M 136 302 Q 236 296 333 302 T 530 302" fill="none" stroke="#0056A3" stroke-width="1.8"/>
+  <text x="333" y="340" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="13" font-weight="600" fill="#111827">OPEN-SURFACE HOT ACID BATH</text>
+  <text x="333" y="361" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#374151">40–85°C Thermal Vapor (HCl / H₂SO₄ / HNO₃+HF)</text>
+  <text x="333" y="381" text-anchor="middle" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#0056A3">PTFE / Graphite Immersion Coils</text>
 
   <!-- Width Dimension W > 1.2 m -->
-  <line x1="134" y1="426" x2="532" y2="426" stroke="#0f172a" stroke-width="1.5" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
-  <text x="333" y="446" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#0f172a">W ≤ 1.2 m: Single-Side Pull  |  W &gt; 1.2 m: Push-Pull Hood</text>
+  <line x1="134" y1="426" x2="532" y2="426" stroke="#111827" stroke-width="1.4" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <text x="333" y="446" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">W ≤ 1.2 m: Single-Side Pull  |  W &gt; 1.2 m: Push-Pull Hood</text>
 
   <!-- RIGHT: LATERAL SLOT PULL EXHAUST HOOD -->
-  <path d="M 528 200 L 638 200 L 638 308 L 532 308 L 532 272 L 528 272 Z" fill="#fff7ed" stroke="#9a4e12" stroke-width="2.2"/>
+  <path d="M 528 200 L 638 200 L 638 308 L 532 308 L 532 272 L 528 272 Z" fill="#F4F6F8" stroke="#111827" stroke-width="2"/>
   <!-- Slot Opening Gaps -->
-  <rect x="525" y="224" width="10" height="44" fill="#ffffff" stroke="#9a4e12" stroke-width="1.6"/>
-  <line x1="525" y1="238" x2="535" y2="238" stroke="#9a4e12" stroke-width="2"/>
-  <line x1="525" y1="254" x2="535" y2="254" stroke="#9a4e12" stroke-width="2"/>
+  <rect x="525" y="224" width="10" height="44" fill="#FFFFFF" stroke="#0056A3" stroke-width="1.5"/>
+  <line x1="525" y1="238" x2="535" y2="238" stroke="#0056A3" stroke-width="1.8"/>
+  <line x1="525" y1="254" x2="535" y2="254" stroke="#0056A3" stroke-width="1.8"/>
   <!-- Internal Plenum Baffle -->
-  <line x1="566" y1="214" x2="566" y2="288" stroke="#9a4e12" stroke-width="2" stroke-dasharray="4,2"/>
-  <text x="602" y="250" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4e12">PLENUM</text>
-  <text x="602" y="268" text-anchor="middle" font-family="ui-monospace, monospace" font-size="12" fill="#475569">≤5 m/s</text>
+  <line x1="566" y1="214" x2="566" y2="288" stroke="#5B6675" stroke-width="1.8" stroke-dasharray="4,2"/>
+  <text x="602" y="250" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">PLENUM</text>
+  <text x="602" y="268" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#5B6675">≤5 m/s</text>
 
   <!-- Exhaust Riser Duct to Flange Collar -->
-  <rect x="580" y="142" width="56" height="58" fill="#fff7ed" stroke="#9a4e12" stroke-width="2"/>
-  <line x1="608" y1="196" x2="608" y2="150" stroke="#9a4e12" stroke-width="2.5" marker-end="url(#arr-pull)"/>
+  <rect x="580" y="142" width="56" height="58" fill="#F4F6F8" stroke="#111827" stroke-width="1.8"/>
+  <line x1="608" y1="196" x2="608" y2="150" stroke="#111827" stroke-width="2.2" marker-end="url(#arr-pull)"/>
   <!-- Flange Collar (Scope Boundary) -->
-  <rect x="570" y="132" width="76" height="10" fill="#0b1628"/>
-  <line x1="608" y1="132" x2="608" y2="104" stroke="#9a4e12" stroke-width="2.4" stroke-dasharray="4,3"/>
-  <polyline points="608,104 662,104" fill="none" stroke="#9a4e12" stroke-width="2.4" marker-end="url(#arr-pull)"/>
+  <rect x="570" y="132" width="76" height="10" fill="#0056A3"/>
+  <line x1="608" y1="132" x2="608" y2="104" stroke="#0056A3" stroke-width="2.2" stroke-dasharray="4,3"/>
+  <polyline points="608,104 662,104" fill="none" stroke="#0056A3" stroke-width="2.2" marker-end="url(#arr-push)"/>
 
   <!-- RIGHT PANEL: SCOPE BOUNDARY RELAY TO WET SCRUBBER HUB -->
-  <rect x="668" y="88" width="268" height="352" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
-  <rect x="668" y="88" width="268" height="36" rx="3" fill="#0b1628"/>
-  <text x="682" y="111" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#f8fafc">COLLAR SCOPE RELAY</text>
+  <rect x="668" y="88" width="268" height="352" rx="2" fill="#F4F6F8" stroke="#CFD7E0" stroke-width="1.2"/>
+  <rect x="668" y="88" width="268" height="36" fill="#FFFFFF"/>
+  <rect x="668" y="88" width="268" height="2" fill="#0056A3"/>
+  <line x1="668" y1="124" x2="936" y2="124" stroke="#CFD7E0" stroke-width="1"/>
+  <text x="682" y="111" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="600" fill="#111827">COLLAR SCOPE RELAY</text>
 
-  <rect x="680" y="136" width="244" height="100" rx="3" fill="#eff6ff" stroke="#bfdbfe"/>
-  <text x="692" y="157" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#1e3a5f">WET SCRUBBER RELAY</text>
-  <text x="692" y="177" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">Tank scope ends at the rim</text>
-  <text x="692" y="195" font-family="system-ui, sans-serif" font-size="12" fill="#0f172a">hood exhaust flange collar.</text>
-  <text x="692" y="216" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4e12">Relay Q → Emissions Hub</text>
+  <rect x="680" y="136" width="244" height="100" rx="2" fill="#FFFFFF" stroke="#E5E9EF"/>
+  <rect x="680" y="136" width="3" height="100" fill="#0056A3"/>
+  <text x="692" y="157" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#0056A3">WET SCRUBBER RELAY</text>
+  <text x="692" y="177" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">Tank scope ends at the rim</text>
+  <text x="692" y="195" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">hood exhaust flange collar.</text>
+  <text x="692" y="216" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#0056A3">Relay Q → Emissions Hub</text>
 
-  <rect x="680" y="246" width="244" height="94" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
-  <text x="692" y="267" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#9a4e12">VELOCITY RATIOS</text>
-  <text x="692" y="287" font-family="system-ui, sans-serif" font-size="12" fill="#334155">• Slot: 10 m/s (~2,000 FPM)</text>
-  <text x="692" y="305" font-family="system-ui, sans-serif" font-size="12" fill="#334155">• Plenum: ≤ 5 m/s (2:1)</text>
-  <text x="692" y="323" font-family="system-ui, sans-serif" font-size="12" fill="#334155">• Duct: 8–12 m/s PP-H/PPs</text>
+  <rect x="680" y="246" width="244" height="94" rx="2" fill="#FFFFFF" stroke="#E5E9EF"/>
+  <rect x="680" y="246" width="3" height="94" fill="#111827"/>
+  <text x="692" y="267" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">VELOCITY RATIOS</text>
+  <text x="692" y="287" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">• Slot: 10 m/s (~2,000 FPM)</text>
+  <text x="692" y="305" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">• Plenum: ≤ 5 m/s (2:1)</text>
+  <text x="692" y="323" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">• Duct: 8–12 m/s PP-H/PPs</text>
 
-  <rect x="680" y="350" width="244" height="78" rx="3" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="692" y="371" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#991b1b">HCN SEGREGATION</text>
-  <text x="692" y="391" font-family="system-ui, sans-serif" font-size="12" fill="#7f1d1d">Never manifold cyanide baths</text>
-  <text x="692" y="409" font-family="system-ui, sans-serif" font-size="12" fill="#7f1d1d">with acid hoods (fatal HCN).</text>
+  <rect x="680" y="350" width="244" height="78" rx="2" fill="#FFFFFF" stroke="#E5E9EF"/>
+  <rect x="680" y="350" width="3" height="78" fill="#B91C1C"/>
+  <text x="692" y="371" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#B91C1C">HCN SEGREGATION</text>
+  <text x="692" y="391" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">Never manifold cyanide baths</text>
+  <text x="692" y="409" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">with acid hoods (fatal HCN).</text>
 
   <!-- BOTTOM ENGINEERING CAPTURE RATE STRIP -->
-  <rect x="24" y="468" width="912" height="86" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.3"/>
-  <rect x="24" y="468" width="912" height="30" rx="3" fill="#9a4e12"/>
-  <text x="40" y="488" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#ffffff">ACGIH VS-70 OPEN-SURFACE RIM EXHAUST RATES (SI / IMPERIAL)</text>
+  <rect x="24" y="468" width="912" height="86" rx="2" fill="#FFFFFF" stroke="#CFD7E0" stroke-width="1.2"/>
+  <rect x="24" y="468" width="912" height="30" fill="#F4F6F8"/>
+  <rect x="24" y="468" width="912" height="2" fill="#0056A3"/>
+  <line x1="24" y1="498" x2="936" y2="498" stroke="#E5E9EF" stroke-width="1"/>
+  <text x="40" y="488" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" font-weight="600" fill="#111827">ACGIH VS-70 OPEN-SURFACE RIM EXHAUST RATES (SI / IMPERIAL)</text>
 
-  <text x="40" y="518" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#0f172a">AMBIENT (20–40°C):</text>
-  <text x="200" y="518" font-family="system-ui, sans-serif" font-size="12" fill="#334155">1,200–1,600 m³/(h·m²) [65–90 CFM/ft²] — rinse, dilute caustic, cold acid</text>
+  <text x="40" y="518" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">AMBIENT (20–40°C):</text>
+  <text x="200" y="518" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">1,200–1,600 m³/(h·m²) [65–90 CFM/ft²] — rinse, dilute caustic, cold acid</text>
 
-  <text x="40" y="542" font-family="ui-monospace, monospace" font-size="12" font-weight="700" fill="#991b1b">HOT ACID / HF (50–85°C):</text>
-  <text x="244" y="542" font-family="system-ui, sans-serif" font-size="12" fill="#7f1d1d">2,000–2,800 m³/(h·m²) [110–155 CFM/ft²] — Push-Pull when W &gt; 1.2 m</text>
+  <text x="40" y="542" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#B91C1C">HOT ACID / HF (50–85°C):</text>
+  <text x="244" y="542" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">2,000–2,800 m³/(h·m²) [110–155 CFM/ft²] — Push-Pull when W &gt; 1.2 m</text>
 </svg>

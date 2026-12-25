@@ -1184,98 +1184,130 @@
       })
       .join("");
 
-    const topbarHtml = hasTopbar
-      ? ""
-      : `<div class="screener-topbar">
-          <div>
-            <h2>DVS 2205 Pickling Tank Wall, 110% Bund &amp; Rim-Exhaust Calculator</h2>
-          </div>
-          <span class="badge badge-info">100% Browser-Side · Zero Login</span>
-        </div>`;
-
     mountEl.innerHTML = `
-      ${topbarHtml}
-      <div class="screener-tabs" role="tablist" aria-label="Tank geometry calculator mode">
-        ${tabButtonsHtml}
+      <div class="screener-tabbar">
+        <div class="screener-tabs" role="tablist" aria-label="Tank geometry calculator mode">
+          ${tabButtonsHtml}
+        </div>
+        <div class="screener-tabbar-utils no-print">
+          <span class="mono screener-basis-tag">DVS 2205 · EPA 264.175 · ACGIH VS-70</span>
+          <button type="button" class="btn-text-util" id="tk-reset-btn">Reset Defaults</button>
+        </div>
       </div>
+
       <div class="screener-workbench" data-mode="${escapeHtml(mode)}">
         <form class="screener-inputs" id="geo-tank-form" novalidate aria-label="Pickling tank engineering parameters">
-          <!-- Geometry Panel 1: Rectangular Pickling Tank -->
-          <div id="tk-panel-rect" class="screener-tabpanel" role="tabpanel" aria-labelledby="tk-tab-rect" data-tk-panel="rect">
+          <div class="input-group-block">
+            <p class="input-group-title">01 · Tank Geometry</p>
+
+            <!-- Geometry Panel 1: Rectangular Pickling Tank -->
+            <div id="tk-panel-rect" class="screener-tabpanel" role="tabpanel" aria-labelledby="tk-tab-rect" data-tk-panel="rect">
+              <div class="screener-form-grid">
+                <div class="screener-field">
+                  <label for="tk-rect-l">Length L</label>
+                  <div class="input-with-unit">
+                    <input id="tk-rect-l" name="rectL" type="number" min="1000" max="15000" step="100" inputmode="numeric" required>
+                    <span class="input-unit mono">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field">
+                  <label for="tk-rect-w">Width W</label>
+                  <div class="input-with-unit">
+                    <input id="tk-rect-w" name="rectW" type="number" min="600" max="3500" step="50" inputmode="numeric" required>
+                    <span class="input-unit mono">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field">
+                  <label for="tk-rect-h">Total Depth H</label>
+                  <div class="input-with-unit">
+                    <input id="tk-rect-h" name="rectH" type="number" min="800" max="3000" step="50" inputmode="numeric" required>
+                    <span class="input-unit mono">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field">
+                  <label for="tk-rim">Rim Exhaust Hood</label>
+                  <select id="tk-rim" name="rimExhaust">
+                    <option value="yes">Enabled (ACGIH VS-70)</option>
+                    <option value="no">Covered / Unventilated</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Geometry Panel 2: Vertical Cylindrical Storage Tank -->
+            <div id="tk-panel-cyl" class="screener-tabpanel" role="tabpanel" aria-labelledby="tk-tab-cyl" data-tk-panel="cyl" hidden>
+              <div class="screener-form-grid">
+                <div class="screener-field">
+                  <label for="tk-cyl-d">Diameter D</label>
+                  <div class="input-with-unit">
+                    <input id="tk-cyl-d" name="cylD" type="number" min="1000" max="4200" step="100" inputmode="numeric" required>
+                    <span class="input-unit mono">mm</span>
+                  </div>
+                </div>
+                <div class="screener-field">
+                  <label for="tk-cyl-h">Shell Height H</label>
+                  <div class="input-with-unit">
+                    <input id="tk-cyl-h" name="cylH" type="number" min="1500" max="8000" step="100" inputmode="numeric" required>
+                    <span class="input-unit mono">mm</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group-block">
+            <p class="input-group-title">02 · Chemical Duty &amp; Shell</p>
             <div class="screener-form-grid">
-              <div class="screener-field">
-                <label for="tk-rect-l">Length L (1,000–15,000 mm)</label>
-                <input id="tk-rect-l" name="rectL" type="number" min="1000" max="15000" step="100" inputmode="numeric" required>
+              <div class="screener-field screener-field-full">
+                <label for="tk-acid">Acid / Chemical Bath Service</label>
+                <select id="tk-acid" name="acid">${acidOptions}</select>
               </div>
               <div class="screener-field">
-                <label for="tk-rect-w">Width W (600–3,500 mm)</label>
-                <input id="tk-rect-w" name="rectW" type="number" min="600" max="3500" step="50" inputmode="numeric" required>
+                <label for="tk-sg">Specific Gravity</label>
+                <div class="input-with-unit">
+                  <input id="tk-sg" name="sg" type="number" min="0.80" max="2.20" step="0.01" inputmode="decimal" required>
+                  <span class="input-unit mono">SG</span>
+                </div>
               </div>
               <div class="screener-field">
-                <label for="tk-rect-h">Total Depth H (800–3,000 mm)</label>
-                <input id="tk-rect-h" name="rectH" type="number" min="800" max="3000" step="50" inputmode="numeric" required>
+                <label for="tk-temp">Bath Temperature</label>
+                <div class="input-with-unit">
+                  <input id="tk-temp" name="tempC" type="number" min="20" max="95" step="1" inputmode="numeric" required>
+                  <span class="input-unit mono">&deg;C</span>
+                </div>
               </div>
-              <div class="screener-field">
-                <label for="tk-rim">ACGIH Rim Exhaust Hood</label>
-                <select id="tk-rim" name="rimExhaust">
-                  <option value="yes">Yes — Size Rim Exhaust Hood</option>
-                  <option value="no">No — Covered / Unventilated</option>
+              <div class="screener-field screener-field-full">
+                <label for="tk-mat">Tank Shell Material</label>
+                <select id="tk-mat" name="material">${matOptions}</select>
+              </div>
+            </div>
+          </div>
+
+          <div class="input-group-block">
+            <p class="input-group-title">03 · Containment &amp; Basis</p>
+            <div class="screener-form-grid">
+              <div class="screener-field screener-field-full">
+                <label for="tk-bund">Secondary Containment (EPA 40 CFR 264.175)</label>
+                <select id="tk-bund" name="containment">
+                  <option value="bunded-110">110% Secondary Bund / Double-Wall Interstitial</option>
+                  <option value="single-wall">Single-Wall Tank Only (No Bund)</option>
                 </select>
               </div>
             </div>
-          </div>
-
-          <!-- Geometry Panel 2: Vertical Cylindrical Storage Tank -->
-          <div id="tk-panel-cyl" class="screener-tabpanel" role="tabpanel" aria-labelledby="tk-tab-cyl" data-tk-panel="cyl" hidden>
-            <div class="screener-form-grid">
-              <div class="screener-field">
-                <label for="tk-cyl-d">Diameter D (1,000–4,200 mm)</label>
-                <input id="tk-cyl-d" name="cylD" type="number" min="1000" max="4200" step="100" inputmode="numeric" required>
-              </div>
-              <div class="screener-field">
-                <label for="tk-cyl-h">Shell Height H (1,500–8,000 mm)</label>
-                <input id="tk-cyl-h" name="cylH" type="number" min="1500" max="8000" step="100" inputmode="numeric" required>
-              </div>
-            </div>
-          </div>
-
-          <!-- Shared Service, Material & Containment Inputs -->
-          <div class="screener-form-grid" style="margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--border-subtle);">
-            <div class="screener-field screener-field-full">
-              <label for="tk-acid">Acid / Chemical Bath Service</label>
-              <select id="tk-acid" name="acid">${acidOptions}</select>
-            </div>
-            <div class="screener-field">
-              <label for="tk-sg">Specific Gravity (SG)</label>
-              <input id="tk-sg" name="sg" type="number" min="0.80" max="2.20" step="0.01" inputmode="decimal" required>
-            </div>
-            <div class="screener-field">
-              <label for="tk-temp">Bath Temp (20–95°C)</label>
-              <input id="tk-temp" name="tempC" type="number" min="20" max="95" step="1" inputmode="numeric" required>
-            </div>
-            <div class="screener-field screener-field-full">
-              <label for="tk-mat">Tank Shell Material</label>
-              <select id="tk-mat" name="material">${matOptions}</select>
-            </div>
-            <div class="screener-field screener-field-full">
-              <label for="tk-bund">Secondary Containment (EPA 40 CFR 264.175)</label>
-              <select id="tk-bund" name="containment">
-                <option value="bunded-110">110% Secondary Bund / Double-Wall Interstitial</option>
-                <option value="single-wall">Single-Wall Tank Only (No Bund)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="margin-top: 0.9rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
-            <span class="mono" style="font-size: 0.74rem; color: var(--ink-muted);">Freeboard: 200 mm · Basis: DVS 2205 / ACGIH VS-70</span>
-            <button type="button" class="btn btn-sm" id="tk-reset-btn">Reset Defaults</button>
+            <p class="input-basis-note mono">Freeboard: 200 mm · Deflection &le; L/300</p>
           </div>
         </form>
 
-        <div class="screener-outputs" id="tk-outputs" aria-live="polite">
+        <div class="screener-outputs din-datasheet" id="tk-outputs" aria-live="polite">
+          <div class="datasheet-header" id="tk-sheet-head">
+            <span class="datasheet-doc-label">Preliminary Engineering Calculation Sheet</span>
+            <span class="datasheet-code-stamp mono" id="tk-code-stamp">DVS-2205-5</span>
+          </div>
+
           <div class="screener-kpi-grid" id="tk-kpi-grid"></div>
-          <div id="tk-spec-summary" class="callout callout-info" style="margin-top: 0; margin-bottom: 1rem;"></div>
+          <div class="datasheet-ledger-wrap" id="tk-spec-summary"></div>
           <div class="screener-alerts" id="tk-alerts"></div>
+
           <div class="screener-handoff" id="tk-handoff">
             <p id="tk-handoff-copy">
               <strong>Need stamped DVS 2205 calculations, 25 kV spark FAT, or a matched wet scrubber?</strong>
@@ -1284,7 +1316,7 @@
             <div class="screener-action-bar">
               <div class="screener-handoff-actions" id="tk-handoff-links"></div>
               <details class="export-dropdown" id="tk-exports">
-                <summary class="btn btn-secondary">Export &amp; Share &#9662;</summary>
+                <summary class="btn btn-outline btn-sm">Export Datasheet &#9662;</summary>
                 <div class="export-dropdown-menu" role="group" aria-label="Export tank engineering summary">
                   <button type="button" class="export-menu-item" data-tk-export="markdown">Copy Markdown Brief</button>
                   <button type="button" class="export-menu-item" data-tk-export="csv">Download CSV Spec</button>
@@ -1347,6 +1379,7 @@
       panel.hidden = panel.getAttribute("data-tk-panel") !== state.mode;
     });
 
+    const codeStamp = mountEl.querySelector("#tk-code-stamp");
     const kpiGrid = mountEl.querySelector("#tk-kpi-grid");
     const specSummary = mountEl.querySelector("#tk-spec-summary");
     const alertsBox = mountEl.querySelector("#tk-alerts");
@@ -1354,93 +1387,142 @@
     const handoffLinks = mountEl.querySelector("#tk-handoff-links");
     const exportExtra = mountEl.querySelector("#tk-export-extra");
 
-    if (kpiGrid) {
-      const bundBadge =
-        state.containment === "bunded-110"
-          ? `<span class="badge badge-ok" style="margin-left:0.35rem;">110% COMPLIANT</span>`
-          : `<span class="badge badge-warn" style="margin-left:0.35rem;">NO BUND</span>`;
+    if (codeStamp) {
+      codeStamp.textContent = `${governingStdCode} · ${matMeta.code} · ${state.tempC}°C`;
+    }
 
+    const bundStatusHtml =
+      state.containment === "bunded-110"
+        ? `<span class="status-inline status-ok">EPA 110% OK</span>`
+        : `<span class="status-inline status-warn">No Bund</span>`;
+
+    const shipStatusCls = shippingBadgeClass === "badge-ok" ? "status-ok" : "status-warn";
+    const shipStatusHtml = `<span class="status-inline ${shipStatusCls}">${escapeHtml(shippingHeadline)}</span>`;
+
+    if (kpiGrid) {
       kpiGrid.innerHTML = `
         <div class="screener-kpi-card">
-          <span class="screener-kpi-label">Working Volume &amp; Liquid Load</span>
-          <span class="screener-kpi-val">${escapeHtml(workingM3.toFixed(2))} m³ (${escapeHtml(
-        formatNumber(workingLiters, 0)
-      )} L)</span>
-          <span class="screener-kpi-sub">${escapeHtml(
-            formatNumber(workingGal, 0)
-          )} US gal · Brimful ${escapeHtml(brimfulM3.toFixed(2))} m³ · Mass ${escapeHtml(
+          <span class="screener-kpi-label">Working Volume</span>
+          <span class="screener-kpi-val mono">${escapeHtml(workingM3.toFixed(2))} m³</span>
+          <span class="screener-kpi-sub mono">${escapeHtml(formatNumber(workingLiters, 0))} L · ${escapeHtml(
         liquidMassTons.toFixed(1)
       )} t</span>
         </div>
 
         <div class="screener-kpi-card">
-          <span class="screener-kpi-label">${escapeHtml(
-            governingStdCode
-          )} Wall &amp; Hydrostatic Head</span>
-          <span class="screener-kpi-val">${escapeHtml(String(wallThicknessMm))} mm wall · ${escapeHtml(
-        pressureKpa.toFixed(1)
-      )} kPa</span>
-          <span class="screener-kpi-sub">${escapeHtml(pressurePsi.toFixed(2))} psi base head · ${
-        ribSpacingMm
-          ? `Steel girth ribs ~${escapeHtml(String(ribSpacingMm))} mm pitch`
-          : "Tapered/stepped cylindrical base course"
+          <span class="screener-kpi-label">${escapeHtml(governingStdCode)} Wall</span>
+          <span class="screener-kpi-val mono">${escapeHtml(String(wallThicknessMm))} mm</span>
+          <span class="screener-kpi-sub mono">${escapeHtml(pressureKpa.toFixed(1))} kPa · ${
+        ribSpacingMm ? `Ribs ~${escapeHtml(String(ribSpacingMm))} mm` : "Stepped shell"
       }</span>
         </div>
 
         <div class="screener-kpi-card">
-          <span class="screener-kpi-label">110% Secondary Bund (EPA 264.175) ${bundBadge}</span>
-          <span class="screener-kpi-val">&ge; ${escapeHtml(minBundM3.toFixed(2))} m³</span>
-          <span class="screener-kpi-sub">Minimum impervious containment capacity</span>
-          <span class="badge ${escapeHtml(
-            shippingBadgeClass
-          )}">${escapeHtml(shippingHeadline)}</span>
+          <span class="screener-kpi-label">110% Bund Min.</span>
+          <span class="screener-kpi-val mono">&ge; ${escapeHtml(minBundM3.toFixed(2))} m³</span>
+          <span class="screener-kpi-sub">${bundStatusHtml}</span>
         </div>
 
         <div class="screener-kpi-card">
           <span class="screener-kpi-label">${
-            state.mode === "rect"
-              ? "ACGIH VS-70 Rim Exhaust"
-              : "Storage Tank Vent Scrubber"
+            state.mode === "rect" ? "Rim Exhaust (VS-70)" : "Tank Vent Airflow"
           }</span>
-          <span class="screener-kpi-val">${
-            rimExhaustM3h > 0
-              ? `${escapeHtml(formatNumber(rimExhaustM3h, 0))} m³/h (${escapeHtml(
-                  formatNumber(rimExhaustCfm, 0)
-                )} CFM)`
-              : "Disabled"
+          <span class="screener-kpi-val mono">${
+            rimExhaustM3h > 0 ? `${escapeHtml(formatNumber(rimExhaustM3h, 0))} m³/h` : "Disabled"
           }</span>
-          <span class="screener-kpi-sub">${escapeHtml(hoodConfig)}${
-        collarDiaMm > 0 ? ` · Collar ~DN${escapeHtml(String(collarDiaMm))}` : ""
-      }</span>
+          <span class="screener-kpi-sub mono">${
+            rimExhaustM3h > 0 ? `${escapeHtml(formatNumber(rimExhaustCfm, 0))} CFM` : "Covered bath"
+          }</span>
         </div>
       `;
     }
 
     if (specSummary) {
+      const dimLabel =
+        state.mode === "rect"
+          ? `${formatNumber(state.rectL, 0)} × ${formatNumber(state.rectW, 0)} × ${formatNumber(
+              state.rectH,
+              0
+            )} mm`
+          : `Ø${formatNumber(state.cylD, 0)} × ${formatNumber(state.cylH, 0)} mm`;
+
       specSummary.innerHTML = `
-        <span class="callout-title">Preliminary DVS 2205 &amp; FAT Protocol — ${escapeHtml(
-          matMeta.code
-        )} / ${escapeHtml(acidMeta.shortLabel)}</span>
-        <p style="font-size: 0.875rem; margin-bottom: 0.35rem;">
-          <strong>Process Note:</strong> ${escapeHtml(acidMeta.note)}<br>
-          <strong>FAT Inspection Gate:</strong> ${escapeHtml(matMeta.sparkNote)}
-        </p>
-        <p style="font-size: 0.8rem; color: var(--ink-muted); margin: 0;">
-          <strong>Chemical Resistance Cross-Check (143 Chemicals × 8 Materials):</strong>
-          Verify exact concentration &amp; temperature rating in
-          <a href="${escapeHtml(
-            CHEMRESIST_DB_URL
-          )}" target="_blank" rel="noopener noreferrer">OpenAbatement/chemresist-db</a> before locking liner resin.
-        </p>
+        <table class="calc-ledger" aria-label="Preliminary engineering calculation ledger">
+          <thead>
+            <tr>
+              <th scope="col">Parameter</th>
+              <th scope="col" class="num-col">Calculated Output</th>
+              <th scope="col">Engineering Basis &amp; Code</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Geometry &amp; Brimful Cap.</th>
+              <td class="num-col mono">${escapeHtml(brimfulM3.toFixed(2))} m³ (${escapeHtml(
+        formatNumber(workingGal, 0)
+      )} gal)</td>
+              <td>${escapeHtml(dimLabel)} · 200 mm freeboard</td>
+            </tr>
+            <tr>
+              <th scope="row">Base Hydrostatic Head</th>
+              <td class="num-col mono">${escapeHtml(pressureKpa.toFixed(1))} kPa (${escapeHtml(
+        pressurePsi.toFixed(2)
+      )} psi)</td>
+              <td>P = &rho;&middot;g&middot;h at SG ${escapeHtml(state.sg.toFixed(2))} · ${escapeHtml(
+        liquidMassTons.toFixed(1)
+      )} t liquid mass</td>
+            </tr>
+            <tr>
+              <th scope="row">Reinforcement &amp; Bow</th>
+              <td class="num-col mono">${
+                ribSpacingMm
+                  ? `~${escapeHtml(String(ribSpacingMm))} mm rib pitch`
+                  : "Stepped cylinder"
+              }</td>
+              <td>${escapeHtml(governingStdCode)} · Wall deflection &le; L/300</td>
+            </tr>
+            <tr>
+              <th scope="row">40HQ Container Fit</th>
+              <td class="num-col">${shipStatusHtml}</td>
+              <td>Monolithic cutoff: W/OD &le; 2,200 mm &amp; L &le; 11,500 mm</td>
+            </tr>
+            <tr>
+              <th scope="row">${
+                state.mode === "rect" ? "Hood &amp; Collar Spec" : "Vent &amp; Collar Spec"
+              }</th>
+              <td class="num-col mono">${
+                collarDiaMm > 0 ? `Collar ~DN${escapeHtml(String(collarDiaMm))}` : "Not sized"
+              }</td>
+              <td>${escapeHtml(hoodConfig)}</td>
+            </tr>
+            <tr>
+              <th scope="row">Process &amp; Resin Check</th>
+              <td class="num-col mono">${escapeHtml(matMeta.code)} / ${escapeHtml(
+        acidMeta.shortLabel
+      )}</td>
+              <td>${escapeHtml(acidMeta.note)} Verify in <a href="${escapeHtml(
+        CHEMRESIST_DB_URL
+      )}" target="_blank" rel="noopener noreferrer">ChemResistDB &nearr;</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Pre-Shipment FAT Gate</th>
+              <td class="num-col mono">25 kV + 24h Hydro</td>
+              <td>${escapeHtml(matMeta.sparkNote)}</td>
+            </tr>
+          </tbody>
+        </table>
       `;
     }
 
     if (alertsBox) {
       if (!alerts.length) {
         alertsBox.innerHTML = `
-          <div class="callout callout-ok">
-            <span class="callout-title">Screening Clear — Within Conservative DVS 2205 &amp; 40HQ Envelope</span>
-            <p style="font-size: 0.875rem;">No critical thermal-creep, HF-vs-FRP, heavy-SG, 110%-bund, or 40HQ oversize red flags triggered. Confirm live thermal upset peaks, crane/hoist impact loads, and full chemical trace species before final DVS 2205 FEA sign-off.</p>
+          <div class="gate-row gate-ok">
+            <span class="gate-code mono">PASS</span>
+            <div class="gate-body">
+              <strong>All 5 DVS 2205, Chemical, 110% Bund &amp; 40HQ Gates Clear</strong>
+              <p>Within conservative preliminary screening limits. Confirm live thermal upset peaks, crane impact loads, and exact chemical trace species before final FEA sign-off.</p>
+            </div>
           </div>
         `;
       } else {
@@ -1448,14 +1530,18 @@
           .map((alert) => {
             const cls =
               alert.severity === "danger"
-                ? "callout-danger"
+                ? "gate-danger"
                 : alert.severity === "warn"
-                ? "callout-warn"
-                : "callout-info";
+                ? "gate-warn"
+                : "gate-info";
+            const tag = alert.severity === "danger" ? "CRITICAL" : alert.severity === "warn" ? "CHECK" : "INFO";
             return `
-              <div class="callout ${cls}">
-                <span class="callout-title">${escapeHtml(alert.title)}</span>
-                <p style="font-size: 0.875rem;">${escapeHtml(alert.detail)}</p>
+              <div class="gate-row ${cls}">
+                <span class="gate-code mono">${tag}</span>
+                <div class="gate-body">
+                  <strong>${escapeHtml(alert.title)}</strong>
+                  <p>${escapeHtml(alert.detail)}</p>
+                </div>
               </div>
             `;
           })
@@ -1486,7 +1572,7 @@
         <a class="btn btn-primary" href="${escapeHtml(
           rfqHandoffUrl
         )}" target="_blank" rel="noopener">Request Tank Quote &rarr;</a>
-        <a class="btn btn-teal" href="${escapeHtml(
+        <a class="relay-link" href="${escapeHtml(
           scrubberRelayUrl
         )}" target="_blank" rel="noopener">${escapeHtml(scrubberBtnLabel)}</a>
       `;
