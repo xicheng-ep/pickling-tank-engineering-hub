@@ -10,25 +10,6 @@
         <h1>{{ARTICLE_TITLE}}</h1>
         <p class="subhero-brief">{{ARTICLE_SUBTITLE}}</p>
       </div>
-
-      <div class="subhero-actions no-print">
-        <details class="cite-popover">
-          <summary class="btn btn-outline btn-sm">Cite &amp; Export &#9662;</summary>
-          <div class="cite-popover-panel" role="group" aria-label="Article citation and export options">
-            <span class="cite-popover-heading">Copy Article Citation</span>
-            <div class="cite-popover-grid">
-              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="apa">APA</button>
-              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="ieee">IEEE</button>
-              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="bibtex">BibTeX</button>
-              <button type="button" class="btn btn-outline btn-sm" data-copy-citation="markdown">Markdown</button>
-            </div>
-            <hr class="cite-popover-divider">
-            <a class="cite-popover-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Article Markdown (.md)</a>
-            <a class="cite-popover-link" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open Tank Calculator</a>
-          </div>
-        </details>
-        <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
-      </div>
     </div>
   </div>
 </header>
@@ -75,6 +56,28 @@
     </article>
 
     <aside class="doc-sidebar" aria-label="Document navigation and control panel">
+      <div class="sidebar-group no-print">
+        <p class="sidebar-title">Cite &amp; Print</p>
+        <div class="sidebar-cite-actions">
+          <details class="cite-popover">
+            <summary class="btn btn-outline btn-sm">Cite &amp; Export &#9662;</summary>
+            <div class="cite-popover-panel" role="group" aria-label="Article citation and export options">
+              <span class="cite-popover-heading">Copy Article Citation</span>
+              <div class="cite-popover-grid">
+                <button type="button" class="btn btn-outline btn-sm" data-copy-citation="apa">APA</button>
+                <button type="button" class="btn btn-outline btn-sm" data-copy-citation="ieee">IEEE</button>
+                <button type="button" class="btn btn-outline btn-sm" data-copy-citation="bibtex">BibTeX</button>
+                <button type="button" class="btn btn-outline btn-sm" data-copy-citation="markdown">Markdown</button>
+              </div>
+              <hr class="cite-popover-divider">
+              <a class="cite-popover-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Article Markdown (.md)</a>
+              <a class="cite-popover-link" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open Tank Calculator</a>
+            </div>
+          </details>
+          <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
+        </div>
+      </div>
+
       <div class="sidebar-group">
         <p class="sidebar-title">On This Page</p>
         <nav class="toc-nav" aria-label="Table of contents">

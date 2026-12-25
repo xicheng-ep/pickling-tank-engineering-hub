@@ -73,6 +73,7 @@ const PERMANENT_REDLINE_RULES = [
   { label: 'Legacy plastic-xc.com WP typo (Baoan District)', regex: /\bbao['’ -]?an\b/gi },
   { label: 'Legacy plastic-xc.com WP postal typo (+518000)', regex: /\+518000\b/g },
   { label: 'Unverified YouTube channel URL', regex: /youtube\.com\/@XichengEP/gi },
+  { label: 'Dead GitHub OpenAbatement 404 link', regex: /github\.com\/OpenAbatement/gi },
 ];
 
 const SIBLING_XICHENG_DOMAINS = [
@@ -214,6 +215,7 @@ function isPbnSiblingDomain(urlString, forbiddenDomains) {
 
 function isCompanionFleetPathname(pathname) {
   const lower = String(pathname || '').toLowerCase();
+  if (lower === '/' || lower === '/api/organization.json' || lower === '/api/products.json') return true;
   return COMPANION_FLEET_PATHS.some((prefix) => lower === prefix || lower.startsWith(`${prefix}/`));
 }
 
@@ -331,19 +333,30 @@ async function main() {
   const failures = [];
   const summaryRows = [];
 
-  // Gate 1: Required files
+  // Gate 1: Required files (+ IndexNow verification key file if configured)
+  const requiredList = [...REQUIRED_FILES];
+  const configuredIndexNowKey = String(config.seo?.indexNowKey || '').trim();
+  if (configuredIndexNowKey) {
+    requiredList.push(`${configuredIndexNowKey}.txt`);
+  }
   let missingCount = 0;
-  for (const reqFile of REQUIRED_FILES) {
+  for (const reqFile of requiredList) {
     const info = await fileExists(path.join(opts.distDir, reqFile));
     if (!info || (!ALLOW_EMPTY_FILES.has(reqFile) && info.size === 0)) {
       missingCount++;
       failures.push(`[Required Files] Missing or empty: dist/${reqFile}`);
+    } else if (configuredIndexNowKey && reqFile === `${configuredIndexNowKey}.txt`) {
+      const actualKey = (await readFile(path.join(opts.distDir, reqFile), 'utf8')).trim();
+      if (actualKey !== configuredIndexNowKey) {
+        missingCount++;
+        failures.push(`[IndexNow] dist/${reqFile} content "${actualKey}" does not match configured key.`);
+      }
     }
   }
   summaryRows.push({
     gate: '1. Required GEO Files',
     status: missingCount === 0 ? 'PASS' : 'FAIL',
-    details: `${REQUIRED_FILES.length - missingCount}/${REQUIRED_FILES.length} present`,
+    details: `${requiredList.length - missingCount}/${requiredList.length} present`,
   });
 
   // Gate 2: CNAME & Deploy Mode
@@ -449,10 +462,24 @@ async function main() {
       failures.push(`[HTML] dist/${htmlFile.relPath} contains invalid nested <ul><ul>.`);
     }
 
+    const decodeBasicEntities = (s) =>
+      String(s || '')
+        .replace(/&amp;/g, '&')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'");
+
     const titleMatch = strippedHtml.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i);
     if (!titleMatch || !titleMatch[1].trim()) {
       htmlMetaErrors++;
       failures.push(`[HTML Meta] dist/${htmlFile.relPath} missing non-empty <title>.`);
+    } else {
+      const decodedTitle = decodeBasicEntities(titleMatch[1].trim());
+      if (decodedTitle.length > 65) {
+        htmlMetaErrors++;
+        failures.push(`[HTML Meta] dist/${htmlFile.relPath} <title> exceeds 65 chars (${decodedTitle.length}): "${decodedTitle}".`);
+      }
     }
 
     const metaTags = extractTags(strippedHtml, 'meta');
@@ -465,6 +492,12 @@ async function main() {
     if (!descMeta || !(descMeta.content || '').trim()) {
       htmlMetaErrors++;
       failures.push(`[HTML Meta] dist/${htmlFile.relPath} missing <meta name="description">.`);
+    } else {
+      const decodedDesc = decodeBasicEntities(descMeta.content.trim());
+      if (decodedDesc.length > 160) {
+        htmlMetaErrors++;
+        failures.push(`[HTML Meta] dist/${htmlFile.relPath} <meta name="description"> exceeds 160 chars (${decodedDesc.length}).`);
+      }
     }
     const refMeta = metaTags.find((m) => (m.name || '').toLowerCase() === 'referrer');
     if (!refMeta || (refMeta.content || '').toLowerCase() !== 'strict-origin-when-cross-origin') {

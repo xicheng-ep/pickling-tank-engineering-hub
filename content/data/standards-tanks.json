@@ -1,7 +1,22 @@
 {
-  "datasetVersion": "1.0.0",
+  "datasetVersion": "1.1.0",
   "lastVerified": "2026-12-25",
-  "disclaimer": "Engineering structural, secondary containment, and open-surface capture reference compiled from DVS 2205 (Parts 1, 2, 4, 5), EN 12573 (Parts 1–4), US EPA 40 CFR 264.175 (paired with CIRIA C736 / HSE 110% bunding), and ACGIH Industrial Ventilation Manual VS-70. Always validate acid chemical compatibility across 143 industrial chemicals and 20°C / 60°C / 80°C tiers in OpenAbatement/chemresist-db and verify local building, seismic, and environmental codes prior to issuing stamped fabrication drawings.",
+  "manufacturerAttribution": {
+    "division": "XICHENG EP Tank Engineering",
+    "divisionUrl": "https://pickling-tank.com",
+    "rfqUrl": "https://pickling-tank.com/request-a-quote/",
+    "parentManufacturer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司)",
+    "flagshipUrl": "https://plastic-xc.com",
+    "founded": "2009",
+    "productionNetwork": "4 China bases (Shaoguan, Kunshan, Hai'an, Mingguang) + 30+ domestic factories + 2 Vietnam branches (Bac Giang est. 2023 & Ho Chi Minh City)",
+    "fabricationEnvelope": "0.2–80 m³ DVS 2205 / EN 12573 rectangular pickling, galvanizing, plating & vertical cylindrical acid storage tanks, 110% EPA 40 CFR 264.175 bunds & ACGIH VS-70 rim-exhaust hoods",
+    "certificationsCount": 11,
+    "leadTime": "15–30 working days",
+    "moq": "1 Set",
+    "contactEmail": "xicheng023@outlook.com",
+    "contactPhone": "+86 189 2745 6906"
+  },
+  "disclaimer": "Engineering structural, secondary containment, and open-surface capture reference compiled by XICHENG EP Tank Engineering (pickling-tank.com / parent flagship plastic-xc.com) from DVS 2205 (Parts 1, 2, 4, 5), EN 12573 (Parts 1–4), US EPA 40 CFR 264.175 (paired with CIRIA C736 / HSE 110% bunding), and ACGIH Industrial Ventilation Manual VS-70. Always validate acid chemical compatibility across concentration and 20°C / 60°C / 80°C tiers against DVS 2205-1 Supplement / DIN 8078 chemical-resistance tables and verify local building, seismic, and environmental codes prior to issuing stamped fabrication drawings.",
   "standards": [
     {
       "code": "DVS-2205-1",
@@ -16,7 +31,7 @@
       "inspectionAndFat": "Virgin resin & rod MTC lot verification (DIN 8077/8078, MFR 0.3–0.6 g/10 min for PP-H) + destructive witness coupon qualification (DVS 2203).",
       "keyRedFlag": "Designing hot 60–85°C acid tanks using 20°C short-term tensile yield strength instead of DVS 2205-1 creep curves under-sizes wall thickness by 30–60%.",
       "sourceUrl": "https://www.dvs-regelwerk.de/",
-      "sitePermitCaveat": "Chemical reduction factor A2 must be confirmed per exact acid concentration and oxidizer presence (verify in ChemResistDB / DIBt media lists)."
+      "sitePermitCaveat": "Chemical reduction factor A2 must be confirmed per exact acid concentration and oxidizer presence (verify against DVS 2205-1 Supplement / DIN 8078 and DIBt chemical-resistance media lists)."
     },
     {
       "code": "DVS-2205-2",

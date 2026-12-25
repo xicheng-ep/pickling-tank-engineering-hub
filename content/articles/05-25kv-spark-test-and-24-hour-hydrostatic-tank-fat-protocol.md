@@ -1,13 +1,15 @@
 ---
 slug: "25kv-spark-test-and-24-hour-hydrostatic-tank-fat-protocol"
 title: "25 kV High-Voltage Spark Test & 24-Hour Hydrostatic Tank FAT Protocol: Pre-Shipment Inspection & 40HQ Export QC"
+metaTitle: "25 kV Spark Test & 24h Hydrostatic Tank FAT | XICHENG EP"
 subtitle: "Why spark testing must precede water fill, measuring <=L/300 sidewall deflection under brimful static head, virgin PP-H MTC verification, and modular 40HQ loading"
 description: "Turnkey 5-gate Factory Acceptance Test (FAT) inspection protocol for DVS 2205 and EN 12573 thermoplastic pickling and acid storage tanks, detailing 15–25 kV spark holiday tests, 24-hour hydrostatic deflection checks, and 40HQ export packing."
+metaDescription: "5-gate DVS 2205/EN 12573 tank FAT: DIN 8077 MTC, 25 kV DVS 2206 spark test before water fill, 24h hydro L/300 deflection & 40HQ crating by XICHENG EP."
 category: "FAT Inspection & Export"
-datePublished: "2026-01-15"
+datePublished: "2026-10-28"
 dateModified: "2026-12-25"
 readingTime: "9 min read"
-directAnswer: "Every welded thermoplastic pickling or acid storage tank must pass a strict 5-gate Factory Acceptance Test before export crating: virgin resin MTC lot audit, ultrasonic wall and rib inspection, 100% 15–25 kV DVS 2206 dielectric spark testing BEFORE water filling, a 24-hour brimful hydrostatic leak and <=L/300 deflection check, and ISO 40HQ clearance verification."
+directAnswer: "Every welded thermoplastic pickling or acid storage tank fabricated by XICHENG EP Tank Engineering (XICHENG EP LTD, pickling-tank.com) must pass a strict 5-gate Factory Acceptance Test before export crating: DIN 8077/8078 virgin resin MTC audit, ultrasonic wall and rib inspection, 100% 15–25 kV DVS 2206 spark testing BEFORE water filling, a 24-hour brimful hydrostatic leak and <=L/300 deflection check, and ISO 40HQ clearance verification."
 keyTakeaways:
   - "Always run 100% 15–25 kV high-voltage spark testing BEFORE filling the tank with water—moisture trapped inside microscopic pinholes invalidates dielectric testing and ruins rework weld fusion."
   - "Verify sidewall mid-span horizontal bow under 24-hour full hydrostatic head stays within <= L/300 with zero residual permanent bow after draining."
@@ -29,7 +31,7 @@ order: 5
 
 ## Why Skipping Pre-Shipment Tank FAT Costs 10× on Site
 
-Once a `20 m³` pickling tank or `40 m³` vertical hydrochloric acid silo leaves the workshop, clears overseas customs, and gets craned into a sunken acid trench, repairing a leaking bottom-corner weld or undersized reinforcing rib becomes an operational nightmare. Requiring a witnessed—or continuously video-recorded—**5-Gate Factory Acceptance Test (FAT)** before releasing final balance payment catches 100% of resin, weld, and stiffness defects at the manufacturer's shop floor.
+Once a `20 m³` pickling tank or `40 m³` vertical hydrochloric acid silo leaves the workshop, clears overseas customs, and gets craned into a sunken acid trench, repairing a leaking bottom-corner weld or undersized reinforcing rib becomes an operational nightmare. Across all 4 China production bases (`Shaoguan`, `Kunshan`, `Hai'an`, `Mingguang`) and its `Bac Giang` Vietnam plant, **XICHENG EP LTD** (`ISO 9001`, `ISO 14001`, `CE ×4`) provides live remote video witness of this **5-Gate Factory Acceptance Test (FAT)** before container loading—catching 100% of resin, weld, and stiffness defects at the shop floor.
 
 ## The 5-Gate DVS 2205 / EN 12573 Pre-Shipment Tank FAT Matrix
 
@@ -54,7 +56,7 @@ A tank that does not leak with cold water can still fail structurally once fille
 1. **Dry Baseline Reading (`T = 0 h`):** Stretch a taut piano wire or set a laser straightedge horizontally across the longest tank sidewall at `0.40 × H` (zone of maximum bending moment) and record millimeter clearance at `1/4`, `1/2`, and `3/4` span.
 2. **Full Static Hold Reading (`T = 24 h`):** Fill the tank to brimful working level (`H_total - freeboard`, or full overflow height) and re-measure clearance at identical stations after 24 hours.
 3. **Pass Threshold Check:** Confirm net outward deflection `δ = (Reading_24h - Reading_0h) <= L_bay / 300` (for example, `<= 6.7 mm` on a `2,000 mm` wall bay, or `< 10 mm` across a full reinforced `3,000 mm` span) AND confirm elastic recovery back toward zero after draining.
-4. **Separate Inner vs. Outer Bund Hydrotest:** On integral double-wall `110%` tanks, fill the primary inner tank first for 24 hours (inspecting the dry annular interstitial port for zero moisture!), then separately fill the outer bund annulus to verify secondary-wall integrity.
+4. **Separate Inner vs. Outer Bund Hydrotest:** On integral double-wall `110%` tanks, fill the primary inner tank first for 24 hours (inspecting the dry annular interstitial port for zero moisture!), then separately fill the outer bund annulus to verify secondary-wall integrity. **XICHENG EP Tank Engineering** delivers timestamped deflection-gauge photos and a signed 5-gate FAT dossier with every vessel (`MOQ 1 Set`, `1-Year Mechanical` warranty).
 
 ## Exporting Large Pickling Tanks Inside Standard 40HQ Containers
 

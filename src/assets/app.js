@@ -38,7 +38,8 @@
   const CONTAINER_40HQ_MAX_LENGTH_MM = 11500;
   const PUSH_PULL_WIDTH_MM = 1200;
 
-  const CHEMRESIST_DB_URL = "https://github.com/OpenAbatement/chemresist-db";
+  const THERMOPLASTIC_HUB_URL =
+    "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/standards/";
   const DEFAULT_RFQ_URL = "https://pickling-tank.com/request-a-quote/";
   const DEFAULT_FLAGSHIP_RFQ_URL = "https://plastic-xc.com/contact-us/";
   const DEFAULT_SCRUBBER_HUB_URL =
@@ -92,7 +93,7 @@
       defaultSg: 1.25,
       scrubberGas: "H2SO4",
       highEvolution: true,
-      note: "Strong oxidizing hexavalent chrome/plating mist requires high-capture push-pull rim exhaust and mesh-pad mist elimination; verify oxidizer limit in ChemResistDB.",
+      note: "Strong oxidizing hexavalent chrome/plating mist requires high-capture push-pull rim exhaust and mesh-pad mist elimination; verify oxidizer limit per DVS 2205-1 Supplement.",
     },
     naoh: {
       id: "naoh",
@@ -101,7 +102,7 @@
       defaultSg: 1.3,
       scrubberGas: "NH3",
       highEvolution: false,
-      note: "High-density caustic degreasing tanks require creep-checked PP-H or CPVC; avoid PVDF above 60°C at pH > 12 (verify in ChemResistDB).",
+      note: "High-density caustic degreasing tanks require creep-checked PP-H or CPVC; avoid PVDF above 60°C at pH > 12 (verify per DVS 2205-1 / DIN 8078).",
     },
     h2so4_98: {
       id: "h2so4_98",
@@ -110,7 +111,7 @@
       defaultSg: 1.84,
       scrubberGas: "H2SO4",
       highEvolution: false,
-      note: "Extreme density (SG 1.84) + violent exothermic dilution with water + strong oxidizer; verify resin suitability in ChemResistDB and reinforce tank base/knuckle.",
+      note: "Extreme density (SG 1.84) + violent exothermic dilution with water + strong oxidizer; verify resin suitability per DVS 2205-1 Supplement and reinforce tank base/knuckle.",
     },
   });
 
@@ -776,7 +777,7 @@
           severity: "danger",
           title: "FATAL MATERIAL RED FLAG — HNO3 + HF Strictly BANS Glass-Fiber FRP-VE",
           detail:
-            "Hydrofluoric acid rapidly etches silica glass reinforcement (SiO2 + 4HF -> SiF4), causing structural delamination and catastrophic acid tank rupture. Switch immediately to Virgin PP-H (<=60°C) or PVDF (>60°C) and verify concentration in ChemResistDB.",
+            "Hydrofluoric acid rapidly etches silica glass reinforcement (SiO2 + 4HF -> SiF4), causing structural delamination and catastrophic acid tank rupture. Switch immediately to Virgin PP-H (<=60°C) or PVDF (>60°C) and verify concentration per DVS 2205-1 Supplement.",
         });
       } else {
         alerts.push({
@@ -795,7 +796,7 @@
         code: "TANK_THERMAL_CREEP_LIMIT",
         severity: "danger",
         title: `THERMAL RED FLAG — ${state.tempC}°C Exceeds ${matMeta.code} Continuous Limit (>${matMeta.maxTempC}°C)`,
-        detail: `Long-term creep modulus Ec(t,T) per DVS 2205-1 collapses above ${matMeta.maxTempC}°C for ${matMeta.code}. Upgrade shell/liner to PVDF (<=120°C) or CPVC (<=80°C, verify fluid compatibility in ChemResistDB) and use dense PP-encapsulated steel girth ribs.`,
+        detail: `Long-term creep modulus Ec(t,T) per DVS 2205-1 collapses above ${matMeta.maxTempC}°C for ${matMeta.code}. Upgrade shell/liner to PVDF (<=120°C) or CPVC (<=80°C, verify fluid compatibility per DVS 2205-1 Supplement) and use dense PP-encapsulated steel girth ribs.`,
       });
     } else if (state.tempC > matMeta.creepWarnC) {
       alerts.push({
@@ -804,7 +805,7 @@
         title: `CREEP DERATING FLAG — ${state.tempC}°C Exceeds ${matMeta.code} ${matMeta.creepWarnC}°C Structural Threshold`,
         detail: `Above ${matMeta.creepWarnC}°C continuous duty, ${matMeta.code} creep modulus Ec(t,T) drops significantly (DVS 2205-1). Specify thicker sheet (${wallThicknessMm} mm+), tight PP-encapsulated steel girth ribs${
           ribSpacingMm ? ` (~${ribSpacingMm} mm pitch)` : ""
-        }, or upgrade to PVDF/CPVC after checking ChemResistDB.`,
+        }, or upgrade to PVDF/CPVC after checking DVS 2205-1 Supplement / DIN 8078 tables.`,
       });
     }
 
@@ -812,7 +813,7 @@
     if (state.sg >= 1.35 || state.acid === "h2so4_98") {
       const concNote =
         state.acid === "h2so4_98"
-          ? " Concentrated 98% H2SO4 carries severe exothermic dilution-boil hazard on water contact and strongly oxidizes standard polyolefins at elevated temperature — verify resin selection in ChemResistDB."
+          ? " Concentrated 98% H2SO4 carries severe exothermic dilution-boil hazard on water contact and strongly oxidizes standard polyolefins at elevated temperature — verify resin selection per DVS 2205-1 Supplement / DIN 8078."
           : "";
       alerts.push({
         code: "TANK_HEAVY_SG_HYDROSTATIC",
@@ -857,7 +858,7 @@
         severity: "danger",
         title: "CHEMISTRY GUARDRAIL — Hot Strong Caustic (NaOH >55°C) Attacks PVDF",
         detail:
-          "Strong alkali solutions (>pH 12) at elevated temperature cause stress cracking and dehydrofluorination in PVDF. Use Beta-Nucleated PP-H or CPVC and confirm in ChemResistDB.",
+          "Strong alkali solutions (>pH 12) at elevated temperature cause stress cracking and dehydrofluorination in PVDF. Use Beta-Nucleated PP-H or CPVC and confirm per DVS 2205-1 Supplement / DIN 8078.",
       });
     }
 
@@ -1030,7 +1031,7 @@
     lines.push(
       ``,
       `## 4. Next Verification & Handoff Links`,
-      `- Chemical resistance verification (143 chemicals × 8 materials): ${CHEMRESIST_DB_URL}`,
+      `- Polymer & welding standards reference (DVS 2205-1 / DVS 2207): ${THERMOPLASTIC_HUB_URL}`,
       `- Tank stamped drawing / DVS 2205 RFQ handoff: ${rfqHandoffUrl}`,
       `- Downstream acid-mist wet scrubber sizing relay: ${scrubberRelayUrl}`
     );
@@ -1138,7 +1139,7 @@
         tankRfqHandoffUrl: result.rfqHandoffUrl,
         scrubberRelayUrl: result.scrubberRelayUrl,
         flagshipRelayUrl: result.flagshipRelayUrl,
-        chemResistDbUrl: CHEMRESIST_DB_URL,
+        thermoplasticStandardsUrl: THERMOPLASTIC_HUB_URL,
       },
     };
     return JSON.stringify(payload, null, 2);
@@ -1500,9 +1501,9 @@
               <td class="num-col mono">${escapeHtml(matMeta.code)} / ${escapeHtml(
         acidMeta.shortLabel
       )}</td>
-              <td>${escapeHtml(acidMeta.note)} Verify in <a href="${escapeHtml(
-        CHEMRESIST_DB_URL
-      )}" target="_blank" rel="noopener noreferrer">ChemResistDB &nearr;</a></td>
+              <td>${escapeHtml(acidMeta.note)} See <a href="${escapeHtml(
+        THERMOPLASTIC_HUB_URL
+      )}" target="_blank" rel="noopener noreferrer">Thermoplastic Standards Hub &nearr;</a></td>
             </tr>
             <tr>
               <th scope="row">Pre-Shipment FAT Gate</th>

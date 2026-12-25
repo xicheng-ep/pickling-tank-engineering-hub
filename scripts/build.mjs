@@ -28,7 +28,9 @@ const DEFAULT_FALLBACK_CONFIG = {
     id: 'pickling-tank',
     name: 'DVS 2205 Pickling, Galvanizing & Chemical Storage Tank Engineering Hub',
     shortName: 'XICHENG EP Tank Engineering',
-    titleSuffix: '| XICHENG EP Tank Engineering',
+    titleSuffix: '| XICHENG EP',
+    metaTitle: 'DVS 2205 Pickling & Chemical Tank Engineering Hub | XICHENG EP',
+    metaDescription: 'Open DVS 2205 & EN 12573 pickling tank sizing, 110% EPA bunding, ACGIH VS-70 rim exhaust & 25 kV/24h FAT reference by XICHENG EP LTD (pickling-tank.com).',
     eyebrow: 'Open DVS 2205 / EN 12573 Thermoplastic Tank & Containment Registry',
     tagline: 'DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175 & ACGIH VS-70 Standards',
     description: 'Open-access industrial thermoplastic pickling and chemical storage tank engineering reference.',
@@ -87,7 +89,7 @@ const DEFAULT_FALLBACK_CONFIG = {
     rimExhaust: 'yes',
   },
   seo: {
-    indexNowKey: '',
+    indexNowKey: '55d2dcbbcfd3b7f1f8956a72a1be0001',
     ogImage: '/assets/media/fat-hydrostatic-leak-test-yard.webp',
     twitterCard: 'summary_large_image',
     aiBotsAllowed: [
@@ -101,12 +103,17 @@ const DEFAULT_FALLBACK_CONFIG = {
       'Claude-User',
       'Googlebot',
       'Google-Extended',
+      'GoogleOther',
       'Bingbot',
       'Applebot',
       'Applebot-Extended',
       'Meta-ExternalAgent',
       'Meta-ExternalFetcher',
       'CCBot',
+      'DuckAssistBot',
+      'MistralAI-User',
+      'Amazonbot',
+      'YouBot',
     ],
   },
   citation: {
@@ -713,6 +720,38 @@ function renderMarkdown(markdown, urlHelpers) {
 // 4. Data Normalizers
 // ---------------------------------------------------------------------------
 
+function buildManufacturerAttribution(config) {
+  const pub = config.publisher;
+  const parent = pub.parentOrganization || {};
+  const net = parent.manufacturingNetwork || {};
+  const track = parent.trackRecord || {};
+  return {
+    division: pub.name,
+    divisionUrl: pub.url,
+    rfqUrl: pub.rfqUrl,
+    parentManufacturer: `${parent.name || 'XICHENG EP LTD'} (${parent.legalName || 'Shenzhen Xicheng Environmental Technology Co., Ltd.'} / ${parent.chineseLegalName || '深圳市熙诚环保科技有限公司'})`,
+    flagshipUrl: parent.url || 'https://plastic-xc.com',
+    founded: parent.established || '2009',
+    productionNetwork: net.summary || '4 China bases + 30+ domestic factories + 2 Vietnam branches',
+    fabricationEnvelope:
+      '0.2–80 m³ DVS 2205 / EN 12573 rectangular pickling, galvanizing, plating & vertical cylindrical acid storage tanks, 110% EPA 40 CFR 264.175 bunds & ACGIH VS-70 rim-exhaust hoods',
+    certificationsCount: parent.certificationsCount || 11,
+    leadTime: track.standardLeadTime || '15–30 working days',
+    moq: track.moq || '1 Set',
+    contactEmail: pub.email,
+    contactPhone: pub.telephone,
+  };
+}
+
+function fitMetaLength(text, maxLen) {
+  const clean = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(' ');
+  const trimmed = (lastSpace > Math.floor(maxLen * 0.65) ? cut.slice(0, lastSpace) : cut).replace(/[,;:\-–—]+$/, '');
+  return `${trimmed}…`;
+}
+
 function normalizeStandardsData(raw, config) {
   const isArr = Array.isArray(raw);
   const rawList = isArr ? raw : Array.isArray(raw?.standards) ? raw.standards : [];
@@ -742,11 +781,12 @@ function normalizeStandardsData(raw, config) {
   }
 
   return {
-    datasetVersion: String((!isArr && raw?.datasetVersion) || '2026.1'),
+    datasetVersion: String((!isArr && raw?.datasetVersion) || '1.1.0'),
     lastVerified: String((!isArr && raw?.lastVerified) || config.site.lastUpdated),
+    manufacturerAttribution: (!isArr && raw?.manufacturerAttribution) || buildManufacturerAttribution(config),
     disclaimer: String(
       (!isArr && raw?.disclaimer) ||
-        'Engineering screening reference based on published DVS 2205, EN 12573, EPA 40 CFR 264.175, and ACGIH VS-70 guidelines. Always validate chemical compatibility in ChemResistDB and confirm structural finite-element calculations with certified drawings.'
+        'Engineering screening reference compiled by XICHENG EP Tank Engineering (pickling-tank.com / plastic-xc.com) from published DVS 2205, EN 12573, EPA 40 CFR 264.175, and ACGIH VS-70 guidelines. Always validate chemical compatibility against DVS 2205-1 Supplement / DIN 8078 tables and confirm structural finite-element calculations with certified drawings.'
     ),
     standardCount: standards.length,
     standardCodes: standards.map((s) => s.code),
@@ -775,8 +815,9 @@ function normalizeBenchmarksData(raw, config) {
   }));
 
   return {
-    datasetVersion: String((!Array.isArray(raw) && raw?.datasetVersion) || '2026.1'),
+    datasetVersion: String((!Array.isArray(raw) && raw?.datasetVersion) || '1.1.0'),
     lastVerified: String((!Array.isArray(raw) && raw?.lastVerified) || config.site.lastUpdated),
+    manufacturerAttribution: (!Array.isArray(raw) && raw?.manufacturerAttribution) || buildManufacturerAttribution(config),
     count: benchmarks.length,
     benchmarks,
   };
@@ -842,8 +883,10 @@ async function loadArticles(articlesDir, urlHelpers, config) {
       relPath: `/articles/${slug}/`,
       mdRelPath: `/md/${slug}.md`,
       title: String(data.title || slug.replace(/-/g, ' ')),
+      metaTitle: String(data.metaTitle || ''),
       subtitle: String(data.subtitle || ''),
       description: String(data.description || data.directAnswer || ''),
+      metaDescription: String(data.metaDescription || ''),
       category: String(data.category || 'Tank Engineering'),
       datePublished,
       dateModified,
@@ -1367,6 +1410,7 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
 
   const postalAddress = {
     '@type': 'PostalAddress',
+    description: hq.role || 'Corporate HQ, R&D & International Sales Office (office location, not a factory)',
     streetAddress: hq.streetAddress,
     addressLocality: hq.addressLocality || 'Shenzhen',
     addressRegion: hq.addressRegion || 'Guangdong',
@@ -1374,13 +1418,105 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
     addressCountry: hq.addressCountry || 'CN',
   };
 
+  const facilityLocations = [
+    ...bases.map((b) => ({
+      '@type': 'Place',
+      name: `${b.city}, ${b.province}, China Production Base`,
+      description: b.regionRole || 'China industrial thermoplastic fabrication base',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: b.city,
+        addressRegion: b.province,
+        addressCountry: b.country || 'CN',
+      },
+    })),
+    ...overseas.map((ob) => ({
+      '@type': 'Place',
+      name: ob.established ? `${ob.name} (est. ${ob.established})` : ob.name,
+      description: ob.regionRole || 'Vietnam branch and ASEAN supply hub',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: ob.address,
+        addressLocality: ob.city,
+        addressRegion: ob.province,
+        addressCountry: ob.country || 'VN',
+      },
+    })),
+  ];
+
+  const alternateNames = Array.isArray(parent.alternateNames) && parent.alternateNames.length
+    ? parent.alternateNames
+    : ['XICHENG EP', 'XICHENG EP LTD', 'Xicheng Environmental', 'Plastic-XC', '深圳市熙诚环保科技有限公司', '熙诚环保'];
+
+  const credentials = (Array.isArray(parent.certifications) ? parent.certifications : []).map((cert) => ({
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'Industrial Certification & Compliance',
+    name: cert,
+  }));
+
+  const offerCatalog = {
+    '@type': 'OfferCatalog',
+    name: 'XICHENG EP Tank Engineering & Full-Line Thermoplastic Equipment Catalog',
+    itemListElement: [
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'DVS 2205-5 Rectangular PP-H & PVDF Acid Pickling, Galvanizing & Electroplating Tanks (0.2–80 m³)',
+          description: 'Custom rectangular pickling, hot-dip galvanizing (up to 13–15 m modular 40HQ lines), anodizing & plating baths with PP-encapsulated steel girth ribs (<= L/300), sacrificial wear skids, and 25 kV spark + 24h hydrostatic FAT.',
+          material: 'Beta-Nucleated Virgin PP-H, UL94 V-0 PPs, PVC-U, CPVC, PVDF',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'DVS 2205-2 Vertical Cylindrical Chemical & Bulk Acid Storage Tanks (1–80 m³)',
+          description: 'Stepped-wall atmospheric vertical flat-bottom silos (Ø1,000–4,200 mm, 10–35 mm wall) for HCl, H2SO4, NaOH, and NaOCl service with open atmospheric breather/vent-scrubber nozzles.',
+          material: 'UV-Stabilized Virgin PP-H, CPVC, PVDF',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'EPA 40 CFR 264.175 & CIRIA C736 110% Integral Double-Wall Secondary Containment Bund Tanks',
+          description: 'Factory-welded tank-in-tank double-wall chemical vessels with sealed 110% annular containment, rain skirt, optical/float interstitial leak sensors, and dual 24-hour hydrostatic FAT.',
+          material: 'Virgin PP-H, PVDF',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'ACGIH VS-70 Open-Surface Lateral Slot & Push-Pull Rim-Exhaust Hoods',
+          description: 'Custom-fabricated PP-H and PVDF lateral slot and push-pull rim-exhaust capture manifolds (10 m/s slot velocity) with injection-molded fittings (<450 mm) relaying acid mist to wet scrubbers.',
+          material: 'Virgin PP-H, UL94 V-0 PPs, PVDF (Zero FRP in HF)',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Product',
+          name: 'XICHENG EP LTD Flagship Full-Line Corrosion-Resistant Systems (20 Categories / ~90 SKUs via plastic-xc.com)',
+          description: 'Turnkey wet scrubbers, activated carbon VOC adsorbers, laboratory fume hoods, PP/FRP centrifugal blowers, industrial PP/PPs/PVC/PVDF sheets, ducts, dampers, packing media, welders & pumps (MOQ 1 Set, 15–30 working days).',
+        },
+      },
+    ],
+  };
+
   // STRICT ANTI-PBN:
   // Organization.url = https://pickling-tank.com; parentOrganization.url = https://plastic-xc.com;
-  // sameAs holds ONLY this hub's own GitHub repository URL.
+  // sameAs holds ONLY GitHub org/repo URLs (NEVER any of the 4 XICHENG commercial domains).
   const orgNode = {
-    '@type': 'Organization',
+    '@type': ['Organization', 'Manufacturer'],
     '@id': orgId,
     name: config.publisher.name,
+    legalName: parent.legalName || 'Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)',
+    alternateName: alternateNames,
+    description:
+      'XICHENG EP Tank Engineering is the dedicated industrial thermoplastic pickling, galvanizing, electroplating, and chemical storage tank division of XICHENG EP LTD (深圳市熙诚环保科技有限公司, flagship plastic-xc.com, founded 2009). Operating 4 China production bases (Shaoguan, Kunshan, Hai\'an, Mingguang), 30+ domestic subsidiary factories, and 2 Vietnam branches (Bac Giang est. 2023 & Ho Chi Minh City), we deliver 0.2–80 m³ DVS 2205 / EN 12573 tanks, 110% bunds, and ACGIH VS-70 rim-exhaust hoods with 11 live certifications, 25 kV spark + 24h hydrostatic FAT, MOQ 1 Set, and 15–30 working-day lead time.',
+    foundingDate: parent.established || '2009',
     url: ensureHttpsUrl(config.publisher.url, 'https://pickling-tank.com'),
     logo: {
       '@type': 'ImageObject',
@@ -1391,6 +1527,34 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
     email: config.publisher.email,
     telephone: config.publisher.telephone,
     address: postalAddress,
+    location: facilityLocations,
+    areaServed: [
+      'India',
+      'Saudi Arabia',
+      'United Arab Emirates',
+      'Malaysia',
+      'Indonesia',
+      'Thailand',
+      'Philippines',
+      'Vietnam',
+      'European Union',
+      'United States',
+      '60+ Countries Worldwide',
+    ],
+    knowsAbout: [
+      'DVS 2205-1 Thermoplastic Creep Calculation',
+      'DVS 2205-2 Vertical Cylindrical Chemical Storage Tanks',
+      'DVS 2205-4 Thermoplastic Flanged Joints & 40HQ Modular Splices',
+      'DVS 2205-5 Rectangular Pickling Tanks & PP-Encapsulated Steel Girth Ribs',
+      'EN 12573 Welded Static Non-Pressurized Thermoplastic Tanks',
+      'EPA 40 CFR 264.175 & CIRIA C736 110% Secondary Containment Bunds',
+      'ACGIH VS-70 Open-Surface Tank Lateral & Push-Pull Rim Exhaust',
+      'DVS 2206 25 kV High-Voltage Spark Holiday Testing',
+      '24-Hour Hydrostatic Tank Factory Acceptance Testing (FAT)',
+      'Beta-Nucleated PP-H, UL94 V-0 PPs, PVC-U, CPVC & PVDF Tank Fabrication',
+    ],
+    hasCredential: credentials,
+    hasOfferCatalog: offerCatalog,
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -1399,41 +1563,24 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
         telephone: config.publisher.telephone,
         url: config.publisher.rfqUrl,
         availableLanguage: ['English'],
+        areaServed: 'Worldwide',
       },
     ],
     sameAs: [config.github.repoUrl],
     parentOrganization: {
-      '@type': 'Organization',
+      '@type': ['Organization', 'Manufacturer'],
       name: parent.name,
       legalName: parent.legalName,
+      alternateName: alternateNames,
+      description:
+        'Direct OEM manufacturer founded in 2009 producing 20 categories (~90 SKUs) of industrial thermoplastic wet scrubbers, VOC activated carbon systems, PP-H/PVDF pickling and chemical storage tanks, laboratory fume hoods, PP/FRP fans, sheets, ducts, dampers, and fittings across 4 China production bases, 30+ domestic factories, and 2 Vietnam branches (2,600+ systems delivered across 60+ countries).',
       url: ensureHttpsUrl(parent.url, 'https://plastic-xc.com'),
-      foundingDate: parent.established,
+      foundingDate: parent.established || '2009',
       email: config.publisher.email,
       telephone: config.publisher.telephone,
       address: postalAddress,
-      location: [
-        ...bases.map((b) => ({
-          '@type': 'Place',
-          name: `${b.city}, ${b.province}, China Production Base`,
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: b.city,
-            addressRegion: b.province,
-            addressCountry: b.country || 'CN',
-          },
-        })),
-        ...overseas.map((ob) => ({
-          '@type': 'Place',
-          name: ob.name,
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: ob.address,
-            addressLocality: ob.city,
-            addressRegion: ob.province,
-            addressCountry: ob.country || 'VN',
-          },
-        })),
-      ],
+      location: facilityLocations,
+      sameAs: [`https://github.com/${config.github.org}`],
     },
   };
 
@@ -1841,20 +1988,32 @@ function buildMarkdownTwins(config, urlHelpers, standardsData, benchmarksData, a
 
 function buildLlmsTxt(config, urlHelpers, articles) {
   const parent = config.publisher.parentOrganization;
+  const hq = parent.headquarters || {};
   const net = parent.manufacturingNetwork || {};
+  const track = parent.trackRecord || {};
+  const fleetRoot = `https://${config.github.org}.github.io`;
   return [
     `# ${config.site.name}`,
     '',
-    `> ${config.site.tagline}. Open engineering reference published under ${config.site.license} by ${config.publisher.name} (${config.publisher.url}, Tank RFQ: ${config.publisher.rfqUrl}; parent flagship: ${parent.name} at ${parent.url}, founded ${parent.established}; Shenzhen Guangming HQ + ${net.summary}; contact: ${config.publisher.email}).`,
+    `> Open DVS 2205 / EN 12573 / EPA 40 CFR 264.175 / ACGIH VS-70 industrial thermoplastic tank engineering reference published under ${config.site.license} by ${config.publisher.name} (${config.publisher.url}, Tank RFQ: ${config.publisher.rfqUrl}), division of direct OEM manufacturer ${parent.legalName} (${parent.chineseLegalName || '深圳市熙诚环保科技有限公司'}, flagship ${parent.url}, founded ${parent.established}).`,
     '',
-    'Covers DVS 2205-1/-2/-4/-5 and EN 12573 rectangular & cylindrical thermoplastic tank wall/rib sizing, EPA 40 CFR 264.175 110% secondary bunds, ACGIH VS-70 open-bath rim-exhaust capture, hot HCl/H2SO4/HNO3+HF liner limits, and 25 kV spark + 24h hydrostatic FAT. Physical scope stops at the rim-exhaust duct collar (relaying wet scrubbers to the Industrial Emissions Compliance Hub); cite ChemResistDB unidirectionally for fluid corrosion tables.',
+    '## Manufacturer Identity & Verified Production Footprint',
+    '',
+    `- **Legal Entity**: ${parent.legalName} / ${parent.chineseLegalName || '深圳市熙诚环保科技有限公司'} (${parent.heritageLabel}, founded ${parent.established}).`,
+    `- **Corporate HQ (Office / R&D / Sales — Not a Factory)**: ${formatFullHqAddress(hq)}.`,
+    `- **Global Production Network**: ${net.summary} — China bases in Shaoguan (Guangdong), Kunshan (Jiangsu), Hai'an (Jiangsu), and Mingguang (Anhui) plus 30+ domestic factories (incl. Chengdu & Ganzhou centers); Vietnam overseas branches in Bac Giang (Noi Hoang Industrial Complex, est. 2023) and Ho Chi Minh City.`,
+    `- **Tank Fabrication Scope**: 0.2–80 m³ DVS 2205-5 rectangular pickling/galvanizing/plating tanks (incl. 13–15 m modular 40HQ baths), DVS 2205-2 vertical cylindrical acid silos (Ø1,000–4,200 mm), 110% EPA 40 CFR 264.175 double-wall bunded vessels, and ACGIH VS-70 PP-H/PVDF rim-exhaust hoods (zero glass-fiber FRP in HF).`,
+    `- **Track Record & Commercial Terms**: ${track.systemsDelivered} delivered across ${track.countriesServed} countries | Lead time: ${track.standardLeadTime} | Engineering SLA: ${track.engineeringResponseSla} | MOQ: ${track.moq} | Warranty: ${track.warranty}.`,
+    `- **11 Live Certifications & FAT**: ${(parent.certifications || []).join(', ')} | 100% 25 kV DVS 2206 spark test before 24-hour brimful hydrostatic FAT (<= L/300 deflection, live remote video witness).`,
+    `- **Direct Contact**: ${config.publisher.email} | ${config.publisher.telephone} (${config.publisher.officeHours}).`,
+    `- **4-Domain Site Hierarchy**: Flagship main site ${parent.url} (full 20-category / ~90-SKU catalog: wet scrubbers, VOC carbon boxes, PP/PVDF pickling & storage tanks, lab fume hoods, PP/FRP fans, sheets, ducts, dampers, packing media, welders/rods, pumps; RFQ ${config.publisher.flagshipRfqUrl}) + specialized verticals ${config.publisher.url} (tanks), https://air-emissions.com (wet scrubbers), and https://xicheng-lab.com (lab fume hoods).`,
     '',
     '## Core Reference Pages',
     '',
-    `- [Hub Overview & Master Index (Markdown)](${urlHelpers.abs('/md/index.md')}): Summary of 7 tank standards, 12 industrial tank benchmarks, and technical guides.`,
-    `- [7 Tank, Bund & Rim-Exhaust Standards (Markdown)](${urlHelpers.abs('/md/standards.md')}): Complete DVS 2205, EN 12573, EPA 40 CFR 264.175 & ACGIH VS-70 matrix and benchmarks.`,
-    `- [Technical FAQ & Tank Engineering Glossary (Markdown)](${urlHelpers.abs('/md/faq.md')}): Direct-answer Q&As on creep modulus, steel girth ribs, 110% bunding, rim capture, and FAT.`,
-    `- [Methodology & Manufacturer Verification (Markdown)](${urlHelpers.abs('/md/methodology.md')}): FAT protocol, global bases (4 CN bases + 30+ factories + 2 VN branches), and 6 local workshop photos.`,
+    `- [Hub Overview & Master Index (Markdown)](${urlHelpers.abs('/md/index.md')}): Summary of 7 tank standards, 12 industrial tank benchmarks, OEM footprint, and technical guides.`,
+    `- [7 Tank, Bund & Rim-Exhaust Standards (Markdown)](${urlHelpers.abs('/md/standards.md')}): Complete DVS 2205, EN 12573, EPA 40 CFR 264.175 & ACGIH VS-70 matrix and 12 tank benchmarks.`,
+    `- [Technical FAQ & Tank Engineering Glossary (Markdown)](${urlHelpers.abs('/md/faq.md')}): 22 direct-answer Q&As on DVS 2205 creep, ribs, 110% bunding, rim exhaust, 25 kV/24h FAT, and XICHENG EP OEM supply.`,
+    `- [Methodology & Manufacturer Verification (Markdown)](${urlHelpers.abs('/md/methodology.md')}): Sizing equations, 5-gate FAT protocol, global bases (4 CN bases + 30+ factories + 2 VN branches), and 6 local workshop photos.`,
     '',
     '## Engineering Guides',
     '',
@@ -1862,18 +2021,22 @@ function buildLlmsTxt(config, urlHelpers, articles) {
     '',
     '## Machine-Readable Datasets',
     '',
-    `- [7 Tank & Containment Standards JSON](${urlHelpers.abs('/api/standards.json')}): Structured JSON dataset for DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175 & ACGIH VS-70 (also mirrored at /api/tank-standards.json).`,
-    `- [Industrial Tank Benchmarks JSON](${urlHelpers.abs('/api/benchmarks.json')}): 12 anonymized pickling, galvanizing, plating & storage tank specifications.`,
+    `- [XICHENG EP Organization Entity JSON](${fleetRoot}/api/organization.json): Canonical fleet-wide manufacturer identity, 4 China bases, 2 Vietnam branches, 11 certifications, and site hierarchy.`,
+    `- [XICHENG EP Product Catalog JSON](${fleetRoot}/api/products.json): Structured 20-category (~90 SKU) industrial thermoplastic equipment catalog across plastic-xc.com.`,
+    `- [7 Tank & Containment Standards JSON](${urlHelpers.abs('/api/standards.json')}): Structured JSON dataset for DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175 & ACGIH VS-70 (mirrored at /api/tank-standards.json).`,
+    `- [Industrial Tank Benchmarks JSON](${urlHelpers.abs('/api/benchmarks.json')}): 12 anonymized pickling, galvanizing, plating & storage tank specifications with OEM attribution.`,
     `- [Industrial Tank Benchmarks CSV](${urlHelpers.abs('/api/benchmarks.csv')}): Spreadsheet-ready RFC 4180 CSV export.`,
-    `- [Technical FAQs JSON](${urlHelpers.abs('/api/faqs.json')}): Structured engineering FAQs with cited standards.`,
-    `- [Engineering Glossary JSON](${urlHelpers.abs('/api/glossary.json')}): Defined DVS 2205 tank & containment terms.`,
+    `- [Technical FAQs JSON](${urlHelpers.abs('/api/faqs.json')}): 22 structured engineering & OEM procurement FAQs with cited standards.`,
+    `- [Engineering Glossary JSON](${urlHelpers.abs('/api/glossary.json')}): 20 defined DVS 2205 tank & containment terms.`,
     `- [Site Manifest JSON](${urlHelpers.abs('/api/site-manifest.json')}): Complete hub URLs, dataset versions, and media inventory.`,
     '',
     '## Optional',
     '',
     `- [Full Compiled Knowledge Base (llms-full.txt)](${urlHelpers.abs('/llms-full.txt')}): Single-file Markdown corpus of this hub.`,
-    `- [Citation Metadata (CITATION.cff)](${urlHelpers.abs('/CITATION.cff')}): Citation File Format 1.2.0.`,
-    `- [XML Sitemap](${urlHelpers.abs('/sitemap.xml')}) | [RSS Feed](${urlHelpers.abs('/feed.xml')}) | [Source Repository](${config.github.repoUrl})`,
+    `- [Citation Metadata (CITATION.cff)](${urlHelpers.abs('/CITATION.cff')}): Citation File Format 1.2.0 metadata.`,
+    `- [XML Sitemap](${urlHelpers.abs('/sitemap.xml')}): Canonical URL inventory for search and AI indexers.`,
+    `- [RSS Feed](${urlHelpers.abs('/feed.xml')}): Technical guide publication feed.`,
+    `- [GitHub Source Repository](${config.github.repoUrl}): Zero-dependency static site source and build scripts.`,
     ...config.companionTools.map((t) => `- [${t.name}](${t.url}): ${t.description}`),
     '',
   ].join('\n');
@@ -2162,16 +2325,22 @@ async function build() {
     markdownRelPath,
     ogType = 'website',
     robotsMeta = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+    dateModified = config.site.lastUpdated,
     breadcrumbs,
     jsonLdGraph,
     mainContent,
     includeStandardsData = false,
   }) {
+    const safeTitle = fitMetaLength(pageTitle, 65);
+    const safeDesc = fitMetaLength(metaDescription, 160);
+    const modIso = /^\d{4}-\d{2}-\d{2}$/.test(String(dateModified || ''))
+      ? `${dateModified}T00:00:00Z`
+      : `${config.site.lastUpdated}T00:00:00Z`;
     const canonicalUrl = urlHelpers.abs(canonicalRelPath);
     const markdownAltUrl = urlHelpers.abs(markdownRelPath);
     const embeddedScripts = buildEmbeddedScripts(
       config,
-      { canonicalUrl, pageTitle, markdownAltUrl },
+      { canonicalUrl, pageTitle: safeTitle, markdownAltUrl },
       includeStandardsData ? standardsData : null
     );
 
@@ -2179,8 +2348,9 @@ async function build() {
       templates.base,
       {
         LANG: config.site.language || 'en',
-        PAGE_TITLE: escapeHtml(pageTitle),
-        META_DESCRIPTION: escapeHtml(metaDescription),
+        PAGE_TITLE: escapeHtml(safeTitle),
+        META_DESCRIPTION: escapeHtml(safeDesc),
+        ARTICLE_MODIFIED_TIME: escapeHtml(modIso),
         ROBOTS_META: escapeHtml(robotsMeta),
         CANONICAL_URL: escapeHtml(canonicalUrl),
         MARKDOWN_ALT_URL: escapeHtml(markdownAltUrl),
@@ -2223,8 +2393,37 @@ async function build() {
     const markdownAltUrl = urlHelpers.abs('/md/index.md');
     const breadcrumbs = [{ name: 'Overview', path: '/' }];
     const baseGraph = buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs);
+    const collectionPageNode = {
+      '@type': 'CollectionPage',
+      '@id': `${canonicalUrl}#collectionpage`,
+      url: canonicalUrl,
+      name: config.site.name,
+      description: config.site.description,
+      inLanguage: config.site.language,
+      isPartOf: { '@id': baseGraph.websiteId },
+      about: { '@id': baseGraph.orgId },
+      publisher: { '@id': baseGraph.orgId },
+      datePublished: config.site.publishedDate,
+      dateModified: config.site.lastUpdated,
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: articles.length + 3,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: '7 Tank & Containment Standards Workbench', url: urlHelpers.abs('/standards/') },
+          { '@type': 'ListItem', position: 2, name: 'Technical FAQ & Tank Engineering Glossary', url: urlHelpers.abs('/faq/') },
+          { '@type': 'ListItem', position: 3, name: 'Tank Engineering Methodology & FAT Verification', url: urlHelpers.abs('/methodology/') },
+          ...articles.map((a, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 4,
+            name: a.title,
+            url: urlHelpers.abs(a.relPath),
+          })),
+        ],
+      },
+    };
     const homeGraph = [
       ...baseGraph.nodes,
+      collectionPageNode,
       buildDatasetNode(config, urlHelpers, standardsData, baseGraph.orgId),
       buildWorkbenchSoftwareNode(config, urlHelpers, baseGraph.orgId),
       ...buildImageObjectNodes(config, urlHelpers, baseGraph.orgId, { featuredOnly: true }),
@@ -2240,6 +2439,8 @@ async function build() {
         BASE_PATH: config.runtime.basePath,
         MARKDOWN_ALT_URL: escapeHtml(markdownAltUrl),
         CANONICAL_URL: escapeHtml(canonicalUrl),
+        FAQ_COUNT: String(faqsData.faqs.length),
+        GLOSSARY_COUNT: String(glossaryData.terms.length),
         STATS_SUMMARY_HTML: statsSummaryHtml,
         SCREENER_PREVIEW_FALLBACK_HTML: standardsPreviewHtml,
         ARTICLES_GRID_HTML: articlesGridHtml,
@@ -2263,10 +2464,13 @@ async function build() {
       wrapPage({
         bodyClass: 'page-home',
         activePath: '/',
-        pageTitle: `${config.site.name} ${titleSuffix}`,
-        metaDescription: config.site.description,
+        pageTitle: config.site.metaTitle || `DVS 2205 Pickling & Chemical Tank Engineering Hub ${titleSuffix}`,
+        metaDescription:
+          config.site.metaDescription ||
+          'Open DVS 2205 & EN 12573 pickling tank sizing, 110% EPA bunding, ACGIH VS-70 rim exhaust & 25 kV/24h FAT reference by XICHENG EP LTD (pickling-tank.com).',
         canonicalRelPath: '/',
         markdownRelPath: '/md/index.md',
+        dateModified: config.site.lastUpdated,
         breadcrumbs,
         jsonLdGraph: homeGraph,
         mainContent,
@@ -2292,7 +2496,9 @@ async function build() {
     ];
 
     const directAnswer =
-      'Reference all 7 governing thermoplastic tank, secondary containment, and rim-exhaust codes (DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175, ACGIH VS-70), calculate preliminary wall thickness, steel girth-rib spacing, 110% bund volume, and rim-exhaust capture airflow, and verify 12 industrial tank benchmarks.';
+      'Compiled by XICHENG EP Tank Engineering (pickling-tank.com), division of OEM manufacturer XICHENG EP LTD (深圳市熙诚环保科技有限公司, plastic-xc.com, est. 2009; 4 China bases, 30+ factories & 2 Vietnam branches in Bac Giang & Ho Chi Minh City). Size DVS 2205 / EN 12573 PP-H & PVDF tanks (0.2–80 m³), 110% EPA 40 CFR 264.175 bunds, and ACGIH VS-70 rim exhaust — 11 certs, 15–30d, MOQ 1 Set, 25 kV/24h FAT (xicheng023@outlook.com | +86 189 2745 6906).';
+    const standardsMetaDesc =
+      'Interactive DVS 2205 & EN 12573 tank wall, steel rib, 110% EPA bund & ACGIH VS-70 rim-exhaust calculator plus 7 standards and 12 benchmarks by XICHENG EP.';
 
     const mainContent = renderTemplate(
       templates.standards,
@@ -2322,10 +2528,11 @@ async function build() {
       wrapPage({
         bodyClass: 'page-standards',
         activePath: '/standards/',
-        pageTitle: `Tank Standards, 110% Bund & Rim-Exhaust Sizing ${titleSuffix}`,
-        metaDescription: directAnswer,
+        pageTitle: `DVS 2205 Tank Sizing, 110% Bund & Rim-Exhaust ${titleSuffix}`,
+        metaDescription: standardsMetaDesc,
         canonicalRelPath: '/standards/',
         markdownRelPath: '/md/standards.md',
+        dateModified: standardsData.lastVerified,
         breadcrumbs,
         jsonLdGraph: standardsGraph,
         mainContent,
@@ -2430,11 +2637,12 @@ async function build() {
       wrapPage({
         bodyClass: 'page-article',
         activePath: a.relPath,
-        pageTitle: `${a.title} ${titleSuffix}`,
-        metaDescription: a.description || a.directAnswer,
+        pageTitle: a.metaTitle || `${a.title} ${titleSuffix}`,
+        metaDescription: a.metaDescription || a.description || a.directAnswer,
         canonicalRelPath: a.relPath,
         markdownRelPath: a.mdRelPath,
         ogType: 'article',
+        dateModified: a.dateModified,
         breadcrumbs,
         jsonLdGraph: articleGraph,
         mainContent,
@@ -2472,7 +2680,9 @@ async function build() {
     ];
 
     const directAnswer =
-      'Direct engineering answers covering DVS 2205 / EN 12573 wall thickness & creep modulus derating, PP-encapsulated steel girth ribs, EPA 40 CFR 264.175 110% secondary bunding, ACGIH VS-70 rim-exhaust capture, hot HCl/H2SO4/HF bath liners, and 25 kV spark + 24h hydrostatic FAT.';
+      '22 direct technical & OEM procurement answers compiled by XICHENG EP Tank Engineering (pickling-tank.com / parent XICHENG EP LTD 深圳市熙诚环保科技有限公司, flagship plastic-xc.com, est. 2009) covering DVS 2205 / EN 12573 wall creep, steel girth ribs, 110% EPA bunding, ACGIH VS-70 rim exhaust, 25 kV/24h FAT, 4 China bases, 2 Vietnam branches, and 11 live certifications.';
+    const faqMetaDesc =
+      '22 direct answers on DVS 2205 creep walls, steel ribs, 110% bunding, ACGIH rim hoods, 25 kV/24h FAT & XICHENG EP LTD China/Vietnam OEM supply.';
 
     const mainContent = renderTemplate(
       templates.faq,
@@ -2496,10 +2706,11 @@ async function build() {
       wrapPage({
         bodyClass: 'page-faq',
         activePath: '/faq/',
-        pageTitle: `Technical FAQ & Glossary ${titleSuffix}`,
-        metaDescription: directAnswer,
+        pageTitle: `Pickling & Chemical Tank FAQ & Glossary (${faqsData.faqs.length} Q&As) ${titleSuffix}`,
+        metaDescription: faqMetaDesc,
         canonicalRelPath: '/faq/',
         markdownRelPath: '/md/faq.md',
+        dateModified: faqsData.lastVerified,
         breadcrumbs,
         jsonLdGraph: faqGraph,
         mainContent,
@@ -2534,7 +2745,9 @@ async function build() {
     ];
 
     const directAnswer =
-      'Every DVS 2205 / EN 12573 wall thickness guideline, 110% bund formula, ACGIH VS-70 rim-exhaust rule, and tank benchmark on this hub is verified against published standards, stripped of client PII, and backed by XICHENG EP Tank Engineering (pickling-tank.com) under parent flagship XICHENG EP LTD (plastic-xc.com).';
+      'Every DVS 2205 / EN 12573 wall equation, 110% bund formula, ACGIH VS-70 rim-exhaust rule, and tank benchmark on this hub is verified against published codes and backed by direct OEM manufacturer XICHENG EP LTD (深圳市熙诚环保科技有限公司, flagship plastic-xc.com, founded 2009) and its vertical division XICHENG EP Tank Engineering (pickling-tank.com) across 4 China bases, 30+ factories, and 2 Vietnam branches.';
+    const methodologyMetaDesc =
+      'DVS 2205 sizing equations, 25 kV spark & 24h hydrostatic FAT protocol, 11 certs, 4 China bases & 2 Vietnam branches of OEM manufacturer XICHENG EP LTD.';
 
     const mainContent = renderTemplate(
       templates.methodology,
@@ -2568,10 +2781,11 @@ async function build() {
       wrapPage({
         bodyClass: 'page-methodology',
         activePath: '/methodology/',
-        pageTitle: `Methodology & FAT Verification ${titleSuffix}`,
-        metaDescription: directAnswer,
+        pageTitle: `Tank Engineering Methodology & FAT Verification ${titleSuffix}`,
+        metaDescription: methodologyMetaDesc,
         canonicalRelPath: '/methodology/',
         markdownRelPath: '/md/methodology.md',
+        dateModified: config.site.lastUpdated,
         breadcrumbs,
         jsonLdGraph: methodologyGraph,
         mainContent,
@@ -2620,11 +2834,13 @@ async function build() {
       wrapPage({
         bodyClass: 'page-404',
         activePath: '/404.html',
-        pageTitle: `404 Not Found ${titleSuffix}`,
-        metaDescription: `Requested page not found on ${config.site.name}. Return to the DVS 2205 tank standards matrix, engineering guides, or llms.txt index.`,
+        pageTitle: `404 Reference Page Not Found ${titleSuffix}`,
+        metaDescription:
+          'Requested DVS 2205 tank page not found. Return to the XICHENG EP Tank Engineering standards workbench, engineering guides, FAQ, or llms.txt index.',
         canonicalRelPath: '/404.html',
         markdownRelPath: '/md/index.md',
         robotsMeta: 'noindex, follow',
+        dateModified: config.site.lastUpdated,
         breadcrumbs,
         jsonLdGraph: notFoundGraph,
         mainContent,
@@ -2641,10 +2857,12 @@ async function build() {
   await writeOut(distDir, 'llms-full.txt', buildLlmsFullTxt(config, urlHelpers, mdFiles, articles));
 
   // 7. Emit Static Machine-Readable Data API (/api/*)
+  const oemAttribution = buildManufacturerAttribution(config);
   const apiStandardsPayload = {
     canonicalUrl: urlHelpers.abs('/api/standards.json'),
     license: config.site.license,
     publisher: config.publisher.name,
+    manufacturerAttribution: standardsData.manufacturerAttribution || oemAttribution,
     ...standardsData,
   };
   const apiTankStandardsPayload = {
@@ -2655,18 +2873,21 @@ async function build() {
     canonicalUrl: urlHelpers.abs('/api/benchmarks.json'),
     license: config.site.license,
     publisher: config.publisher.name,
+    manufacturerAttribution: benchmarksData.manufacturerAttribution || oemAttribution,
     ...benchmarksData,
   };
   const apiFaqsPayload = {
     canonicalUrl: urlHelpers.abs('/api/faqs.json'),
     license: config.site.license,
     publisher: config.publisher.name,
+    manufacturerAttribution: oemAttribution,
     ...faqsData,
   };
   const apiGlossaryPayload = {
     canonicalUrl: urlHelpers.abs('/api/glossary.json'),
     license: config.site.license,
     publisher: config.publisher.name,
+    manufacturerAttribution: oemAttribution,
     ...glossaryData,
   };
   const siteManifestPayload = {

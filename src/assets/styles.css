@@ -1364,6 +1364,53 @@ hr {
   color: var(--ink-muted);
 }
 
+/* DOM-First GEO Abstract + Right-Aligned Cite/Print Actions (Zero Vertical Bloat) */
+.answer-cite-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.85rem 1.15rem;
+  align-items: start;
+  margin-bottom: 1.15rem;
+}
+
+.answer-cite-row > * {
+  min-width: 0;
+}
+
+.answer-cite-row .geo-answer-box {
+  margin-bottom: 0;
+}
+
+.page-standards .answer-cite-row {
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.oem-scope-caption {
+  margin: 0 0 0.85rem;
+  font-size: 0.835rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.oem-scope-caption strong {
+  color: var(--ink-primary);
+}
+
+.sidebar-cite-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+@media (max-width: 820px) {
+  .answer-cite-row {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+}
+
 /* ==========================================================================
    8. Printable DIN Calculation Sheet Workbench (Light Underline Tabs + Ledger)
    ========================================================================== */

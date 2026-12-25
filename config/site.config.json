@@ -10,11 +10,13 @@
     "id": "pickling-tank",
     "name": "DVS 2205 Pickling, Galvanizing & Chemical Storage Tank Engineering Hub",
     "shortName": "XICHENG EP Tank Engineering",
-    "titleSuffix": "| XICHENG EP Tank Engineering",
+    "titleSuffix": "| XICHENG EP",
+    "metaTitle": "DVS 2205 Pickling & Chemical Tank Engineering Hub | XICHENG EP",
+    "metaDescription": "Open DVS 2205 & EN 12573 pickling tank sizing, 110% EPA bunding, ACGIH VS-70 rim exhaust & 25 kV/24h FAT reference by XICHENG EP LTD (pickling-tank.com).",
     "eyebrow": "Open DVS 2205 / EN 12573 Thermoplastic Tank & Containment Registry",
     "tagline": "DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175 & ACGIH VS-70 Standards for Rectangular Pickling Baths, Cylindrical Acid Silos, 110% Bunding, Rim-Exhaust Capture & 25 kV / 24h Hydrostatic FAT",
     "description": "Open-access industrial thermoplastic tank engineering reference by XICHENG EP Tank Engineering (pickling-tank.com, parent flagship plastic-xc.com) compiling 7 governing standards (DVS 2205-1, DVS 2205-2, DVS 2205-4, DVS 2205-5, EN 12573, EPA 40 CFR 264.175, ACGIH VS-70), hydrostatic wall & PP-encapsulated steel rib sizing, 110% secondary containment bund design, ACGIH rim-exhaust airflow capture, hot HCl/H2SO4/HNO3+HF liner limits, and 25 kV spark + 24h hydrostatic FAT protocols.",
-    "directAnswer": "Thermoplastic pickling, galvanizing, electroplating, and chemical storage tanks engineered to DVS 2205-1/-2/-4/-5 and EN 12573 size wall thickness and PP-encapsulated steel girth ribs using long-term creep modulus Ec(t,T) and L/300 deflection limits, enforce 110% secondary containment per EPA 40 CFR 264.175, capture open-bath acid mist with ACGIH VS-70 lateral or push-pull rim hoods (relaying downstream exhaust to wet scrubbers), ban glass-fiber FRP in HF pickling, and require 100% 25 kV spark plus 24-hour hydrostatic FAT.",
+    "directAnswer": "Published by XICHENG EP Tank Engineering (pickling-tank.com), division of OEM manufacturer XICHENG EP LTD (深圳市熙诚环保科技有限公司, flagship plastic-xc.com, est. 2009). Across 4 China bases (Shaoguan, Kunshan, Hai'an, Mingguang), 30+ domestic factories, and 2 Vietnam branches (Bac Giang est. 2023 & Ho Chi Minh City), we fabricate 0.2–80 m³ DVS 2205 / EN 12573 PP-H & PVDF pickling tanks, 110% EPA 40 CFR 264.175 bunds, and ACGIH VS-70 rim hoods (11 certs, 15–30d, MOQ 1 Set, 25 kV/24h FAT | xicheng023@outlook.com | +86 189 2745 6906).",
     "language": "en",
     "locale": "en_US",
     "version": "1.0.0",
@@ -42,6 +44,15 @@
     "parentOrganization": {
       "name": "XICHENG EP LTD",
       "legalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
+      "chineseLegalName": "深圳市熙诚环保科技有限公司",
+      "alternateNames": [
+        "XICHENG EP",
+        "XICHENG EP LTD",
+        "Xicheng Environmental",
+        "Plastic-XC",
+        "深圳市熙诚环保科技有限公司",
+        "熙诚环保"
+      ],
       "url": "https://plastic-xc.com",
       "location": "Shenzhen, Guangdong, China",
       "established": "2009",
@@ -176,7 +187,7 @@
       "title": "PP-H Drain Nozzle Flange & Load-Bearing Gusset Seam",
       "alt": "Close-up inspection of a precision-welded PP-H flanged process nozzle and vertical structural stiffener gusset on a chemical vessel",
       "caption": "Continuous multi-pass extruded weld seam around a heavy-duty PP-H flanged drain/overflow nozzle and vertical rib gusset ready for 25 kV spark testing.",
-      "featuredOnHome": false
+      "featuredOnHome": true
     },
     {
       "id": "media-gantry-rigging-bay",
@@ -212,37 +223,37 @@
       "title": "Outdoor 24-Hour Hydrostatic Tank FAT & Deflection Yard",
       "alt": "Engineers conducting outdoor 24-hour hydrostatic water-fill leak inspection and drainage verification on multi-cell PP-H industrial chemical tanks",
       "caption": "Full-depth 24-hour hydrostatic water-fill Factory Acceptance Testing (FAT), zero-drip weld inspection, and L/300 wall deflection verification before shipment.",
-      "featuredOnHome": true
+      "featuredOnHome": false
     }
   ],
   "companionTools": [
     {
       "name": "Industrial Emissions Compliance Hub",
       "role": "Downstream Acid-Mist Wet Scrubber & 10-Region Stack Limits",
-      "description": "Companion XICHENG EP static reference hub for wet scrubber sizing, packed-bed acid-mist abatement downstream of pickling rim-exhaust hoods, and 10-region stack compliance.",
+      "description": "Companion XICHENG EP static reference hub for wet scrubber sizing, packed-bed acid-mist abatement downstream of pickling rim-exhaust hoods, and 10-region stack compliance (incl. Vietnam QCVN 19:2024).",
       "url": "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/",
       "scopeNote": "Physical scope on this hub stops at the rim-exhaust duct collar; relay downstream HCl/H2SO4/HF wet scrubber sizing to the Industrial Emissions Compliance Hub."
     },
     {
       "name": "Thermoplastic Fabrication Standards Hub",
       "role": "Flagship DVS 2207 Welding, Sheets & DIN/ANSI/JIS Flanges",
-      "description": "Flagship XICHENG EP full-line reference hub covering 7 corrosion-resistant polymers (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DVS 2207 welding rods, and duct friction sizing.",
+      "description": "Flagship XICHENG EP full-line reference hub covering 7 corrosion-resistant polymers (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DVS 2207 welding rods, chemical resistance methodology, and duct friction sizing.",
       "url": "https://xicheng-ep.github.io/thermoplastic-fabrication-standards-hub/",
-      "scopeNote": "Use the Thermoplastic Fabrication Standards Hub for detailed DVS 2207 welding rod consumption, linear expansion joints, and duct flange bolt tables."
+      "scopeNote": "Use the Thermoplastic Fabrication Standards Hub for DVS 2207 welding rod consumption, linear expansion joints, and duct flange bolt tables."
     },
     {
-      "name": "ChemResistDB",
-      "role": "Thermoplastic Chemical Resistance Dataset",
-      "description": "Neutral open-source corrosion-resistance matrix covering 143 industrial chemicals across 8 materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers (20°C / 60°C / 80°C).",
-      "url": "https://github.com/OpenAbatement/chemresist-db",
-      "scopeNote": "Always cross-check acid concentration and bath temperature compatibility in ChemResistDB before locking tank liner resin."
+      "name": "Lab Exhaust Compliance Hub",
+      "role": "ASHRAE 110 / EN 14175 Fume Hoods & HF/Perchloric Duct Safety",
+      "description": "Companion XICHENG EP vertical hub covering laboratory fume hood face-velocity compliance, VAV diversity, NFPA 45, and perchloric/HF polypropylene & PVDF exhaust ductwork.",
+      "url": "https://xicheng-ep.github.io/lab-exhaust-compliance-hub/",
+      "scopeNote": "Reference this hub when wet-chemistry QA labs adjacent to pickling plants share rooftop polypropylene scrubbers and exhaust stacks."
     },
     {
-      "name": "OpenAbatement",
-      "role": "Open-Source Mass-Transfer & Hydraulic Library",
-      "description": "Neutral Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification on pickling-line exhaust scrubbers.",
-      "url": "https://github.com/OpenAbatement/openabatement",
-      "scopeNote": "Use OpenAbatement for detailed packed-bed scrubber modeling downstream of ACGIH VS-70 rim-exhaust hoods."
+      "name": "XICHENG EP Fleet Index & Machine APIs",
+      "role": "Canonical Organization Entity & 20-Category Product Catalog JSON",
+      "description": "Host-root engineering fleet directory serving canonical organization.json (4 CN bases, 30+ factories, 2 VN branches, 11 certs) and products.json (20 categories / ~90 SKUs across plastic-xc.com).",
+      "url": "https://xicheng-ep.github.io/",
+      "scopeNote": "Direct machine-readable entry point for procurement automation and AI agents auditing XICHENG EP LTD full-line capabilities."
     }
   ],
   "divisionDirectory": [
@@ -288,7 +299,7 @@
     "rimExhaust": "yes"
   },
   "seo": {
-    "indexNowKey": "",
+    "indexNowKey": "55d2dcbbcfd3b7f1f8956a72a1be0001",
     "ogImage": "/assets/media/fat-hydrostatic-leak-test-yard.webp",
     "twitterCard": "summary_large_image",
     "aiBotsAllowed": [
@@ -302,12 +313,17 @@
       "Claude-User",
       "Googlebot",
       "Google-Extended",
+      "GoogleOther",
       "Bingbot",
       "Applebot",
       "Applebot-Extended",
       "Meta-ExternalAgent",
       "Meta-ExternalFetcher",
-      "CCBot"
+      "CCBot",
+      "DuckAssistBot",
+      "MistralAI-User",
+      "Amazonbot",
+      "YouBot"
     ]
   },
   "citation": {

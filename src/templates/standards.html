@@ -9,6 +9,16 @@
         </div>
         <h1>{{PAGE_HEADING}}</h1>
       </div>
+    </div>
+  </div>
+</header>
+
+<section class="section workbench-lead-section" aria-labelledby="screener-heading">
+  <div class="container">
+    <div class="answer-cite-row">
+      <section class="geo-answer-box" aria-label="Direct tank standards summary">
+        <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+      </section>
 
       <div class="subhero-actions no-print">
         <details class="cite-popover">
@@ -31,27 +41,20 @@
         <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
       </div>
     </div>
-  </div>
-</header>
-
-<section class="section workbench-lead-section" aria-labelledby="screener-heading">
-  <div class="container">
-    <section class="geo-answer-box" aria-label="Direct tank standards summary">
-      <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
-    </section>
 
     <h2 id="screener-heading" class="sr-only">DVS 2205 Tank Wall, 110% Bund and ACGIH Rim-Exhaust Calculation Sheet</h2>
     <section id="geo-tank-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
       <div class="screener-interactive-mount" data-screener-root></div>
 
       <div class="screener-fallback-wrap" data-screener-fallback>
-        <div class="section-header" style="margin-bottom:0.75rem;">
+        <div class="section-header" style="margin-bottom:0.65rem;">
           <div>
             <span class="section-kicker">Reference Standards Matrix</span>
             <h3 id="matrix-heading" style="margin:0;">7 Governing Industrial Tank, Bunding &amp; Rim-Exhaust Codes</h3>
           </div>
           <a class="btn btn-outline btn-sm" href="{{BASE_PATH}}/api/standards.json">Raw JSON API</a>
         </div>
+        <p class="oem-scope-caption"><strong>OEM Fabrication Scope (XICHENG EP LTD · pickling-tank.com / plastic-xc.com):</strong> Direct in-house fabrication of 0.2–80 m&sup3; DVS 2205 / EN 12573 PP-H, PPs, PVC-U, CPVC &amp; PVDF pickling, galvanizing, plating &amp; storage tanks (incl. 13–15 m modular 40HQ lines), 110% bunds, and ACGIH VS-70 rim-exhaust hoods across 4 China bases &amp; 2 Vietnam branches (15–30 working days, MOQ 1 Set, 25 kV spark + 24h hydrostatic FAT).</p>
 
         <div class="table-filter-bar no-print">
           <label for="filter-standards-matrix" class="sr-only">Filter 7 tank engineering standards table</label>

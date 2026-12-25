@@ -1,13 +1,15 @@
 ---
 slug: "pickling-and-galvanizing-tank-rim-exhaust-capture-design"
 title: "Pickling & Galvanizing Tank Rim-Exhaust Capture Design: ACGIH VS-70 Lateral Slot vs. Push-Pull Hood Engineering"
+metaTitle: "ACGIH VS-70 Pickling Tank Rim-Exhaust Design | XICHENG EP"
 subtitle: "Why single-side suction fails above 1.2 m (48 in.) tank width, calibrated 10 m/s slot & plenum velocity rules, evaporation ball covers, and scrubber handover boundaries"
 description: "Practical engineering design guide for open-surface acid pickling, galvanizing, and electroplating rim exhaust hoods per ACGIH VS-70 and OSHA 1910.94, quantifying lateral slot vs. push-pull airflow savings."
+metaDescription: "ACGIH VS-70 lateral slot vs push-pull rim-exhaust design for open HCl, H2SO4 & HF pickling baths (>1.2 m width), 10 m/s slots & scrubber collar handoff."
 category: "Rim Exhaust & Capture"
-datePublished: "2026-01-15"
+datePublished: "2026-06-24"
 dateModified: "2026-12-25"
 readingTime: "10 min read"
-directAnswer: "Under ACGIH Industrial Ventilation Manual VS-70, single-side lateral rim-exhaust hoods lose acid-mist capture efficiency once open pickling tank width exceeds 1.2 m (48 in.). Pairing a 10 m/s (2,000 fpm) opposing push air jet with a lateral pull slot achieves up to 98% fume capture while cutting exhaust airflow and downstream scrubber size by 30–50%."
+directAnswer: "Under ACGIH Industrial Ventilation Manual VS-70, single-side lateral rim-exhaust hoods lose acid-mist capture efficiency once open pickling tank width exceeds 1.2 m (48 in.). XICHENG EP Tank Engineering (XICHENG EP LTD, pickling-tank.com) fabricates matched PP-H and PVDF push-pull rim hoods (10 m/s slot velocity) that achieve up to 98% acid-mist capture while cutting downstream scrubber airflow by 30–50%."
 keyTakeaways:
   - "Size lateral exhaust slots at ~10 m/s (2,000 fpm) and keep internal collection plenum velocity <=5 m/s (<=1/2 slot velocity) to guarantee uniform suction across 4–14 m tank lengths."
   - "Tanks <=0.6 m wide work well with single-side lateral slots; 0.6–1.2 m tanks prefer dual-side slots; tanks >1.2 m (48 in.) wide demand push-pull rim ventilation to overcome overhead crane cross-drafts."
@@ -28,7 +30,7 @@ order: 2
 
 ## Why Overhead Canopy Hoods Fail on Crane-Served Pickling Lines
 
-Overhead canopy hoods are incompatible with batch hot-dip galvanizing, wire-rod pickling, and heavy electroplating baths for two physical reasons: overhead bridge cranes require clear vertical hoist travel directly above the bath, and thermal plumes rise right through the operator's breathing zone before reaching a high canopy. **Perimeter rim-exhaust hoods** mounted directly along the tank top curb capture corrosive HCl, H2SO4, chromic, and HNO3+HF vapors inches above the liquid surface while keeping overhead crane access 100% unobstructed.
+Overhead canopy hoods are incompatible with batch hot-dip galvanizing, wire-rod pickling, and heavy electroplating baths for two physical reasons: overhead bridge cranes require clear vertical hoist travel directly above the bath, and thermal plumes rise right through the operator's breathing zone before reaching a high canopy. **Perimeter rim-exhaust hoods** mounted directly along the tank top curb capture corrosive HCl, H2SO4, chromic, and HNO3+HF vapors inches above the liquid surface while keeping overhead crane access 100% unobstructed. At **XICHENG EP LTD** (`plastic-xc.com` / `pickling-tank.com`), every round PP/PPs exhaust takeoff and fitting under `450 mm` diameter is injection-molded in-house for uniform wall thickness and airtight vacuum sealing prior to tank trial-fitment.
 
 ## Lateral Slot vs. Dual-Side vs. Push-Pull Selection Matrix (`ACGIH VS-70`)
 
@@ -60,9 +62,11 @@ Always scale base specific exhaust volume according to bath vapor pressure and t
 4. **Push-Air Jet Alignment (`5°–10°` Upward / Grazing Angle):** On push-pull hoods (`W > 1.2 m`), tune the push blower via VFD or blast gate so the air curtain glides smoothly across the bath surface without splashing acid or overshooting the opposing pull hood (`over-pushing blows mist straight into the factory aisle!`).
 5. **Cross-Draft Shielding (`<= 0.25 m/s` Shop Drafts):** Open roll-up loading doors or pedestal cooling fans directed across an open pickling tank destroy push-pull capture instantly. Install transparent PVC strip curtains or partial side wind-baffles along draft-prone bath ends, and supply tempered Make-Up Air (MUA) diffusely away from tank surfaces.
 
+For multi-tank galvanizing and plating lines in Southeast Asia and MENA, **XICHENG EP LTD**'s China bases (`Shaoguan`, `Kunshan`, `Hai'an`, `Mingguang`) and Vietnam branches (`Bac Giang` & `Ho Chi Minh City`) pre-assemble and dry-fit removable bolted `PP-H` / `PVDF` rim plenums inside the empty tank cavity for `40HQ` container shipment—cutting overseas freight while ensuring `<= +/-10%` anemometer slot uniformity on site.
+
 ## Scrubber Handover Protocol: Closing the Scope Gap
 
-Tank fabrication scope terminates cleanly at the **rim-hood collection duct flange**. Passing four verified handover numbers to the air-pollution-control team prevents costly commissioning mismatches:
+Tank fabrication scope terminates cleanly at the **rim-hood collection duct flange**. Because **XICHENG EP LTD** manufactures both the pickling tank + rim hood (`pickling-tank.com`) AND the complete downstream wet scrubber, PP centrifugal blower, and ventilation duct system (`plastic-xc.com` / `air-emissions.com`), passing four verified handover numbers locks a single accountable static-pressure budget from bath surface to stack exit:
 
 ```text
 Rim-Exhaust Handover Spec (Tank Collar -> Wet Scrubber):

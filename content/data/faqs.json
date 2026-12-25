@@ -1,5 +1,5 @@
 {
-  "datasetVersion": "1.0.0",
+  "datasetVersion": "1.1.0",
   "lastVerified": "2026-12-25",
   "faqs": [
     {
@@ -19,7 +19,7 @@
       "category": "DVS 2205 Wall Thickness & Creep",
       "question": "What are the four DVS 2205-1 reduction factors (A1, A2, A3, A4) and how do they size chemical tank wall thickness?",
       "directAnswer": "DVS 2205-1 applies four mandatory derating factors to 25-year thermoplastic creep strength: A1 (material/MFR quality), A2 (chemical medium swelling or stress-cracking influence), A3 (continuous operating temperature), and A4 (welding seam efficiency f_s). Omitting A2 or A3 under-sizes hot acid tanks by 30–60%.",
-      "detail": "For a vertical cylindrical tank under DVS 2205-2, allowable hoop stress is σ_allow = K_long(T) / (S × A2 × A4). In hot 60–80°C sulfuric or hydrochloric acid baths, combined thermal creep and chemical reduction factors cut allowable PP-H stress to less than one-third of its room-temperature short-term yield strength (~32 MPa). Verify chemical medium suitability across 143 industrial chemicals and 20°C/60°C/80°C tiers in ChemResistDB.",
+      "detail": "For a vertical cylindrical tank under DVS 2205-2, allowable hoop stress is σ_allow = K_long(T) / (S × A2 × A4). In hot 60–80°C sulfuric or hydrochloric acid baths, combined thermal creep and chemical reduction factors cut allowable PP-H stress to less than one-third of its room-temperature short-term yield strength (~32 MPa). Verify chemical medium suitability across acid concentrations and 20°C/60°C/80°C tiers against DVS 2205-1 Supplement / DIN 8078 resistance tables.",
       "standardsCited": [
         "DVS 2205-1",
         "DVS 2205-2",
@@ -54,11 +54,11 @@
       "category": "DVS 2205 Wall Thickness & Creep",
       "question": "Why is beta-nucleated virgin PP-H preferred over standard PP or FRP for hot HCl, H2SO4, and HF pickling baths?",
       "directAnswer": "Beta-nucleated virgin PP-H (AlphaPlus/Beta-PP) features a modified beta-crystalline structure delivering superior high-temperature creep resistance, notch impact toughness against dropped steel coils, and stress-crack endurance in hot 60–90°C H2SO4/HCl baths—while remaining 100% immune to HF glass-fiber attack that destroys FRP.",
-      "detail": "Standard PP-C (copolymer) softens and bows rapidly above 60°C under sustained liquid head, whereas glass-fiber reinforced plastic (FRP-VE) suffers catastrophic silica dissolution (SiO2 + 4HF -> SiF4) in stainless steel HNO3+HF mixed-acid pickling lines. For continuous operations above 85°C or strong oxidizing nitric/chromic baths, step up to solid PVDF or PVDF-lined dual-laminate construction (verify exact chemical ratings in ChemResistDB).",
+      "detail": "Standard PP-C (copolymer) softens and bows rapidly above 60°C under sustained liquid head, whereas glass-fiber reinforced plastic (FRP-VE) suffers catastrophic silica dissolution (SiO2 + 4HF -> SiF4) in stainless steel HNO3+HF mixed-acid pickling lines. For continuous operations above 85°C or strong oxidizing nitric/chromic baths, step up to solid PVDF or PVDF-lined dual-laminate construction (verify exact chemical ratings per DVS 2205-1 Supplement / DIN 8078).",
       "standardsCited": [
         "DVS 2205-1 (Beta-Nucleated PP-H Curves)",
         "DIN 8077 / 8078",
-        "ChemResistDB Material Matrix"
+        "DVS 2205-1 Supplement Chemical-Resistance Tables"
       ]
     },
     {
@@ -159,7 +159,7 @@
       "directAnswer": "Specify PTFE fluoropolymer spaghetti/plate coils for universal acid immunity (including HNO3+HF and HCl), impregnated impervious graphite heat exchangers for high-flux HCl/H2SO4 heating (avoid strong oxidizers like HNO3/chromic acid), or titanium strictly for oxidizing nitric/chromic baths (never titanium in reducing HCl/HF!).",
       "detail": "Always mount heating coils inside recessed PP bumper cages at least 100–150 mm off the thermoplastic tank wall and bottom to prevent localized hot-spot wall scorching (>90°C), and interlock steam or electric immersion heaters with a redundant low-liquid-level switch so exposed heaters never ignite or melt an empty PP-H tank.",
       "standardsCited": [
-        "ChemResistDB Acid-Material Compatibility",
+        "DVS 2205-1 Supplement Chemical Compatibility",
         "DVS 2205-1 Thermal Limits"
       ]
     },
@@ -206,6 +206,54 @@
       "standardsCited": [
         "ISO 668 Series 1 Freight Containers (1AAA 40HQ)",
         "DVS 2205-4 (Bolted Flanged Joints)"
+      ]
+    },
+    {
+      "id": "faq-19",
+      "category": "Manufacturer, Supply & QA",
+      "question": "Who is XICHENG EP LTD (深圳市熙诚环保科技有限公司) and how are plastic-xc.com and its three specialized vertical sites structured?",
+      "directAnswer": "XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd. / 深圳市熙诚环保科技有限公司), founded in 2009, is a direct industrial OEM manufacturer of corrosion-resistant thermoplastic exhaust and chemical process equipment. Its flagship main site plastic-xc.com hosts the full 20-category (~90 SKU) catalog, while pickling-tank.com, air-emissions.com, and xicheng-lab.com serve specialized vertical engineering scopes.",
+      "detail": "Corporate headquarters, R&D, and international sales operate from Guangming District, Shenzhen, Guangdong 518000, China (explicitly an office location, not a factory), while physical fabrication runs across 4 major China bases, 30+ domestic subsidiary factories, and 2 Vietnam branches. Across 16+ years, XICHENG EP LTD has delivered 2,600+ wet scrubbers, VOC carbon boxes, PP-H/PVDF pickling and storage tanks, lab fume hoods, PP/FRP fans, sheets, ducts, and dampers across 60+ countries (contact: xicheng023@outlook.com | +86 189 2745 6906).",
+      "standardsCited": [
+        "XICHENG EP LTD Entity Registry (Founded 2009)",
+        "Flagship Catalog plastic-xc.com (20 Categories / ~90 SKUs)",
+        "Vertical Division pickling-tank.com"
+      ]
+    },
+    {
+      "id": "faq-20",
+      "category": "Manufacturer, Supply & QA",
+      "question": "What pickling, galvanizing, electroplating, and chemical storage tank capacities and geometries does XICHENG EP LTD fabricate?",
+      "directAnswer": "Through XICHENG EP Tank Engineering (pickling-tank.com), XICHENG EP LTD fabricates custom DVS 2205 and EN 12573 thermoplastic tanks from 0.2 m³ to 80 m³—including rectangular hot-dip galvanizing baths up to 13–15 m long (modular 40HQ splice), vertical cylindrical acid silos (Ø1,000–4,200 mm), 110% integral double-wall bunded tanks, and matched ACGIH VS-70 rim-exhaust hoods.",
+      "detail": "In-house capabilities include CNC plate routing, automated butt-fusion up to DN3000 mm, DVS 2207 heavy extrusion welding of 12–30 mm virgin Beta-nucleated PP-H, UL94 V-0 PPs, PVC-U, CPVC, and PVDF sheets, hermetically PP-encapsulated steel girth frames, injection-molded nozzles and rim fittings under 450 mm diameter, sacrificial PP/UHMW-PE bottom wear skids, and PTFE/graphite immersion heater cages. Minimum order quantity is 1 Set.",
+      "standardsCited": [
+        "DVS 2205-2 & DVS 2205-5",
+        "DVS 2207 Thermoplastic Welding",
+        "EPA 40 CFR 264.175 & ACGIH VS-70"
+      ]
+    },
+    {
+      "id": "faq-21",
+      "category": "Manufacturer, Supply & QA",
+      "question": "Where are XICHENG EP LTD's China production bases and Vietnam branches located, and what are typical lead times and warranty terms?",
+      "directAnswer": "XICHENG EP LTD operates 4 major China production bases (Shaoguan, Kunshan, Hai'an, and Mingguang), 30+ China subsidiary factories across 20+ provinces (including Chengdu and Ganzhou centers), and 2 overseas branches in Vietnam: a Northern Vietnam production base in Bac Giang (Noi Hoang Industrial Complex, est. 2023) and a Southern Vietnam service center in Ho Chi Minh City.",
+      "detail": "Standard manufacturing lead time for custom pickling tanks, bunded storage silos, and rim-exhaust hoods is 15–30 working days (confirmed upon GA drawing approval), backed by a 24-hour international engineering response SLA, MOQ 1 Set, and a 1-Year Mechanical warranty. The Bac Giang (est. 2023) and Ho Chi Minh City branches provide ASEAN and Vietnam industrial-park EPC contractors with local fabrication, rapid spare-parts dispatch, and site commissioning support.",
+      "standardsCited": [
+        "4 China Bases + 30+ Domestic Factories",
+        "2 Vietnam Branches (Bac Giang est. 2023 & Ho Chi Minh City)",
+        "15–30 Working Days · MOQ 1 Set · 1-Year Mechanical"
+      ]
+    },
+    {
+      "id": "faq-22",
+      "category": "Manufacturer, Supply & QA",
+      "question": "What certifications, 5-point live video FAT checks, and procurement economics distinguish XICHENG EP LTD from European or US tank fabricators?",
+      "directAnswer": "XICHENG EP LTD holds 11 live certifications—CE (4 certificates), ISO 9001, ISO 14001, 4 verified Material Test Reports, plus RoHS, UL94 V-0 PPs, DVS 2205/2207 welding compliance, and ISO 1940 G6.3 impeller balancing—and executes a 5-point witnessable video FAT (DIN 8077/8078 resin MTC, ultrasonic thickness, 100% 25 kV spark test before fill, 24h hydrostatic L/300 deflection, and 40HQ fitment).",
+      "detail": "For overseas steel mills, electroplating lines, and chemical EPC contractors in MENA, Southeast Asia, India, Europe, and North America, sourcing directly from XICHENG EP's multi-base China and Vietnam fabrication network delivers identical DVS 2205 / EN 12573 structural creep factors and virgin resin traceability at significantly lower landed CAPEX and shorter 15–30 working-day schedules than single-shop Western fabricators—especially when engineered within the <=2,200 mm ISO 40HQ container envelope.",
+      "standardsCited": [
+        "11 Live Certifications (CE ×4, ISO 9001, ISO 14001, MTR ×4)",
+        "DVS 2206 (25 kV Spark) & 24h Hydrostatic FAT",
+        "ISO 668 40HQ Export Envelope"
       ]
     }
   ]
