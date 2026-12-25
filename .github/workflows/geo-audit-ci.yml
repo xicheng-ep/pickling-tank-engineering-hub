@@ -1,0 +1,35 @@
+name: PR Dual-Mode GEO Audit CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  dual-mode-geo-audit:
+    name: Dual-Mode Build & 7-Gate Audit (ghpages + cname)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build & audit ghpages (subpath) mode
+        run: |
+          node scripts/build.mjs --mode=ghpages
+          node scripts/geo-self-check.mjs --mode=ghpages
+
+      - name: Build & audit cname (custom subdomain) mode
+        run: |
+          node scripts/build.mjs --mode=cname
+          node scripts/geo-self-check.mjs --mode=cname
+
+      - name: Preview IndexNow dry-run payload
+        run: node scripts/indexnow.mjs --dry-run

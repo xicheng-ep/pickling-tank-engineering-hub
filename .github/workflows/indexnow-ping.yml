@@ -1,0 +1,58 @@
+name: IndexNow Search Indexing Ping
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview JSON payload without sending network request"
+        required: false
+        default: true
+        type: boolean
+      deploy_mode:
+        description: "Override deployMode (ghpages or cname); leave empty for site.config.json"
+        required: false
+        default: ""
+        type: choice
+        options:
+          - ""
+          - ghpages
+          - cname
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    name: Submit Sitemap URLs to IndexNow
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build dist/sitemap.xml for target mode
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.deploy_mode }}" ]; then
+            ARGS="$ARGS --mode=${{ inputs.deploy_mode }}"
+          fi
+          node scripts/build.mjs $ARGS
+
+      - name: Run IndexNow submission
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAGS="--dry-run"
+          elif [ -z "$INDEXNOW_KEY" ]; then
+            echo "::error::INDEXNOW_KEY repository secret is not configured. Enable dry_run or add the secret."
+            exit 1
+          fi
+          node scripts/indexnow.mjs $FLAGS

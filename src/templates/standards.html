@@ -1,0 +1,202 @@
+<header class="page-header">
+  <div class="container">
+    <div class="subhero-row">
+      <div class="subhero-main">
+        <span class="section-kicker">DVS 2205 · EN 12573 · EPA 40 CFR 264.175 · ACGIH VS-70 Registry</span>
+        <h1>{{PAGE_HEADING}}</h1>
+        <div class="doc-meta-strip">
+          <span>Governing Codes: <strong>7 Tank, Containment &amp; Rim-Exhaust Standards</strong></span>
+          <span>Scope: <strong>Rectangular Pickling Baths &amp; Vertical Cylindrical Acid Silos</strong></span>
+          <span>Last Verified: <time datetime="{{LAST_VERIFIED}}">{{LAST_VERIFIED}}</time></span>
+        </div>
+      </div>
+
+      <div class="subhero-actions no-print">
+        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
+        <a class="btn btn-sm" href="{{BASE_PATH}}/api/tank-standards.json">tank-standards.json</a>
+        <a class="btn btn-sm" href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container" style="padding-top:1.25rem;">
+  <section class="geo-answer-box" aria-label="Direct tank standards summary">
+    <div class="geo-answer-label">
+      <span>Direct Tank Engineering Summary</span>
+      <span class="badge badge-info">Verified {{LAST_VERIFIED}}</span>
+    </div>
+    <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
+  </section>
+
+  <div class="doc-utility-bar no-print" aria-label="Document citation and export toolbar">
+    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
+      <span class="toolbar-label">Cite Dataset:</span>
+      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+    </div>
+    <div class="md-twin-group">
+      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
+      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
+      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
+    </div>
+  </div>
+
+  <div class="callout callout-info" role="note">
+    <span class="callout-title">Structural Design Basis &amp; Site-Permit Verification Notice</span>
+    <p>{{STANDARDS_DISCLAIMER}}</p>
+  </div>
+</div>
+
+<section class="section" aria-labelledby="screener-heading">
+  <div class="container">
+    <section id="geo-tank-screener" class="screener-section" data-screener-mode="full" aria-labelledby="screener-heading">
+      <div class="screener-topbar">
+        <div>
+          <span class="section-kicker">Zero-Backend 2-Mode Engineering Workbench</span>
+          <h2 id="screener-heading">DVS 2205 Tank Wall, 110% Bund &amp; ACGIH Rim-Exhaust Screener</h2>
+        </div>
+        <span class="badge badge-info">Rectangular &amp; Cylindrical · Zero Login · Shareable #hash URL</span>
+      </div>
+
+      <div class="screener-interactive-mount" data-screener-root></div>
+
+      <div class="screener-fallback-wrap" data-screener-fallback>
+        <div class="section-header" style="margin-bottom:0.75rem;">
+          <div>
+            <span class="section-kicker">Complete Static Standards Matrix (100% Crawler &amp; Print Readable)</span>
+            <h3 id="matrix-heading" style="margin:0;">7 Governing Industrial Tank, Bunding &amp; Rim-Exhaust Codes</h3>
+          </div>
+          <a class="btn btn-sm" href="{{BASE_PATH}}/api/standards.json">Raw JSON API</a>
+        </div>
+
+        <div class="table-filter-bar no-print">
+          <label for="filter-standards-matrix" class="sr-only">Filter 7 tank engineering standards table</label>
+          <input id="filter-standards-matrix" type="search" class="table-search-input" data-table-filter="standards-matrix-table" placeholder="Filter by code (DVS 2205, EN 12573, EPA 264.175, ACGIH VS-70) or FAT..." autocomplete="off">
+          <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="standards-matrix-table">7 Tank &amp; Containment Standards</span>
+        </div>
+
+        <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to inspect design basis, safety factors &amp; FAT requirements &rarr;</p>
+        <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Seven governing industrial tank engineering standards matrix">
+          {{STANDARDS_MATRIX_TABLE_HTML}}
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="section section-surface" aria-labelledby="tank-redflags-heading">
+  <div class="container">
+    <span class="section-kicker">Mandatory Structural, Chemical &amp; Export Gates</span>
+    <h2 id="tank-redflags-heading" style="margin-top:0;border:0;padding:0;">Five Critical Pickling &amp; Chemical Tank Engineering Red Flags</h2>
+
+    <div class="card-grid" style="margin-top:1.25rem;">
+      <div class="callout callout-danger" style="margin:0;">
+        <span class="callout-title">Gate 1 &amp; 2 · HF Ban &amp; Heavy-Acid SG Load</span>
+        <p><strong>HNO&#8323; + HF Stainless Pickling:</strong> Strictly ban glass-fiber FRP shells (silica etching); specify Beta-nucleated Virgin PP-H (<code>&le;60&deg;C</code>) or solid PVDF (<code>&gt;60&deg;C</code>).</p>
+        <p><strong>High Density (SG &ge; 1.35):</strong> Concentrated <code>H&#8322;SO&#8324;</code> (<code>SG 1.84</code>) increases bottom knuckle hydrostatic stress by 84% &mdash; thicken base course and prevent exothermic dilution shock.</p>
+      </div>
+
+      <div class="callout callout-warn" style="margin:0;">
+        <span class="callout-title">Gate 3 &amp; 4 · &gt;60&deg;C Creep &amp; 40HQ Split Logistics</span>
+        <p><strong>Thermal Creep Derating:</strong> Above <code>60&deg;C</code> (<code>55&deg;C</code> for PVC-U), apply 10-year <code>E<sub>c</sub>(t,T)</code> derating, tighter PP-encapsulated steel girth ribs, or upgrade to PVDF/CPVC.</p>
+        <p><strong>40HQ Envelope:</strong> Width/OD <code>&gt;2,200 mm</code> or length <code>&gt;11,500 mm</code> requires modular sub-cells with onsite DVS 2207 extrusion splice + 25 kV spark test.</p>
+      </div>
+
+      <div class="callout callout-info" style="margin:0;">
+        <span class="callout-title">Gate 5 · 110% Bunding &amp; Downstream Scrubber Relay</span>
+        <p>Single-wall acid vessels without a <code>110%</code> secondary containment bund fail <code>EPA 40 CFR 264.175</code> / HSE spill audits. Wide hot pickling baths (<code>W &gt; 1.2 m</code>) require push-pull rim capture relaying acid mist to a dedicated wet scrubber.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="standards-profiles" class="section" aria-labelledby="detail-cards-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Code-by-Code Design Basis &amp; FAT Checkpoints</span>
+        <h2 id="detail-cards-heading">Governing Tank, Bunding &amp; Rim-Exhaust Code Profiles</h2>
+      </div>
+      <a class="btn btn-sm" href="{{BASE_PATH}}/methodology/">Equations &amp; Creep Basis &rarr;</a>
+    </div>
+    <div class="card-grid">
+      {{STANDARDS_DETAIL_CARDS_HTML}}
+    </div>
+  </div>
+</section>
+
+<section class="section section-surface" aria-labelledby="standards-diagrams-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Visual Structural &amp; Capture Reference</span>
+        <h2 id="standards-diagrams-heading">DVS 2205 Rib Cross-Section &amp; ACGIH Push-Pull Hood Schematics</h2>
+      </div>
+    </div>
+
+    <div class="card-grid-2">
+      <figure class="figure-diagram">
+        <div class="figure-header">
+          <span>FIG 1. DVS 2205-5 Tank Structural Ribs &amp; 110% Bund</span>
+          <a href="{{DIAGRAM_RIB_URL}}">Open SVG &rarr;</a>
+        </div>
+        <div class="figure-canvas">
+          <img src="{{DIAGRAM_RIB_URL}}" alt="DVS 2205-5 rectangular PP-H pickling tank cross-section with hydrostatic load triangle, steel girth ribs, freeboard, 110 percent bund, and 25 kV spark-test zone" loading="lazy" width="960" height="560">
+        </div>
+        <figcaption class="figure-caption">Hydrostatic load distribution, progressive steel girth ribs, and 110% containment bunding.</figcaption>
+      </figure>
+
+      <figure class="figure-diagram">
+        <div class="figure-header">
+          <span>FIG 2. Open-Surface Acid Bath Push-Pull Rim Exhaust</span>
+          <a href="{{DIAGRAM_HOOD_URL}}">Open SVG &rarr;</a>
+        </div>
+        <div class="figure-canvas">
+          <img src="{{DIAGRAM_HOOD_URL}}" alt="Open-surface acid pickling tank push-pull rim exhaust hood per ACGIH VS-70 with 10 m/s slot velocity and wet scrubber relay collar" loading="lazy" width="960" height="540">
+        </div>
+        <figcaption class="figure-caption">ACGIH VS-70 push-pull acid mist containment and clean downstream wet scrubber relay.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="standards-benchmarks" class="section" aria-labelledby="standards-bench-heading">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-kicker">Applied Pickling, Plating &amp; Silo Design Cases</span>
+        <h2 id="standards-bench-heading">Industrial Tank Engineering Benchmark Matrix (TNK-01 to TNK-12)</h2>
+      </div>
+      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/api/benchmarks.csv">Download CSV</a>
+    </div>
+
+    <div class="table-filter-bar no-print">
+      <label for="filter-standards-benchmarks" class="sr-only">Filter applied tank engineering benchmarks</label>
+      <input id="filter-standards-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter tank cases by application, acid service, geometry, or standard..." autocomplete="off">
+      <span class="mono" style="font-size:0.785rem;color:var(--ink-muted);" data-table-count="benchmarks-table">12 Applied Tank Scenarios</span>
+    </div>
+
+    <p class="table-swipe-hint" aria-hidden="true">&larr; Swipe horizontally to compare all tank benchmark columns &rarr;</p>
+    <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Applied industrial pickling and storage tank benchmarks">
+      {{BENCHMARKS_TABLE_HTML}}
+    </div>
+
+    <aside class="screener-handoff" style="margin-top:1.5rem;" aria-label="Tank RFQ and scrubber relay links">
+      <div>
+        <strong style="display:block;color:var(--ink-primary);margin-bottom:0.2rem;">Ready for Stamped DVS 2205 Calculations or Downstream Scrubber Matching?</strong>
+        <p>
+          Submit tank dimensions, chemical concentration, bath temperature, and crane clearance for formal DVS 2205 engineering drawings,
+          or size downstream acid-mist scrubbing in our companion emissions hub.
+        </p>
+      </div>
+      <div class="screener-handoff-actions">
+        <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">Request Tank Quote &rarr;</a>
+        <a class="btn btn-teal" href="{{SCRUBBER_RELAY_URL}}" rel="noopener">Size Wet Scrubber &rarr;</a>
+        <a class="btn" href="{{FLAGSHIP_RELAY_URL}}" target="_blank" rel="noopener">Flagship Full-Line</a>
+      </div>
+    </aside>
+  </div>
+</section>

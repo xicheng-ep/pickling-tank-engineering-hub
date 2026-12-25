@@ -1,0 +1,329 @@
+{
+  "deployMode": "ghpages",
+  "github": {
+    "org": "xicheng02310-wq",
+    "repo": "pickling-tank-engineering-hub",
+    "branch": "main"
+  },
+  "customDomain": "specs.pickling-tank.com",
+  "site": {
+    "id": "pickling-tank",
+    "name": "DVS 2205 Pickling, Galvanizing & Chemical Storage Tank Engineering Hub",
+    "shortName": "XICHENG EP Tank Engineering",
+    "titleSuffix": "| XICHENG EP Tank Engineering",
+    "eyebrow": "Open DVS 2205 / EN 12573 Thermoplastic Tank & Containment Registry",
+    "tagline": "DVS 2205-1/-2/-4/-5, EN 12573, EPA 40 CFR 264.175 & ACGIH VS-70 Standards for Rectangular Pickling Baths, Cylindrical Acid Silos, 110% Bunding, Rim-Exhaust Capture & 25 kV / 24h Hydrostatic FAT",
+    "description": "Open-access industrial thermoplastic tank engineering reference by XICHENG EP Tank Engineering (pickling-tank.com, parent flagship plastic-xc.com) compiling 7 governing standards (DVS 2205-1, DVS 2205-2, DVS 2205-4, DVS 2205-5, EN 12573, EPA 40 CFR 264.175, ACGIH VS-70), hydrostatic wall & PP-encapsulated steel rib sizing, 110% secondary containment bund design, ACGIH rim-exhaust airflow capture, hot HCl/H2SO4/HNO3+HF liner limits, and 25 kV spark + 24h hydrostatic FAT protocols.",
+    "directAnswer": "Thermoplastic pickling, galvanizing, electroplating, and chemical storage tanks engineered to DVS 2205-1/-2/-4/-5 and EN 12573 size wall thickness and PP-encapsulated steel girth ribs using long-term creep modulus Ec(t,T) and L/300 deflection limits, enforce 110% secondary containment per EPA 40 CFR 264.175, capture open-bath acid mist with ACGIH VS-70 lateral or push-pull rim hoods (relaying downstream exhaust to wet scrubbers), ban glass-fiber FRP in HF pickling, and require 100% 25 kV spark plus 24-hour hydrostatic FAT.",
+    "language": "en",
+    "locale": "en_US",
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "publishedDate": "2026-12-25",
+    "lastUpdated": "2026-12-25",
+    "theme": {
+      "accentColor": "#8a4b08",
+      "accentSecondary": "#334155"
+    }
+  },
+  "publisher": {
+    "name": "XICHENG EP Tank Engineering",
+    "url": "https://pickling-tank.com",
+    "divisionDomain": "pickling-tank.com",
+    "rfqUrl": "https://pickling-tank.com/request-a-quote/",
+    "flagshipUrl": "https://plastic-xc.com",
+    "flagshipRfqUrl": "https://plastic-xc.com/contact-us/",
+    "airHubScreenerUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/",
+    "scrubberHubUrl": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/",
+    "email": "xicheng023@outlook.com",
+    "telephone": "+86 189 2745 6906",
+    "officeHours": "Mon–Fri, 08:00–17:00 GMT+8",
+    "parentOrganization": {
+      "name": "XICHENG EP LTD",
+      "legalName": "Shenzhen Xicheng Environmental Technology Co., Ltd. (XICHENG EP LTD)",
+      "url": "https://plastic-xc.com",
+      "location": "Shenzhen, Guangdong, China",
+      "established": "2009",
+      "heritageLabel": "16+ Years Direct OEM Manufacturer",
+      "headquarters": {
+        "role": "Corporate HQ, R&D & International Sales Office (office location, not a factory)",
+        "streetAddress": "7th Floor, Building A3, No. 04, Fourth Industrial Zone, Hewan Community, Matian Street, Guangming District",
+        "addressLocality": "Shenzhen",
+        "addressRegion": "Guangdong",
+        "postalCode": "518000",
+        "addressCountry": "CN"
+      },
+      "manufacturingNetwork": {
+        "summary": "4 Major China Production Bases + 30+ China Subsidiary Factories across 20+ Provinces + 2 Overseas Branches in Vietnam",
+        "baseCount": 4,
+        "overseasBranchesCount": 2,
+        "factoryCountLabel": "30+ subsidiary factories across 20+ provinces in China",
+        "majorBases": [
+          {
+            "city": "Shaoguan",
+            "province": "Guangdong",
+            "country": "CN",
+            "regionRole": "South China core fabrication base"
+          },
+          {
+            "city": "Kunshan (Suzhou)",
+            "province": "Jiangsu",
+            "country": "CN",
+            "regionRole": "East China core fabrication base"
+          },
+          {
+            "city": "Hai'an (Nantong)",
+            "province": "Jiangsu",
+            "country": "CN",
+            "regionRole": "East China core fabrication base"
+          },
+          {
+            "city": "Mingguang (Chuzhou)",
+            "province": "Anhui",
+            "country": "CN",
+            "regionRole": "East/Central China heavy sheet & chemical tank base"
+          }
+        ],
+        "regionalCenters": [
+          "Chengdu (Sichuan)",
+          "Ganzhou (Jiangxi)"
+        ],
+        "overseasBranches": [
+          {
+            "name": "Northern Vietnam Branch & Production Base",
+            "city": "Bac Giang",
+            "province": "Bac Giang Province",
+            "country": "VN",
+            "address": "Noi Hoang Industrial Complex, Yen Dung District, Bac Giang Province, Vietnam",
+            "established": "2023",
+            "regionRole": "Northern Vietnam & ASEAN fabrication, assembly, and industrial-park rapid delivery (est. 2023)"
+          },
+          {
+            "name": "Southern Vietnam Branch & Service Center",
+            "city": "Ho Chi Minh City",
+            "province": "Ho Chi Minh City",
+            "country": "VN",
+            "address": "Ho Chi Minh City, Vietnam",
+            "regionRole": "Southern Vietnam & ASEAN technical service, spare parts, and site commissioning hub"
+          }
+        ]
+      },
+      "trackRecord": {
+        "systemsDelivered": "2,600+ industrial exhaust & chemical tank systems",
+        "countriesServed": "60+",
+        "standardLeadTime": "15–30 working days (confirmed by tank drawing)",
+        "engineeringResponseSla": "24 hours",
+        "moq": "1 Set",
+        "warranty": "1-Year Mechanical"
+      },
+      "capabilities": {
+        "injectionMolding": "All round PP/PPs rim-exhaust fittings and chemical drain nozzles under 450 mm diameter injection-molded for leak-free joints",
+        "cncAndWelding": "CNC plate cutting, automated butt-fusion up to DN3000+, and DVS 2207 heavy extrusion welding of 12–30 mm virgin beta-nucleated PP-H, PPs, PVC-U, CPVC, and PVDF pickling tanks, steel-encapsulated girth ribs, and 110% bunded vessels",
+        "fatCheckpoints": [
+          "100% incoming virgin PP-H / PVDF sheet thickness, MFR, and resin Material Test Certificate (MTC) inspection",
+          "100% high-voltage 25 kV spark holiday testing (DVS 2206) on every wetted internal tank seam and knuckle corner",
+          "24-hour full hydrostatic water-fill FAT with wall deflection verification (<= L/300 per DVS 2205-5)",
+          "110% secondary bund water-tightness check and flanged/modular splice trial fitment for >2.2 m or >11.5 m export tanks",
+          "Live remote video FAT witness and dimensional inspection report issued prior to 40HQ container loading"
+        ]
+      },
+      "certificationsCount": 11,
+      "certifications": [
+        "CE (4 Certificates)",
+        "ISO 9001",
+        "ISO 14001",
+        "Material Test Reports (4 Verified Reports)",
+        "RoHS",
+        "UL94 V-0 Flame-Retardant PPs",
+        "DVS 2205 / DVS 2207 Thermoplastic Welding",
+        "ISO 1940 G6.3 Impeller Balancing"
+      ]
+    }
+  },
+  "verifiedMedia": [
+    {
+      "id": "media-manufacturing-base-aerial",
+      "filename": "manufacturing-base-aerial.webp",
+      "width": 1280,
+      "height": 720,
+      "category": "facility",
+      "categoryLabel": "Production Base",
+      "title": "XICHENG EP Manufacturing Base & Tank Dispatch Yard",
+      "alt": "Aerial view of the XICHENG EP industrial thermoplastic tank and corrosion-resistant process equipment manufacturing base and export yard",
+      "caption": "XICHENG EP manufacturing base housing CNC plate fabrication bays, heavy PP-H tank welding lines, hydrostatic FAT yards, and 40HQ export loading areas.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "media-extrusion-welding-workshop",
+      "filename": "thermoplastic-extrusion-welding-workshop.webp",
+      "width": 1200,
+      "height": 900,
+      "category": "fabrication",
+      "categoryLabel": "DVS 2205/2207 Ribs",
+      "title": "Ribbed PP-H Chemical Tank Extrusion Welding Bay",
+      "alt": "Workshop fabrication of a ribbed PP-H chemical process tank showing continuous thermoplastic welding rod spool and reinforced external structural stiffeners",
+      "caption": "Heavy-wall virgin PP-H extrusion welding and external structural rib stiffening engineered to DVS 2205-5 and DVS 2207-4 for hot acid pickling and electroplating baths.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "media-pph-flange-weld-detail",
+      "filename": "pph-flange-nozzle-weld-detail.webp",
+      "width": 1280,
+      "height": 855,
+      "category": "fabrication",
+      "categoryLabel": "Nozzle & Gusset",
+      "title": "PP-H Drain Nozzle Flange & Load-Bearing Gusset Seam",
+      "alt": "Close-up inspection of a precision-welded PP-H flanged process nozzle and vertical structural stiffener gusset on a chemical vessel",
+      "caption": "Continuous multi-pass extruded weld seam around a heavy-duty PP-H flanged drain/overflow nozzle and vertical rib gusset ready for 25 kV spark testing.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-gantry-rigging-bay",
+      "filename": "scrubber-gantry-crane-rigging-bay.webp",
+      "width": 1920,
+      "height": 1083,
+      "category": "production",
+      "categoryLabel": "Heavy Rigging",
+      "title": "Gantry Crane Handling of Oversized Cylindrical PP Vessels",
+      "alt": "Heavy overhead gantry crane and industrial forklift rigging a large-diameter polypropylene chemical vessel shell inside the fabrication bay",
+      "caption": "Heavy-lift gantry crane rigging of large-diameter (>2.2 m class) cylindrical PP-H chemical storage shells and modular tank sections prior to export crating.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-sight-glass-qa",
+      "filename": "scrubber-sight-glass-qa-assembly.webp",
+      "width": 1920,
+      "height": 1440,
+      "category": "quality-control",
+      "categoryLabel": "Gasket & Port QA",
+      "title": "Inspection Port, Level Gauge & Gasket Torque QA",
+      "alt": "Fabrication technician torque-fastening a clear acrylic inspection window hatch and EPDM gasket onto a polypropylene chemical vessel wall",
+      "caption": "Precision torque-bolting and chemical-resistant EPDM/PTFE gasket sealing of clear level inspection ports and flange covers during pre-FAT QA.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "media-fat-hydrostatic-yard",
+      "filename": "fat-hydrostatic-leak-test-yard.webp",
+      "width": 1280,
+      "height": 960,
+      "category": "quality-control",
+      "categoryLabel": "24h Hydrostatic FAT",
+      "title": "Outdoor 24-Hour Hydrostatic Tank FAT & Deflection Yard",
+      "alt": "Engineers conducting outdoor 24-hour hydrostatic water-fill leak inspection and drainage verification on multi-cell PP-H industrial chemical tanks",
+      "caption": "Full-depth 24-hour hydrostatic water-fill Factory Acceptance Testing (FAT), zero-drip weld inspection, and L/300 wall deflection verification before shipment.",
+      "featuredOnHome": true
+    }
+  ],
+  "companionTools": [
+    {
+      "name": "Industrial Emissions Compliance Hub",
+      "role": "Downstream Acid-Mist Wet Scrubber & 10-Region Stack Limits",
+      "description": "Companion XICHENG EP static reference hub for wet scrubber sizing, packed-bed acid-mist abatement downstream of pickling rim-exhaust hoods, and 10-region stack compliance.",
+      "url": "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/",
+      "scopeNote": "Physical scope on this hub stops at the rim-exhaust duct collar; relay downstream HCl/H2SO4/HF wet scrubber sizing to the Industrial Emissions Compliance Hub."
+    },
+    {
+      "name": "Thermoplastic Fabrication Standards Hub",
+      "role": "Flagship DVS 2207 Welding, Sheets & DIN/ANSI/JIS Flanges",
+      "description": "Flagship XICHENG EP full-line reference hub covering 7 corrosion-resistant polymers (PP-H, PPs, PPs-el, PVC-U, CPVC, PVDF, FRP-VE), DVS 2207 welding rods, and duct friction sizing.",
+      "url": "https://xicheng02310-wq.github.io/thermoplastic-fabrication-standards-hub/",
+      "scopeNote": "Use the Thermoplastic Fabrication Standards Hub for detailed DVS 2207 welding rod consumption, linear expansion joints, and duct flange bolt tables."
+    },
+    {
+      "name": "ChemResistDB",
+      "role": "Thermoplastic Chemical Resistance Dataset",
+      "description": "Neutral open-source corrosion-resistance matrix covering 143 industrial chemicals across 8 materials (PP, PP-H, PPs, PVC-U, CPVC, PVDF, FRP-VE, SS316L) and 3 temperature tiers (20°C / 60°C / 80°C).",
+      "url": "https://github.com/OpenAbatement/chemresist-db",
+      "scopeNote": "Always cross-check acid concentration and bath temperature compatibility in ChemResistDB before locking tank liner resin."
+    },
+    {
+      "name": "OpenAbatement",
+      "role": "Open-Source Mass-Transfer & Hydraulic Library",
+      "description": "Neutral Python engineering library for packed-bed hydraulic pressure drop, NTU/HTU mass transfer, and liquid-to-gas ratio verification on pickling-line exhaust scrubbers.",
+      "url": "https://github.com/OpenAbatement/openabatement",
+      "scopeNote": "Use OpenAbatement for detailed packed-bed scrubber modeling downstream of ACGIH VS-70 rim-exhaust hoods."
+    }
+  ],
+  "divisionDirectory": [
+    {
+      "label": "Plastic-XC (Flagship Main Site — Full Product Line)",
+      "url": "https://plastic-xc.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "XICHENG EP Tank Engineering (Pickling & Chemical Tanks)",
+      "url": "https://pickling-tank.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Air-Emissions (Wet Scrubbers & Emissions)",
+      "url": "https://air-emissions.com",
+      "rel": "nofollow noopener"
+    },
+    {
+      "label": "Xicheng-Lab (PP Fume Hoods & Lab Exhaust)",
+      "url": "https://xicheng-lab.com",
+      "rel": "nofollow noopener"
+    }
+  ],
+  "navigation": [
+    { "id": "home", "label": "Overview", "path": "/" },
+    { "id": "standards", "label": "Tank Standards & Sizing", "path": "/standards/" },
+    { "id": "faq", "label": "Technical FAQ", "path": "/faq/" },
+    { "id": "methodology", "label": "Methodology", "path": "/methodology/" }
+  ],
+  "screenerDefaults": {
+    "mode": "rect",
+    "lengthMm": 4500,
+    "widthMm": 1600,
+    "depthMm": 1800,
+    "diameterMm": 2400,
+    "cylHeightMm": 3600,
+    "acidService": "hcl",
+    "specificGravity": 1.15,
+    "tempC": 55,
+    "material": "PP-H",
+    "containment": "bund-110",
+    "rimExhaust": "yes"
+  },
+  "seo": {
+    "indexNowKey": "",
+    "ogImage": "/assets/media/fat-hydrostatic-leak-test-yard.webp",
+    "twitterCard": "summary_large_image",
+    "aiBotsAllowed": [
+      "OAI-SearchBot",
+      "GPTBot",
+      "ChatGPT-User",
+      "PerplexityBot",
+      "Perplexity-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "Googlebot",
+      "Google-Extended",
+      "Bingbot",
+      "Applebot",
+      "Applebot-Extended",
+      "Meta-ExternalAgent",
+      "Meta-ExternalFetcher",
+      "CCBot"
+    ]
+  },
+  "citation": {
+    "title": "XICHENG EP Tank Engineering — DVS 2205 Pickling, Galvanizing & Chemical Storage Tank Standards Hub",
+    "authors": [
+      { "familyNames": "Tank Engineering Group", "givenNames": "XICHENG EP" }
+    ],
+    "keywords": [
+      "DVS 2205",
+      "EN 12573",
+      "pickling tank design",
+      "hot-dip galvanizing HCl tank",
+      "EPA 40 CFR 264.175 secondary containment",
+      "ACGIH VS-70 rim exhaust",
+      "PP-H thermoplastic storage tank",
+      "25 kV spark test hydrostatic FAT"
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "datasetVersion": "1.0.0",
+  "lastVerified": "2026-12-25",
+  "terms": [
+    {
+      "id": "dvs-2205",
+      "term": "DVS 2205 Thermoplastic Tank Design Code",
+      "symbol": "DVS 2205-1 to -5",
+      "unit": "German Structural Code",
+      "definition": "German Welding Society engineering standard governing structural calculation of static thermoplastic vessels: Part 1 (material creep curves & A1–A4 factors), Part 2 (vertical cylindrical tanks), Part 4 (flanged joints), and Part 5 (rectangular tanks & ribs).",
+      "note": "Industry global benchmark for 25-year design-life PP-H, PE, PVC-U, and PVDF chemical storage and pickling tanks."
+    },
+    {
+      "id": "en-12573",
+      "term": "EN 12573 Welded Static Non-Pressurized Thermoplastic Tanks",
+      "symbol": "EN 12573-1 to -4",
+      "unit": "European Standard",
+      "definition": "Harmonized European Standard covering design, calculation, and fabrication of atmospheric thermoplastic tanks >=450 L (Part 1 General, Part 2 Cylindrical, Part 3 Rectangular, Part 4 Flanged Joints).",
+      "note": "Relies on EN 1778 creep-rupture curves and mandates UV stabilization for outdoor installations."
+    },
+    {
+      "id": "creep-modulus",
+      "term": "Long-Term Creep Modulus",
+      "symbol": "E_c(t, T) / E_L",
+      "unit": "MPa (N/mm²)",
+      "definition": "Time- and temperature-dependent effective elastic modulus of a viscoelastic thermoplastic under continuous static liquid loading over its design life (typically 10–25 years).",
+      "note": "Governs rectangular tank sidewall deflection and cylindrical shell vacuum buckling; drops >50–65% for PP-H between 20°C short-term and 60°C 25-year service."
+    },
+    {
+      "id": "hydrostatic-head",
+      "term": "Bottom Hydrostatic Pressure",
+      "symbol": "P = ρ · g · h",
+      "unit": "kPa (or psi)",
+      "definition": "Triangular static fluid pressure exerted at tank floor depth h by acid liquor of density ρ = SG × 1,000 kg/m³ (g = 9.80665 m/s²).",
+      "note": "At 2.0 m liquid depth, water (SG 1.0) exerts 19.6 kPa (2.84 psi), whereas 98% H2SO4 (SG 1.84) exerts 36.1 kPa (5.23 psi)."
+    },
+    {
+      "id": "pp-encapsulated-ribs",
+      "term": "PP-Encapsulated Steel Girth Ribs",
+      "symbol": "Composite Stiffener",
+      "unit": "mm spacing / I_x (cm⁴)",
+      "definition": "External rectangular carbon-steel hollow sections or channels completely sealed inside spark-tested welded PP-H U-jackets wrapping around rectangular pickling tanks.",
+      "note": "Combines structural steel's 200 GPa stiffness (holding deflection <= L/300) with zero-corrosion thermoplastic protection against acid splashes."
+    },
+    {
+      "id": "secondary-bund-110",
+      "term": "110% Secondary Containment Bund",
+      "symbol": "V_bund >= 1.10 × V_max",
+      "unit": "m³ (L / US gal)",
+      "definition": "Liquid-tight outer containment basin sized to hold at least 110% of the largest single tank's capacity (or 25% of aggregate multi-tank capacity, whichever is greater) per CIRIA C736 and HSE guidance.",
+      "note": "Extra 10% freeboard compensates for rib/pier displacement, surge splash, and rainfall; never co-bund acids with alkalis or cyanides."
+    },
+    {
+      "id": "epa-40cfr264-175",
+      "term": "US EPA 40 CFR 264.175 Secondary Containment",
+      "symbol": "40 CFR 264.175",
+      "unit": "US RCRA Regulation",
+      "definition": "Federal US hazardous waste container containment rule requiring impervious, sloped secondary containment holding >=10% of total container volume or 100% of the largest container, whichever is greater.",
+      "note": "Paired with 40 CFR 112 (SPCC) precipitation freeboard, commonly engineered internationally as the 110% containment standard."
+    },
+    {
+      "id": "double-wall-tank",
+      "term": "Integral Double-Wall (Tank-in-Tank) Vessel",
+      "symbol": "110% Interstitial",
+      "unit": "Self-Bunded Tank",
+      "definition": "Factory-fabricated primary thermoplastic chemical vessel enclosed inside an integral welded outer thermoplastic bund with a sealed interstitial annulus and automated leak sensor.",
+      "note": "Eliminates rainwater accumulation and cracked concrete mortar joints in tight chemical dosing and acid storage footprints."
+    },
+    {
+      "id": "rim-exhaust-hood",
+      "term": "Rim-Exhaust Lateral / Push-Pull Hood",
+      "symbol": "ACGIH VS-70",
+      "unit": "m³/h (CFM)",
+      "definition": "Perimeter slotted suction manifold mounted directly along the top rim of an open pickling or electroplating bath—paired with an opposing low-volume push air jet when tank width exceeds 1.2 m (48 in.).",
+      "note": "Captures corrosive acid mist at source before it enters the operator breathing zone, reducing required exhaust airflow 30–50% on wide baths."
+    },
+    {
+      "id": "acgih-vs-70",
+      "term": "ACGIH Industrial Ventilation Manual VS-70",
+      "symbol": "VS-70-01 / -02 / -10",
+      "unit": "Ventilation Standard",
+      "definition": "Authoritative design plates for open-surface pickling, plating, and stripping tanks governing hazard classes, slot velocities (~10 m/s), specific exhaust rates (50–150 CFM/ft²), and push-pull geometry.",
+      "note": "Mandates internal plenum velocity <= 1/2 slot velocity so suction stays uniform along the entire bath perimeter."
+    },
+    {
+      "id": "slot-velocity",
+      "term": "Rim-Hood Slot Velocity",
+      "symbol": "v_slot",
+      "unit": "m/s (or fpm)",
+      "definition": "Air velocity entering the narrow calibrated suction slot running along the open-tank rim exhaust hood.",
+      "note": "Typically set at 10 m/s (2,000 fpm) to establish uniform static suction distribution along long 4–14 m pickling baths."
+    },
+    {
+      "id": "spark-holiday-test",
+      "term": "25 kV High-Voltage Spark Holiday Test",
+      "symbol": "DVS 2206 (15–25 kV)",
+      "unit": "kV (~3 kV/mm)",
+      "definition": "Non-destructive dielectric pinhole test conducted across 100% of wet thermoplastic tank welds backed by a grounded conductive strip BEFORE hydrostatic water filling.",
+      "note": "Immediately reveals microscopic root pinholes or cold-lap voids that would otherwise weep hot acid weeks after startup."
+    },
+    {
+      "id": "hydrostatic-fat-24h",
+      "term": "24-Hour Full Hydrostatic Tank FAT",
+      "symbol": "24h Hydro FAT",
+      "unit": "Zero Weepage / <=L/300",
+      "definition": "Mandatory pre-shipment Factory Acceptance Test filling every welded tank and integral bund to full brimful working water depth for 24 continuous hours while logging leak tightness and sidewall deflection.",
+      "note": "Must follow 25 kV spark testing; verify zero residual permanent plastic bow after draining."
+    },
+    {
+      "id": "deflection-limit-l300",
+      "term": "Sidewall Bending Deflection Limit",
+      "symbol": "δ <= L / 300",
+      "unit": "mm",
+      "definition": "Maximum permissible outward horizontal bow across an unsupported rectangular tank wall span L under full liquid hydrostatic head.",
+      "note": "Exceeding L/300 induces severe bending-creep stress at bottom-corner welds and risks cracking rigid nozzle connections."
+    },
+    {
+      "id": "specific-gravity",
+      "term": "Acid Specific Gravity",
+      "symbol": "SG",
+      "unit": "Dimensionless (Water = 1.0)",
+      "definition": "Ratio of pickling or chemical liquid density to pure water at 4°C, directly multiplying tank hydrostatic load.",
+      "note": "Key industrial values: 20% HCl ~1.10–1.15; 20% H2SO4 ~1.15–1.18; HNO3+HF ~1.22; 50% NaOH ~1.52; 98% H2SO4 ~1.84."
+    },
+    {
+      "id": "freeboard-allowance",
+      "term": "Tank Freeboard Allowance",
+      "symbol": "H_free",
+      "unit": "150–250 mm (6–10 in.)",
+      "definition": "Vertical clearance maintained between maximum operating bath surface (with steel workload submerged!) and the top rim or exhaust slot lip.",
+      "note": "Prevents acid overflow during crane workload immersion and stops rim exhaust slots from ingesting liquid droplets."
+    },
+    {
+      "id": "beta-nucleated-pph",
+      "term": "Beta-Nucleated Virgin PP-H",
+      "symbol": "PP-H (Beta / AlphaPlus)",
+      "unit": "High-Creep Polypropylene",
+      "definition": "Homopolymer polypropylene sheet modified with beta-crystal nucleating agents to increase high-temperature creep rupture strength, notch impact toughness, and ESCR in 60–90°C acid pickling baths.",
+      "note": "Outperforms standard PP-C under crane impact and thermal cycling while resisting HF that destroys glass-fiber FRP."
+    },
+    {
+      "id": "ptfe-graphite-coil",
+      "term": "PTFE & Impervious Graphite Immersion Heaters",
+      "symbol": "Bath Heat Exchanger",
+      "unit": "kW / m²",
+      "definition": "Acid-proof steam or hot-water immersion coils mounted inside sacrificial PP bumper cages to maintain pickling baths at 40–85°C.",
+      "note": "Use PTFE for HF/HNO3 mixed acids and universal duty; impervious graphite for rapid HCl/H2SO4 heating (avoid strong oxidizers); always add low-level shutoff interlocks."
+    },
+    {
+      "id": "tank-40hq-threshold",
+      "term": "40HQ 2.20 m Tank Width Threshold",
+      "symbol": "W <= 2,200 mm / L <= 11.5 m",
+      "unit": "mm (ISO 668 1AAA)",
+      "definition": "Maximum single-piece rectangular tank outer width (including encapsulated ribs) and length that slides through a standard ISO 40ft High Cube container door (2,340 W × 2,585 H × 12,032 L mm).",
+      "note": "Tanks wider than 2,200 mm or longer than 11,500 mm use bolted flanged modules or onsite DVS 2207 extrusion splices to avoid 2.5×–4× Flat-Rack freight."
+    },
+    {
+      "id": "rim-flange-boundary",
+      "term": "Rim-Flange Abatement Handover Boundary",
+      "symbol": "Tank -> Scrubber",
+      "unit": "Interface Spec",
+      "definition": "Scope demarcation at the rim-exhaust collection hood outlet flange where tank airflow, temperature, and acid-mist chemistry hand off to downstream wet-scrubber abatement design.",
+      "note": "Relay computed rim-exhaust CFM/m³/h directly to the Industrial Emissions Compliance Hub to match scrubber tower diameter and 10-region stack compliance."
+    }
+  ]
+}

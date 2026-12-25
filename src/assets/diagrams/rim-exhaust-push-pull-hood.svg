@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="rim-hood-title rim-hood-desc">
+  <title id="rim-hood-title">Open-Surface Acid Pickling Tank Push-Pull Rim Exhaust Capture Hood (ACGIH VS-70)</title>
+  <desc id="rim-hood-desc">Cross-sectional airflow schematic of an open-surface hot acid pickling bath operating at 40 to 85 degrees Celsius with an ACGIH VS-70 push-pull rim exhaust system: left tank rim mounts a PP-H push air jet manifold for tanks wider than 1.2 meters sweeping acid vapor horizontally across the bath below the operator breathing zone; right tank rim mounts a lateral slot pull exhaust hood operating at 10 m/s slot velocity with internal mist baffle and plenum drain; top-right flanged collar marks the physical equipment boundary relaying downstream acid-mist scrubbing to the Industrial Emissions Wet Scrubber Hub.</desc>
+
+  <defs>
+    <marker id="arr-push" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#244b66"/>
+    </marker>
+    <marker id="arr-mist" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arr-pull" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#7c4314"/>
+    </marker>
+    <marker id="arr-dim" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#181a1c"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas & Frame -->
+  <rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
+  <rect x="10" y="10" width="940" height="520" fill="none" stroke="#d3cdc2" stroke-width="1.5"/>
+
+  <!-- Header Strip -->
+  <rect x="10" y="10" width="940" height="44" fill="#f1efeb" stroke="#d3cdc2" stroke-width="1"/>
+  <text x="26" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#181a1c">FIG 2. OPEN-SURFACE ACID BATH PUSH-PULL RIM EXHAUST HOOD (ACGIH VS-70)</text>
+  <text x="934" y="37" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5a6068">BATH: 40–85°C | SLOT Vs ≈ 10 m/s (2,000 FPM)</text>
+
+  <!-- Overhead Crane Clearance & Breathing Zone Line -->
+  <line x1="36" y1="96" x2="600" y2="96" stroke="#15803d" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="318" y="88" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#14532d">CLEAN OPERATOR BREATHING ZONE &amp; OVERHEAD HOIST CLEARANCE (ZERO CANOPY OBSTRUCTION)</text>
+
+  <!-- Acid Mist Capture Envelope Shaded Band -->
+  <path d="M 152 212 Q 338 188 532 204 L 532 256 L 152 256 Z" fill="#fffbeb" opacity="0.85" stroke="#f3d28c" stroke-width="1.2" stroke-dasharray="4,2"/>
+  <text x="342" y="182" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#b45309">CONFINED ACID-MIST CAPTURE ENVELOPE</text>
+
+  <!-- LEFT: PUSH AIR MANIFOLD (For Wide Tanks W > 1.2 m) -->
+  <rect x="74" y="198" width="76" height="46" rx="3" fill="#eef4f8" stroke="#244b66" stroke-width="2"/>
+  <polygon points="150,214 166,220 150,226" fill="#244b66"/>
+  <text x="112" y="218" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#244b66">PUSH AIR</text>
+  <text x="112" y="232" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#244b66">MANIFOLD</text>
+  <!-- Push Jet Supply Pipe -->
+  <polyline points="42,162 112,162 112,198" fill="none" stroke="#244b66" stroke-width="2.5"/>
+  <line x1="42" y1="162" x2="96" y2="162" stroke="#244b66" stroke-width="2.5" marker-end="url(#arr-push)"/>
+  <text x="36" y="152" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#244b66">Push Jet (10–15% Q_exh)</text>
+
+  <!-- Push Curtain & Swept Mist Streamlines -->
+  <path d="M 170 220 Q 350 216 520 222" fill="none" stroke="#244b66" stroke-width="2.2" marker-end="url(#arr-push)"/>
+  <path d="M 228 268 Q 250 236 516 234" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-mist)"/>
+  <path d="M 332 268 Q 360 242 516 244" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-mist)"/>
+  <path d="M 432 268 Q 455 248 518 250" fill="none" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arr-mist)"/>
+
+  <!-- OPEN PICKLING TANK BODY -->
+  <rect x="134" y="264" width="406" height="128" fill="#eef4f8" stroke="#181a1c" stroke-width="2.5"/>
+  <!-- Liquid Level Line -->
+  <path d="M 136 286 Q 238 280 337 286 T 538 286" fill="none" stroke="#244b66" stroke-width="2"/>
+  <text x="337" y="324" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#181a1c">OPEN-SURFACE HOT ACID PICKLING BATH</text>
+  <text x="337" y="344" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#373c42">40–85°C Thermal Vapor Generation (HCl / H₂SO₄ / HNO₃+HF)</text>
+  <text x="337" y="362" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10" fill="#7c4314">PTFE / Graphite Immersion Heating Coils (Zero Exposed Metal)</text>
+
+  <!-- Width Dimension W > 1.2 m -->
+  <line x1="134" y1="408" x2="540" y2="408" stroke="#181a1c" stroke-width="1.3" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
+  <text x="337" y="424" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#181a1c">Tank Width W (W ≤ 1.2 m: Single-Side Pull | W &gt; 1.2 m: Push-Pull or Dual-Side Pull)</text>
+
+  <!-- RIGHT: LATERAL SLOT PULL EXHAUST HOOD -->
+  <path d="M 536 186 L 642 186 L 642 292 L 540 292 L 540 256 L 536 256 Z" fill="#faf3ec" stroke="#7c4314" stroke-width="2.2"/>
+  <!-- Slot Opening Gaps -->
+  <rect x="533" y="210" width="9" height="44" fill="#ffffff" stroke="#7c4314" stroke-width="1.5"/>
+  <line x1="533" y1="224" x2="542" y2="224" stroke="#7c4314" stroke-width="2"/>
+  <line x1="533" y1="240" x2="542" y2="240" stroke="#7c4314" stroke-width="2"/>
+  <!-- Internal Plenum Baffle & Drip Drain -->
+  <line x1="576" y1="202" x2="576" y2="270" stroke="#7c4314" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="608" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" fill="#7c4314">PLENUM</text>
+  <text x="608" y="250" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" fill="#5a6068">≤5 m/s</text>
+
+  <!-- Exhaust Riser Duct to Flange Collar -->
+  <rect x="588" y="128" width="54" height="58" fill="#faf3ec" stroke="#7c4314" stroke-width="2"/>
+  <line x1="615" y1="184" x2="615" y2="136" stroke="#7c4314" stroke-width="2.4" marker-end="url(#arr-pull)"/>
+  <!-- Flange Collar (Scope Boundary) -->
+  <rect x="578" y="118" width="74" height="10" fill="#181a1c"/>
+  <line x1="615" y1="118" x2="615" y2="96" stroke="#7c4314" stroke-width="2.4" stroke-dasharray="4,3"/>
+  <polyline points="615,96 686,96" fill="none" stroke="#7c4314" stroke-width="2.4" marker-end="url(#arr-pull)"/>
+
+  <!-- RIGHT PANEL: SCOPE BOUNDARY RELAY TO WET SCRUBBER HUB -->
+  <rect x="692" y="72" width="242" height="330" rx="3" fill="#f8f7f5" stroke="#d3cdc2" stroke-width="1.2"/>
+  <rect x="692" y="72" width="242" height="32" fill="#244b66"/>
+  <text x="706" y="93" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">EXHAUST COLLAR SCOPE RELAY</text>
+
+  <rect x="706" y="118" width="214" height="92" rx="2" fill="#eef4f8" stroke="#b8cfe0"/>
+  <text x="716" y="137" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#244b66">DOWNSTREAM SCRUBBER RELAY</text>
+  <text x="716" y="155" font-family="system-ui, sans-serif" font-size="10.5" fill="#181a1c">Tank engineering stops cleanly at</text>
+  <text x="716" y="170" font-family="system-ui, sans-serif" font-size="10.5" fill="#181a1c">the rim-hood exhaust flange collar.</text>
+  <text x="716" y="186" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#244b66">Relay Q (m³/h) → Wet Scrubber Hub</text>
+  <text x="716" y="201" font-family="ui-monospace, monospace" font-size="9" fill="#5a6068">industrial-emissions-compliance-hub</text>
+
+  <rect x="706" y="222" width="214" height="82" rx="2" fill="#ffffff" stroke="#d3cdc2"/>
+  <text x="716" y="241" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#7c4314">SLOT VELOCITY &amp; PLENUM RATIO</text>
+  <text x="716" y="258" font-family="system-ui, sans-serif" font-size="10.5" fill="#373c42">• Slot pickup: 10 m/s (~2,000 FPM)</text>
+  <text x="716" y="273" font-family="system-ui, sans-serif" font-size="10.5" fill="#373c42">• Plenum velocity: ≤ 5 m/s (2:1 ratio)</text>
+  <text x="716" y="288" font-family="system-ui, sans-serif" font-size="10.5" fill="#373c42">• Branch duct: 8–12 m/s PP-H/PPs</text>
+
+  <rect x="706" y="316" width="214" height="72" rx="2" fill="#fef2f2" stroke="#f5bcbc"/>
+  <text x="716" y="335" font-family="ui-monospace, monospace" font-size="10" font-weight="700" fill="#b91c1c">SEGREGATION INTERLOCK</text>
+  <text x="716" y="352" font-family="system-ui, sans-serif" font-size="10.5" fill="#7f1d1d">NEVER manifold cyanide baths with</text>
+  <text x="716" y="367" font-family="system-ui, sans-serif" font-size="10.5" fill="#7f1d1d">acid pickling hoods (fatal HCN risk).</text>
+
+  <!-- BOTTOM ENGINEERING CAPTURE RATE STRIP -->
+  <rect x="24" y="440" width="910" height="76" rx="3" fill="#f1efeb" stroke="#d3cdc2" stroke-width="1.2"/>
+  <rect x="24" y="440" width="910" height="26" fill="#7c4314"/>
+  <text x="40" y="458" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#ffffff">ACGIH VS-70 OPEN-SURFACE RIM EXHAUST DESIGN BENCHMARKS (DUAL SI / IMPERIAL)</text>
+
+  <text x="40" y="484" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#181a1c">AMBIENT / LOW-MIST (20–40°C):</text>
+  <text x="275" y="484" font-family="system-ui, sans-serif" font-size="11" fill="#373c42">1,200–1,600 m³/(h·m²) [65–90 CFM/ft²] — rinse, dilute caustic, cold acid</text>
+
+  <text x="40" y="504" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">HOT PICKLING / HF / CHROME (50–85°C):</text>
+  <text x="315" y="504" font-family="system-ui, sans-serif" font-size="11" fill="#7f1d1d">2,000–2,800 m³/(h·m²) [110–155 CFM/ft²] — Push-Pull mandatory when W &gt; 1.2 m</text>
+</svg>

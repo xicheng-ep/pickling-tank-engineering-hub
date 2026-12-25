@@ -1,0 +1,11 @@
+# Generated static site output (built fresh by CI on every push)
+dist/
+
+# Local environment / OS artifacts
+.env
+.env.local
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+node_modules/
