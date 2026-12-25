@@ -42,7 +42,7 @@
   const DEFAULT_RFQ_URL = "https://pickling-tank.com/request-a-quote/";
   const DEFAULT_FLAGSHIP_RFQ_URL = "https://plastic-xc.com/contact-us/";
   const DEFAULT_SCRUBBER_HUB_URL =
-    "https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/";
+    "https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/";
 
   const TAB_META = Object.freeze({
     rect: {

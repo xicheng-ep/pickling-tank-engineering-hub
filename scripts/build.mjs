@@ -5,7 +5,7 @@
  *
  * Supported CLI Flags:
  *   node scripts/build.mjs                  -> uses config/site.config.json deployMode ("ghpages")
- *   node scripts/build.mjs --mode=ghpages   -> https://xicheng02310-wq.github.io/pickling-tank-engineering-hub (no CNAME)
+ *   node scripts/build.mjs --mode=ghpages   -> https://xicheng-ep.github.io/pickling-tank-engineering-hub (no CNAME)
  *   node scripts/build.mjs --mode=cname     -> https://specs.pickling-tank.com (emits dist/CNAME)
  *   node scripts/build.mjs --out=dist       -> optional output directory override
  */
@@ -22,7 +22,7 @@ const IGNORED_OS_FILES = new Set(['desktop.ini', '.ds_store', 'thumbs.db']);
 
 const DEFAULT_FALLBACK_CONFIG = {
   deployMode: 'ghpages',
-  github: { org: 'xicheng02310-wq', repo: 'pickling-tank-engineering-hub', branch: 'main' },
+  github: { org: 'xicheng-ep', repo: 'pickling-tank-engineering-hub', branch: 'main' },
   customDomain: 'specs.pickling-tank.com',
   site: {
     id: 'pickling-tank',
@@ -49,8 +49,8 @@ const DEFAULT_FALLBACK_CONFIG = {
     rfqUrl: 'https://pickling-tank.com/request-a-quote/',
     flagshipUrl: 'https://plastic-xc.com',
     flagshipRfqUrl: 'https://plastic-xc.com/contact-us/',
-    airHubScreenerUrl: 'https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/',
-    scrubberHubUrl: 'https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/',
+    airHubScreenerUrl: 'https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/',
+    scrubberHubUrl: 'https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/',
     email: 'xicheng023@outlook.com',
     telephone: '+86 189 2745 6906',
     officeHours: 'Mon–Fri, 08:00–17:00 GMT+8',
@@ -163,7 +163,7 @@ function ensureHttpsUrl(raw, fallback) {
 function resolveRuntimeConfig(rawConfig, cliArgs) {
   const merged = deepMerge(DEFAULT_FALLBACK_CONFIG, rawConfig);
   const deployMode = (cliArgs.mode || merged.deployMode || 'ghpages').toLowerCase();
-  const org = String(merged.github?.org || 'xicheng02310-wq').trim();
+  const org = String(merged.github?.org || 'xicheng-ep').trim();
   const repo = String(merged.github?.repo || 'pickling-tank-engineering-hub').trim();
   const customDomain = String(merged.customDomain || '').trim().replace(/^https?:\/\//i, '').replace(/\/+$/, '');
 
@@ -1519,7 +1519,7 @@ function buildEmbeddedScripts(config, pageMeta, standardsDataOrNull) {
   const scrubberUrl =
     config.publisher.airHubScreenerUrl ||
     config.publisher.scrubberHubUrl ||
-    'https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/';
+    'https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/';
 
   const siteConfigPayload = {
     siteName: config.site.name,
@@ -2095,7 +2095,7 @@ async function build() {
   const scrubberHubBase =
     config.publisher.airHubScreenerUrl ||
     config.publisher.scrubberHubUrl ||
-    'https://xicheng02310-wq.github.io/industrial-emissions-compliance-hub/standards/';
+    'https://xicheng-ep.github.io/industrial-emissions-compliance-hub/standards/';
   const flagshipRfqBase = config.publisher.flagshipRfqUrl || 'https://plastic-xc.com/contact-us/';
 
   function wrapPage({
