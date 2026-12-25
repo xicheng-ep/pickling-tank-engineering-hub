@@ -1279,7 +1279,7 @@
           <div class="screener-handoff" id="tk-handoff">
             <p id="tk-handoff-copy">
               <strong>Need stamped DVS 2205 calculations, 25 kV spark FAT, or a matched wet scrubber?</strong>
-              Clean <code>#hash</code> handoff (zero cookies, zero query tracking).
+              Transfers your calculated tank dimensions and acid duty directly to engineering review.
             </p>
             <div class="screener-action-bar">
               <div class="screener-handoff-actions" id="tk-handoff-links"></div>
@@ -1289,7 +1289,7 @@
                   <button type="button" class="export-menu-item" data-tk-export="markdown">Copy Markdown Brief</button>
                   <button type="button" class="export-menu-item" data-tk-export="csv">Download CSV Spec</button>
                   <button type="button" class="export-menu-item" data-tk-export="json">Download JSON Spec</button>
-                  <button type="button" class="export-menu-item" data-tk-export="hash">Copy Shareable #hash URL</button>
+                  <button type="button" class="export-menu-item" data-tk-export="hash">Copy Shareable State Link</button>
                   <div class="export-menu-extra" id="tk-export-extra"></div>
                 </div>
               </details>
@@ -1390,9 +1390,10 @@
         <div class="screener-kpi-card">
           <span class="screener-kpi-label">110% Secondary Bund (EPA 264.175) ${bundBadge}</span>
           <span class="screener-kpi-val">&ge; ${escapeHtml(minBundM3.toFixed(2))} m³</span>
-          <span class="screener-kpi-sub">Minimum impervious containment capacity · <span class="badge ${escapeHtml(
+          <span class="screener-kpi-sub">Minimum impervious containment capacity</span>
+          <span class="badge ${escapeHtml(
             shippingBadgeClass
-          )}">${escapeHtml(shippingHeadline)}</span></span>
+          )}">${escapeHtml(shippingHeadline)}</span>
         </div>
 
         <div class="screener-kpi-card">
@@ -1475,9 +1476,9 @@
       if (handoffCopy) {
         handoffCopy.innerHTML = `
           <strong>Need stamped DVS 2205 rib drawings, 25 kV spark FAT, or a matched wet scrubber?</strong>
-          Prefills cleanly via <code>#hash</code> state to <code>${escapeHtml(
+          Transfers your calculated tank dimensions and acid duty directly into the <code>${escapeHtml(
             domainLabel
-          )}</code> or relays rim exhaust to the Wet Scrubber Hub.
+          )}</code> quote form, or relays rim exhaust to the Wet Scrubber Hub.
         `;
       }
 
