@@ -11,7 +11,6 @@
       </div>
 
       <div class="subhero-actions no-print">
-        <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
         <details class="cite-popover">
           <summary class="btn btn-outline btn-sm">Cite &amp; Export &#9662;</summary>
           <div class="cite-popover-panel" role="group" aria-label="Citation and export options">
@@ -29,6 +28,7 @@
             <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
           </div>
         </details>
+        <button type="button" class="btn btn-outline btn-sm" data-print-page>Print A4</button>
       </div>
     </div>
   </div>
@@ -55,7 +55,7 @@
 
         <div class="table-filter-bar no-print">
           <label for="filter-standards-matrix" class="sr-only">Filter 7 tank engineering standards table</label>
-          <input id="filter-standards-matrix" type="search" class="table-search-input" data-table-filter="standards-matrix-table" placeholder="Filter by code (DVS 2205, EN 12573, EPA 264.175, ACGIH VS-70) or FAT..." autocomplete="off">
+          <input id="filter-standards-matrix" type="search" class="table-search-input" data-table-filter="standards-matrix-table" placeholder="Filter by code, standard, or limit..." autocomplete="off">
           <span class="table-row-count mono" data-table-count="standards-matrix-table">7 Tank &amp; Containment Standards</span>
         </div>
 
@@ -183,7 +183,7 @@
 
     <div class="table-filter-bar no-print">
       <label for="filter-standards-benchmarks" class="sr-only">Filter applied tank engineering benchmarks</label>
-      <input id="filter-standards-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter tank cases by application, acid service, geometry, or standard..." autocomplete="off">
+      <input id="filter-standards-benchmarks" type="search" class="table-search-input" data-table-filter="benchmarks-table" placeholder="Filter by acid service, material, or 40HQ class..." autocomplete="off">
       <span class="table-row-count mono" data-table-count="benchmarks-table">12 Applied Tank Scenarios</span>
     </div>
 

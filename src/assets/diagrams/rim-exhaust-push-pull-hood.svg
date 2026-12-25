@@ -61,7 +61,7 @@
 
   <!-- Width Dimension W > 1.2 m -->
   <line x1="134" y1="426" x2="532" y2="426" stroke="#111827" stroke-width="1.4" marker-start="url(#arr-dim)" marker-end="url(#arr-dim)"/>
-  <text x="333" y="446" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">W ≤ 1.2 m: Single-Side Pull  |  W &gt; 1.2 m: Push-Pull Hood</text>
+  <text x="333" y="446" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">W &lt;= 1.2 m: Single-Side Pull  |  W &gt; 1.2 m: Push-Pull Hood</text>
 
   <!-- RIGHT: LATERAL SLOT PULL EXHAUST HOOD -->
   <path d="M 528 200 L 638 200 L 638 308 L 532 308 L 532 272 L 528 272 Z" fill="#F4F6F8" stroke="#111827" stroke-width="2"/>
@@ -72,7 +72,7 @@
   <!-- Internal Plenum Baffle -->
   <line x1="566" y1="214" x2="566" y2="288" stroke="#5B6675" stroke-width="1.8" stroke-dasharray="4,2"/>
   <text x="602" y="250" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">PLENUM</text>
-  <text x="602" y="268" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#5B6675">≤5 m/s</text>
+  <text x="602" y="268" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#5B6675">&lt;=5 m/s</text>
 
   <!-- Exhaust Riser Duct to Flange Collar -->
   <rect x="580" y="142" width="56" height="58" fill="#F4F6F8" stroke="#111827" stroke-width="1.8"/>
@@ -100,7 +100,7 @@
   <rect x="680" y="246" width="3" height="94" fill="#111827"/>
   <text x="692" y="267" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" font-weight="600" fill="#111827">VELOCITY RATIOS</text>
   <text x="692" y="287" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">• Slot: 10 m/s (~2,000 FPM)</text>
-  <text x="692" y="305" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">• Plenum: ≤ 5 m/s (2:1)</text>
+  <text x="692" y="305" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">• Plenum: &lt;= 5 m/s (2:1)</text>
   <text x="692" y="323" font-family="'IBM Plex Sans', system-ui, sans-serif" font-size="12" fill="#374151">• Duct: 8–12 m/s PP-H/PPs</text>
 
   <rect x="680" y="350" width="244" height="78" rx="2" fill="#FFFFFF" stroke="#E5E9EF"/>
