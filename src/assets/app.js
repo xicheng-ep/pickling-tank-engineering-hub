@@ -1276,13 +1276,25 @@
           <div class="screener-kpi-grid" id="tk-kpi-grid"></div>
           <div id="tk-spec-summary" class="callout callout-info" style="margin-top: 0; margin-bottom: 1rem;"></div>
           <div class="screener-alerts" id="tk-alerts"></div>
-          <div class="screener-exports" id="tk-exports" role="group" aria-label="Export tank engineering summary">
-            <button type="button" class="btn btn-sm" data-tk-export="markdown">Copy Markdown Brief</button>
-            <button type="button" class="btn btn-sm" data-tk-export="csv">Download CSV</button>
-            <button type="button" class="btn btn-sm" data-tk-export="json">Download JSON</button>
-            <button type="button" class="btn btn-teal btn-sm" data-tk-export="hash">Copy Shareable #hash URL</button>
+          <div class="screener-handoff" id="tk-handoff">
+            <p id="tk-handoff-copy">
+              <strong>Need stamped DVS 2205 calculations, 25 kV spark FAT, or a matched wet scrubber?</strong>
+              Clean <code>#hash</code> handoff (zero cookies, zero query tracking).
+            </p>
+            <div class="screener-action-bar">
+              <div class="screener-handoff-actions" id="tk-handoff-links"></div>
+              <details class="export-dropdown" id="tk-exports">
+                <summary class="btn btn-secondary">Export &amp; Share &#9662;</summary>
+                <div class="export-dropdown-menu" role="group" aria-label="Export tank engineering summary">
+                  <button type="button" class="export-menu-item" data-tk-export="markdown">Copy Markdown Brief</button>
+                  <button type="button" class="export-menu-item" data-tk-export="csv">Download CSV Spec</button>
+                  <button type="button" class="export-menu-item" data-tk-export="json">Download JSON Spec</button>
+                  <button type="button" class="export-menu-item" data-tk-export="hash">Copy Shareable #hash URL</button>
+                  <div class="export-menu-extra" id="tk-export-extra"></div>
+                </div>
+              </details>
+            </div>
           </div>
-          <div class="screener-handoff" id="tk-handoff"></div>
         </div>
       </div>
     `;
@@ -1338,7 +1350,9 @@
     const kpiGrid = mountEl.querySelector("#tk-kpi-grid");
     const specSummary = mountEl.querySelector("#tk-spec-summary");
     const alertsBox = mountEl.querySelector("#tk-alerts");
-    const handoffBox = mountEl.querySelector("#tk-handoff");
+    const handoffCopy = mountEl.querySelector("#tk-handoff-copy");
+    const handoffLinks = mountEl.querySelector("#tk-handoff-links");
+    const exportExtra = mountEl.querySelector("#tk-export-extra");
 
     if (kpiGrid) {
       const bundBadge =
@@ -1448,43 +1462,49 @@
       }
     }
 
-    if (handoffBox) {
+    if (handoffLinks) {
       const domainLabel = String(siteConfig.publisher.divisionDomain || "pickling-tank.com").replace(
         /^https?:\/\//i,
         ""
       );
-      const compactFullLink =
-        mode === "compact"
-          ? `<a class="btn btn-sm" href="${escapeHtml(
-              `${siteConfig.basePath}/standards/#${stateHash}`
-            )}">Open Full Tank Standards &amp; Benchmarks →</a>`
-          : "";
-
       const scrubberBtnLabel =
         state.mode === "rect" && rimExhaustM3h > 0
           ? `Size ${formatNumber(rimExhaustM3h, 0)} m³/h Wet Scrubber →`
           : `Size Tank Vent Scrubber →`;
 
-      handoffBox.innerHTML = `
-        <p>
+      if (handoffCopy) {
+        handoffCopy.innerHTML = `
           <strong>Need stamped DVS 2205 rib drawings, 25 kV spark FAT, or a matched wet scrubber?</strong>
-          Prefill your parameters cleanly via <code>#hash</code> state (zero cookies, zero query tracking) to <code>${escapeHtml(
+          Prefills cleanly via <code>#hash</code> state to <code>${escapeHtml(
             domainLabel
-          )}</code>, relay rim exhaust straight to the Wet Scrubber Hub, or request a full-line package from flagship <code>plastic-xc.com</code>.
-        </p>
-        <div class="screener-handoff-actions" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-          ${compactFullLink}
-          <a class="btn btn-primary" href="${escapeHtml(
-            rfqHandoffUrl
-          )}" target="_blank" rel="noopener">Request Stamped Tank Quote →</a>
-          <a class="btn btn-teal btn-sm" href="${escapeHtml(
-            scrubberRelayUrl
-          )}" target="_blank" rel="noopener">${escapeHtml(scrubberBtnLabel)}</a>
-          <a class="btn btn-sm" href="${escapeHtml(
-            flagshipRelayUrl
-          )}" target="_blank" rel="noopener">Full-Line Turnkey (Plastic-XC) →</a>
-        </div>
+          )}</code> or relays rim exhaust to the Wet Scrubber Hub.
+        `;
+      }
+
+      handoffLinks.innerHTML = `
+        <a class="btn btn-primary" href="${escapeHtml(
+          rfqHandoffUrl
+        )}" target="_blank" rel="noopener">Request Tank Quote &rarr;</a>
+        <a class="btn btn-teal" href="${escapeHtml(
+          scrubberRelayUrl
+        )}" target="_blank" rel="noopener">${escapeHtml(scrubberBtnLabel)}</a>
       `;
+
+      if (exportExtra) {
+        const compactFullLink =
+          mode === "compact"
+            ? `<a class="export-menu-link" href="${escapeHtml(
+                `${siteConfig.basePath}/standards/#${stateHash}`
+              )}">Open Full Tank Standards &rarr;</a>`
+            : "";
+        exportExtra.innerHTML = `
+          <hr class="export-menu-divider">
+          ${compactFullLink}
+          <a class="export-menu-link" href="${escapeHtml(
+            flagshipRelayUrl
+          )}" target="_blank" rel="noopener">Full-Line Turnkey (Plastic-XC) &rarr;</a>
+        `;
+      }
     }
   }
 
@@ -2099,6 +2119,34 @@
   }
 
   // =========================================================================
+  // 6. Accessible Popover Dismiss (Escape / Outside Click)
+  // =========================================================================
+
+  function initPopoverDismiss() {
+    document.addEventListener("click", (evt) => {
+      const openPopovers = document.querySelectorAll(
+        "details.export-dropdown[open], details.cite-popover[open], details.mobile-nav-details[open]"
+      );
+      openPopovers.forEach((detailsEl) => {
+        if (evt.target && !detailsEl.contains(evt.target)) {
+          detailsEl.open = false;
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (evt) => {
+      if (evt.key !== "Escape") return;
+      document
+        .querySelectorAll(
+          "details.export-dropdown[open], details.cite-popover[open], details.mobile-nav-details[open]"
+        )
+        .forEach((detailsEl) => {
+          detailsEl.open = false;
+        });
+    });
+  }
+
+  // =========================================================================
   // Bootstrap
   // =========================================================================
 
@@ -2125,6 +2173,12 @@
 
     try {
       initPrintButtons();
+    } catch {
+      // Fail silently
+    }
+
+    try {
+      initPopoverDismiss();
     } catch {
       // Fail silently
     }

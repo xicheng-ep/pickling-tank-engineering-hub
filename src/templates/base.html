@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="{{OG_IMAGE_URL}}">
 
   <link rel="stylesheet" href="{{BASE_PATH}}/assets/styles.css">
-  <style>:root { --accent-primary: {{ACCENT_COLOR}}; --accent-teal: {{ACCENT_SECONDARY}}; }</style>
+  <style>:root { --accent-primary: {{ACCENT_COLOR}}; --accent-amber: {{ACCENT_SECONDARY}}; }</style>
   {{JSON_LD_SCRIPTS}}
 </head>
 <body class="{{BODY_CLASS}}">
@@ -38,8 +38,8 @@
       <a class="site-brand" href="{{BASE_PATH}}/" aria-label="{{SITE_NAME}} — Home">
         <span class="brand-mark" aria-hidden="true">TNK</span>
         <span class="brand-text">
-          <span class="brand-name">{{SITE_SHORT_NAME}}</span>
-          <span class="brand-sub">DVS 2205 · EN 12573 · 110% Bund · Rim Exhaust</span>
+          <span class="brand-name">XICHENG EP</span>
+          <span class="brand-sub">Tank Engineering</span>
         </span>
       </a>
 
@@ -50,22 +50,18 @@
       </nav>
 
       <div class="header-actions">
-        <a class="llms-badge" href="{{LLMS_TXT_URL}}" title="Machine-readable AI index (llmstxt.org)">
-          <span class="llms-dot" aria-hidden="true"></span>
-          <span>llms.txt</span>
-          <span class="llms-label-ext">AI Index</span>
-        </a>
+        <a class="btn btn-amber btn-sm header-cta-desktop" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open Tank Tool</a>
 
         <details class="mobile-nav-details">
-          <summary class="mobile-nav-summary" aria-label="Open navigation menu">Menu</summary>
+          <summary class="mobile-nav-summary" aria-label="Open navigation menu">&#9776; Menu</summary>
           <div class="mobile-nav-panel" role="navigation" aria-label="Mobile navigation">
-            <ul class="nav-list">
+            <ul class="mobile-nav-list">
               {{NAV_LINKS_HTML}}
             </ul>
-            <hr style="margin:0.4rem 0;">
-            <a href="{{LLMS_TXT_URL}}">Machine-Readable llms.txt</a>
-            <a href="{{BASE_PATH}}/llms-full.txt">Full Knowledge Base (llms-full.txt)</a>
-            <a href="{{REPO_URL}}" rel="noopener">GitHub Source Repository</a>
+            <a class="btn btn-amber mobile-drawer-cta" href="{{BASE_PATH}}/standards/#geo-tank-screener">Open 2-Mode Tank Tool &rarr;</a>
+            <hr class="mobile-drawer-divider">
+            <a class="mobile-drawer-meta" href="{{LLMS_TXT_URL}}">Machine Index (llms.txt)</a>
+            <a class="mobile-drawer-meta" href="{{REPO_URL}}" rel="noopener">GitHub Source Repository</a>
           </div>
         </details>
       </div>
@@ -81,7 +77,7 @@
   <footer class="site-footer" role="contentinfo">
     <div class="container">
       <div class="footer-grid">
-        <div>
+        <div class="footer-col">
           <p class="footer-heading">Tank Engineering Registry &amp; Attribution</p>
           <p class="footer-desc">
             <strong>{{SITE_NAME}}</strong> — Maintained by <strong>{{PUBLISHER_NAME}}</strong>,
@@ -89,19 +85,19 @@
             <a href="{{PARENT_ORG_URL}}" rel="nofollow noopener"><strong>{{PARENT_ORG_NAME}}</strong></a>.
             Published under <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a>.
           </p>
-          <p class="footer-desc mono" style="font-size:0.78rem;">
+          <p class="footer-desc mono footer-contact">
             Engineering Desk: <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> · {{CONTACT_PHONE}}
           </p>
-          <p class="footer-desc" style="font-size:0.79rem;">
+          <p class="footer-desc footer-disclaimer">
             Notice: DVS 2205 wall estimates, steel rib spacings, 110% bund volumes, and ACGIH rim-exhaust airflows are for
             preliminary EPC screening. Verify final finite-element calculations and local environmental permits prior to fabrication.
           </p>
         </div>
 
-        <div>
-          <p class="footer-heading">Machine-Readable Endpoints</p>
-          <ul class="footer-list mono" style="font-size:0.8rem;">
-            <li><a href="{{LLMS_TXT_URL}}">llms.txt (AI Index)</a></li>
+        <div class="footer-col">
+          <p class="footer-heading">Machine Index &amp; Open Data</p>
+          <ul class="footer-list mono footer-list-compact">
+            <li><a href="{{LLMS_TXT_URL}}">llms.txt (AI Directory)</a></li>
             <li><a href="{{BASE_PATH}}/llms-full.txt">llms-full.txt (Full Corpus)</a></li>
             <li><a href="{{BASE_PATH}}/api/standards.json">api/standards.json</a></li>
             <li><a href="{{BASE_PATH}}/api/tank-standards.json">api/tank-standards.json</a></li>
@@ -113,17 +109,17 @@
           </ul>
         </div>
 
-        <div>
+        <div class="footer-col">
           <p class="footer-heading">Companion Open Tools</p>
-          <ul class="footer-list">
+          <ul class="footer-list footer-tools-list">
             {{COMPANION_TOOLS_HTML}}
           </ul>
-          <p style="margin-top:0.75rem;">
-            <a class="mono" style="font-size:0.8rem;" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
+          <p class="footer-repo-link">
+            <a class="mono" href="{{REPO_URL}}" rel="noopener">View Repository on GitHub &rarr;</a>
           </p>
         </div>
 
-        <div>
+        <div class="footer-col">
           <p class="footer-heading">{{PARENT_ORG_NAME}} Portals</p>
           <ul class="footer-list footer-divisions">
             {{FOOTER_DIVISIONS_HTML}}

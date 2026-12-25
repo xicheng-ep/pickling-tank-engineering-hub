@@ -1,19 +1,35 @@
-<header class="page-header">
+<header class="editorial-subhero">
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="section-kicker">Pickling Tank Q&amp;A &amp; Engineering Terminology Registry</span>
+        <span class="hero-kicker">PICKLING TANK Q&amp;A &amp; TERMINOLOGY REGISTRY</span>
         <h1>{{PAGE_HEADING}}</h1>
-        <div class="doc-meta-strip">
-          <span>Indexed Answers: <strong>{{FAQ_COUNT}} Entries</strong></span>
-          <span>Format: <strong>Direct-Answer + DVS 2205 / EN 12573 / EPA / ACGIH Citations + Glossary</strong></span>
+        <div class="subhero-meta">
+          <span><strong>{{FAQ_COUNT}}</strong> Indexed Engineering Answers</span>
+          <span>DVS 2205 · EN 12573 · EPA 264.175 · ACGIH VS-70</span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/api/faqs.json">faqs.json</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/api/glossary.json">glossary.json</a>
+        <a class="btn btn-amber btn-sm" href="#glossary">Jump to Glossary</a>
+        <details class="cite-popover">
+          <summary class="btn btn-ghost-light btn-sm">Cite &amp; Export &#9662;</summary>
+          <div class="cite-popover-panel" role="group" aria-label="FAQ citation and export options">
+            <span class="cite-popover-heading">Copy FAQ Citation</span>
+            <div class="cite-popover-grid">
+              <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+            </div>
+            <hr class="cite-popover-divider">
+            <a class="cite-popover-link" href="{{BASE_PATH}}/api/faqs.json">Download faqs.json</a>
+            <a class="cite-popover-link" href="{{BASE_PATH}}/api/glossary.json">Download glossary.json</a>
+            <a class="cite-popover-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Page Markdown (.md)</a>
+            <button type="button" class="btn btn-sm cite-popover-print" data-print-page>Print A4 Reference</button>
+            <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -27,21 +43,6 @@
     </div>
     <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
   </section>
-
-  <div class="doc-utility-bar no-print" aria-label="Document citation and machine-readable links">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite FAQ:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-    </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-    </div>
-  </div>
 </div>
 
 <section class="section" aria-labelledby="faq-registry-heading">

@@ -1,21 +1,36 @@
-<header class="page-header">
+<header class="editorial-subhero">
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="section-kicker">Methodology, Structural Equations &amp; Open Data Governance</span>
+        <span class="hero-kicker">METHODOLOGY, EQUATIONS &amp; OPEN DATA GOVERNANCE</span>
         <h1>{{PAGE_HEADING}}</h1>
-        <div class="doc-meta-strip">
-          <span>Maintainer: <strong>{{PUBLISHER_NAME}}</strong></span>
-          <span>Parent Org: <strong>{{PARENT_ORG_NAME}}</strong></span>
-          <span>Last Reviewed: <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
-          <span>License: <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
+        <div class="subhero-meta">
+          <span><strong>{{PUBLISHER_NAME}}</strong> · {{PARENT_ORG_NAME}}</span>
+          <span>Reviewed <time datetime="{{LAST_UPDATED}}">{{LAST_UPDATED}}</time></span>
+          <span>License <a href="{{LICENSE_URL}}" rel="license noopener">{{LICENSE_NAME}}</a></span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a>
-        <a class="btn btn-sm" href="{{BASE_PATH}}/CITATION.cff">CITATION.cff</a>
-        <a class="btn btn-sm" href="{{REPO_URL}}" rel="noopener">GitHub Repo</a>
+        <a class="btn btn-amber btn-sm" href="#manufacturing-footprint">Factory FAT Gallery</a>
+        <details class="cite-popover">
+          <summary class="btn btn-ghost-light btn-sm">Cite &amp; Export &#9662;</summary>
+          <div class="cite-popover-panel" role="group" aria-label="Methodology citation and export options">
+            <span class="cite-popover-heading">Copy Methodology Citation</span>
+            <div class="cite-popover-grid">
+              <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+            </div>
+            <hr class="cite-popover-divider">
+            <a class="cite-popover-link" href="{{BASE_PATH}}/CITATION.cff">Download CITATION.cff</a>
+            <a class="cite-popover-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Page Markdown (.md)</a>
+            <a class="cite-popover-link" href="{{REPO_URL}}" rel="noopener">GitHub Source Repository</a>
+            <button type="button" class="btn btn-sm cite-popover-print" data-print-page>Print A4 Datasheet</button>
+            <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
+          </div>
+        </details>
       </div>
     </div>
   </div>
@@ -29,21 +44,6 @@
     </div>
     <p class="geo-answer-text">{{DIRECT_ANSWER_TEXT}}</p>
   </section>
-
-  <div class="doc-utility-bar no-print" aria-label="Document citation and machine-readable links">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite Methodology:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-    </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-      <span class="sr-only">Canonical: {{CANONICAL_URL}}</span>
-    </div>
-  </div>
 </div>
 
 <section class="section" aria-labelledby="sizing-basis-heading">
@@ -155,7 +155,7 @@ V_slot_design = 10.0 m/s (~2,000 FPM)</code></pre>
           finite-element rib designs, 110% bunding drawings, or onsite modular splice supervision — or relay exhaust airflow to downstream scrubbing.
         </p>
         <div class="screener-handoff-actions">
-          <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">Request Tank Review &rarr;</a>
+          <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">Request Tank Quote &rarr;</a>
           <a class="btn btn-teal" href="{{SCRUBBER_RELAY_URL}}" rel="noopener">Wet Scrubber Relay &rarr;</a>
           <a class="btn" href="{{FLAGSHIP_RELAY_URL}}" target="_blank" rel="noopener">Flagship Portal</a>
         </div>
@@ -169,7 +169,7 @@ V_slot_design = 10.0 m/s (~2,000 FPM)</code></pre>
     <div class="section-header">
       <div>
         <span class="section-kicker">Verified Publisher Provenance &amp; Factory Evidence</span>
-        <h2 id="footprint-heading">Verified Global Manufacturing Footprint &amp; Tank FAT Evidence</h2>
+        <h2 id="footprint-heading">Verified Global Manufacturing Footprint</h2>
       </div>
       <span class="badge badge-ok">Direct OEM · Audited Scope</span>
     </div>
@@ -182,18 +182,25 @@ V_slot_design = 10.0 m/s (~2,000 FPM)</code></pre>
     <div class="footprint-slot">
       {{MANUFACTURING_FOOTPRINT_HTML}}
     </div>
+  </div>
+</section>
 
-    <div id="factory-evidence-gallery" class="media-gallery-block">
-      <div class="section-header" style="margin-bottom:1rem;">
-        <div>
-          <span class="section-kicker">Local Static WebP Evidence (Zero External Hotlinks)</span>
-          <h3 style="margin:0;">In-House Tank Fabrication, Extrusion Welding &amp; Hydrostatic FAT Gallery</h3>
-        </div>
-        <span class="badge badge-neutral">6 Verified Workshop &amp; FAT Photos</span>
+<section id="factory-evidence-gallery" class="cinema-band" aria-labelledby="gallery-heading">
+  <div class="container">
+    <div class="section-header cinema-section-header">
+      <div>
+        <span class="hero-kicker">IN-HOUSE WORKSHOP &amp; PRE-SHIPMENT VERIFICATION</span>
+        <h2 id="gallery-heading">Tank Fabrication, Extrusion Welding &amp; Hydrostatic FAT Gallery</h2>
       </div>
-      <div class="media-gallery-slot media-gallery-full">
-        {{VERIFIED_MEDIA_GALLERY_HTML}}
-      </div>
+      <span class="cinema-count-pill">6 Verified Photos</span>
+    </div>
+    <p class="cinema-section-lead">
+      Direct photographic evidence of CNC plate welding, steel-core girth rib reinforcement, flanged drain nozzles,
+      gantry rigging, gasket torque assembly, and outdoor 24-hour full hydrostatic FAT.
+    </p>
+    <p class="cinema-swipe-hint" aria-hidden="true">&larr; Swipe gallery horizontally &rarr;</p>
+    <div class="media-gallery-slot media-gallery-full">
+      {{VERIFIED_MEDIA_GALLERY_HTML}}
     </div>
   </div>
 </section>
@@ -209,25 +216,30 @@ V_slot_design = 10.0 m/s (~2,000 FPM)</code></pre>
     <div class="card-grid-2">
       {{COMPANION_TOOLS_CARDS_HTML}}
     </div>
-  </div>
-</section>
 
-<section class="section" aria-labelledby="meth-api-heading">
-  <div class="container">
-    <div class="section-header">
-      <div>
-        <span class="section-kicker">Open Data Interfaces</span>
-        <h2 id="meth-api-heading">Machine-Readable API &amp; AI Crawler Endpoints</h2>
+    <details class="machine-drawer">
+      <summary class="machine-drawer-summary">
+        <span>Machine Index &amp; Open Data Endpoints (JSON · CSV · Markdown · llms.txt)</span>
+        <span class="mono machine-drawer-hint">12 static endpoints &#9662;</span>
+      </summary>
+      <div class="machine-drawer-body">
+        <div class="machine-drawer-bar">
+          <span>Static, zero-auth machine-readable datasets for engineering automation &amp; AI indexing:</span>
+          <div class="machine-drawer-links">
+            <a class="btn btn-sm" href="{{BASE_PATH}}/llms.txt">llms.txt</a>
+            <a class="btn btn-sm" href="{{BASE_PATH}}/llms-full.txt">llms-full.txt</a>
+            <a class="btn btn-sm" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Page Markdown (.md)</a>
+          </div>
+        </div>
+        <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Machine-readable static tank data endpoints">
+          {{API_ENDPOINTS_TABLE_HTML}}
+        </div>
       </div>
-      <a class="btn btn-sm btn-teal" href="{{BASE_PATH}}/llms.txt">Open llms.txt</a>
-    </div>
-    <div class="spec-table-wrap" tabindex="0" role="region" aria-label="Machine-readable static tank data endpoints">
-      {{API_ENDPOINTS_TABLE_HTML}}
-    </div>
+    </details>
   </div>
 </section>
 
-<section id="methodology-glossary" class="section section-surface" aria-labelledby="meth-glossary-heading">
+<section id="methodology-glossary" class="section" aria-labelledby="meth-glossary-heading">
   <div class="container">
     <div class="section-header">
       <div>

@@ -23,8 +23,8 @@
     "publishedDate": "2026-12-25",
     "lastUpdated": "2026-12-25",
     "theme": {
-      "accentColor": "#8a4b08",
-      "accentSecondary": "#334155"
+      "accentColor": "#9a4e12",
+      "accentSecondary": "#d97706"
     }
   },
   "publisher": {
@@ -269,7 +269,7 @@
   ],
   "navigation": [
     { "id": "home", "label": "Overview", "path": "/" },
-    { "id": "standards", "label": "Tank Standards & Sizing", "path": "/standards/" },
+    { "id": "standards", "label": "Tank Standards", "path": "/standards/" },
     { "id": "faq", "label": "Technical FAQ", "path": "/faq/" },
     { "id": "methodology", "label": "Methodology", "path": "/methodology/" }
   ],

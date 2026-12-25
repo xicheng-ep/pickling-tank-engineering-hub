@@ -1,40 +1,40 @@
-<header class="page-header">
+<header class="editorial-subhero">
   <div class="container">
     <div class="subhero-row">
       <div class="subhero-main">
-        <span class="section-kicker">{{ARTICLE_CATEGORY}}</span>
+        <span class="hero-kicker">{{ARTICLE_CATEGORY}}</span>
         <h1>{{ARTICLE_TITLE}}</h1>
         <p class="subhero-brief">{{ARTICLE_SUBTITLE}}</p>
-        <div class="doc-meta-strip">
-          <span>Published: <time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></span>
-          <span>Updated: <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></span>
-          <span>Read Time: <strong>{{ARTICLE_READING_TIME}}</strong></span>
+        <div class="subhero-meta">
+          <span>Published <time datetime="{{ARTICLE_DATE_PUBLISHED}}">{{ARTICLE_DATE_PUBLISHED}}</time></span>
+          <span>Updated <time datetime="{{ARTICLE_DATE_MODIFIED}}">{{ARTICLE_DATE_MODIFIED}}</time></span>
+          <span><strong>{{ARTICLE_READING_TIME}}</strong></span>
         </div>
       </div>
 
       <div class="subhero-actions no-print">
-        <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Markdown (.md)</a>
-        <a class="btn btn-sm btn-primary" href="{{BASE_PATH}}/standards/#geo-tank-screener">Tank Calculator</a>
+        <a class="btn btn-amber btn-sm" href="{{BASE_PATH}}/standards/#geo-tank-screener">Tank Calculator</a>
+        <details class="cite-popover">
+          <summary class="btn btn-ghost-light btn-sm">Cite &amp; Export &#9662;</summary>
+          <div class="cite-popover-panel" role="group" aria-label="Article citation and export options">
+            <span class="cite-popover-heading">Copy Article Citation</span>
+            <div class="cite-popover-grid">
+              <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
+              <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
+            </div>
+            <hr class="cite-popover-divider">
+            <a class="cite-popover-link" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View Article Markdown (.md)</a>
+            <button type="button" class="btn btn-sm cite-popover-print" data-print-page>Print A4 Datasheet</button>
+          </div>
+        </details>
       </div>
     </div>
   </div>
 </header>
 
-<div class="container" style="padding-top:1.25rem;padding-bottom:2.5rem;">
-  <div class="doc-utility-bar no-print" aria-label="Article citation and machine-readable links">
-    <div class="citation-toolbar" role="group" aria-label="Copy citation format">
-      <span class="toolbar-label">Cite Article:</span>
-      <button type="button" class="btn btn-sm" data-copy-citation="apa">APA</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="ieee">IEEE</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="bibtex">BibTeX</button>
-      <button type="button" class="btn btn-sm" data-copy-citation="markdown">Markdown</button>
-    </div>
-    <div class="md-twin-group">
-      <a class="btn btn-sm btn-teal" href="{{MARKDOWN_ALT_URL}}" type="text/markdown">View as Markdown for AI Agents</a>
-      <button type="button" class="btn btn-sm" data-print-page>Print A4 PDF</button>
-    </div>
-  </div>
-
+<div class="container" style="padding-top:1.5rem;padding-bottom:2.75rem;">
   <div class="article-layout">
     <article class="article-main">
       <section class="geo-answer-box" aria-label="Direct technical answer">
@@ -67,13 +67,13 @@
         <div>
           <strong style="display:block;color:var(--ink-primary);margin-bottom:0.25rem;">Need Stamped DVS 2205 Wall Calculations, GA Drawings, or Downstream Scrubbing?</strong>
           <p>
-            Run preliminary rectangular/cylindrical tank sizing and rim-exhaust capture checks in the zero-backend
+            Run preliminary rectangular/cylindrical tank sizing and rim-exhaust capture checks in the
             <a href="{{BASE_PATH}}/standards/#geo-tank-screener">2-Mode Tank Calculator</a>,
             request a formal tank quote, or relay exhaust airflow cleanly to the Wet Scrubber Hub.
           </p>
         </div>
         <div class="screener-handoff-actions">
-          <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">Request Tank Review &rarr;</a>
+          <a class="btn btn-primary" href="{{RFQ_HANDOFF_URL}}" target="_blank" rel="noopener">Request Tank Quote &rarr;</a>
           <a class="btn btn-teal" href="{{SCRUBBER_RELAY_URL}}" rel="noopener">Wet Scrubber Relay &rarr;</a>
           <a class="btn" href="{{FLAGSHIP_RELAY_URL}}" target="_blank" rel="noopener">Flagship Portal</a>
         </div>
@@ -89,12 +89,12 @@
       </div>
 
       <div class="sidebar-card">
-        <p class="sidebar-title">AI &amp; Data Companion</p>
+        <p class="sidebar-title">Engineering Tools &amp; Data</p>
         <ul class="toc-list mono" style="font-size:0.78rem;">
-          <li><a href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Markdown Twin (.md)</a></li>
           <li><a href="{{BASE_PATH}}/standards/#geo-tank-screener">2-Mode Tank Calculator</a></li>
           <li><a href="{{BASE_PATH}}/api/tank-standards.json">tank-standards.json API</a></li>
           <li><a href="{{BASE_PATH}}/api/benchmarks.csv">benchmarks.csv Dataset</a></li>
+          <li><a href="{{MARKDOWN_ALT_URL}}" type="text/markdown">Plain-Text Markdown (.md)</a></li>
           <li><a href="{{BASE_PATH}}/llms.txt">Registry llms.txt</a></li>
         </ul>
       </div>

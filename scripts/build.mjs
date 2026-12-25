@@ -907,7 +907,7 @@ function buildCompanionToolsListHtml(config) {
       (t) =>
         `<li><a href="${escapeHtml(t.url)}" rel="noopener noreferrer"><strong>${escapeHtml(
           t.name
-        )}</strong></a> — ${escapeHtml(t.role)}</li>`
+        )}</strong></a><span class="footer-tool-role"> — ${escapeHtml(t.role)}</span></li>`
     )
     .join('\n');
 }
@@ -927,10 +927,10 @@ function buildCompanionToolsCardsHtml(config) {
 
 function buildStatsSummaryHtml(standardsData, benchmarksData, articles, faqsData) {
   const stats = [
-    { value: `${standardsData.standards.length}`, label: 'Governing Tank, Bund & Rim-Exhaust Codes' },
-    { value: `${benchmarksData.benchmarks.length}`, label: 'Industrial Tank Benchmarks (TNK-01–12)' },
-    { value: `${articles.length}`, label: 'DVS 2205 / FAT Engineering Guides' },
-    { value: `${faqsData.faqs.length}`, label: 'Direct-Answer Engineering FAQs' },
+    { value: `${standardsData.standards.length}`, label: 'Governing Tank & Bund Codes' },
+    { value: `${benchmarksData.benchmarks.length}`, label: 'Industrial Tank Benchmarks' },
+    { value: `${articles.length}`, label: 'DVS 2205 Field Guides' },
+    { value: `${faqsData.faqs.length}`, label: 'Verified Tank FAQs' },
   ];
   return `<div class="kpi-grid">${stats
     .map(
@@ -1062,12 +1062,12 @@ function buildArticlesGridHtml(articles, urlHelpers) {
       (a) => `<article class="card card-is-linked">
   <div class="card-meta"><span class="badge badge-info">${escapeHtml(a.category)}</span><span><time datetime="${escapeHtml(
         a.dateModified
-      )}">${escapeHtml(a.dateModified)}</time> · ${escapeHtml(a.readingTime)}</span></div>
+      )}">${escapeHtml(a.dateModified)}</time></span></div>
   <h3 class="card-title"><a class="card-stretched-link" href="${escapeHtml(urlHelpers.rel(a.relPath))}">${escapeHtml(a.title)}</a></h3>
   <p class="card-excerpt">${escapeHtml(a.description || a.directAnswer)}</p>
   <div class="card-footer">
-    <span>Read Tank Engineering Guide &rarr;</span>
-    <a class="card-secondary-action badge badge-neutral" href="${escapeHtml(urlHelpers.rel(a.mdRelPath))}" type="text/markdown">.md Twin</a>
+    <span class="card-link-cue">Read Tank Guide &rarr;</span>
+    <span class="mono" style="color:var(--ink-muted);">${escapeHtml(a.readingTime)}</span>
   </div>
 </article>`
     )
@@ -1275,20 +1275,20 @@ function buildMediaGalleryHtml(config, urlHelpers, { featuredOnly = false } = {}
   const allMedia = Array.isArray(config.verifiedMedia) ? config.verifiedMedia : [];
   const items = featuredOnly ? allMedia.filter((m) => m.featuredOnHome) : allMedia;
   if (items.length === 0) return '';
-  const gridClass = featuredOnly ? 'media-gallery-grid media-gallery-preview' : 'media-gallery-grid';
+  const gridClass = featuredOnly ? 'media-gallery-grid media-gallery-preview cinema-grid-3' : 'media-gallery-grid cinema-grid-6';
   const cards = items
-    .map((m) => {
+    .map((m, idx) => {
       const imgSrc = urlHelpers.rel(`/assets/media/${m.filename}`);
-      return `<figure class="media-card" id="${escapeHtml(m.id || slugify(m.filename))}">
-  <div class="media-frame media-thumb">
-    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}" loading="lazy" decoding="async">
+      const numTag = String(idx + 1).padStart(2, '0');
+      return `<figure class="media-card cinema-card" id="${escapeHtml(m.id || slugify(m.filename))}">
+  <div class="media-frame media-thumb cinema-frame">
+    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(m.alt)}" width="${escapeHtml(m.width)}" height="${escapeHtml(m.height)}" decoding="async">
+    <span class="cinema-tag">${numTag} · ${escapeHtml(m.categoryLabel || m.category)}</span>
+    <div class="cinema-scrim" aria-hidden="true"></div>
   </div>
-  <figcaption class="media-caption">
-    <div class="media-meta media-caption-head">
-      <span class="badge badge-neutral">${escapeHtml(m.categoryLabel || m.category)}</span>
-      <strong class="media-title">${escapeHtml(m.title)}</strong>
-    </div>
-    <p class="media-desc">${escapeHtml(m.caption)}</p>
+  <figcaption class="media-caption cinema-overlay">
+    <strong class="media-title cinema-title">${escapeHtml(m.title)}</strong>
+    <p class="media-desc cinema-desc">${escapeHtml(m.caption)}</p>
   </figcaption>
 </figure>`;
     })
@@ -2323,7 +2323,7 @@ async function build() {
     const relatedDiagramHtml = diagramRelPath
       ? `<figure class="diagram-figure"><img src="${escapeHtml(
           urlHelpers.rel(diagramRelPath)
-        )}" alt="${escapeHtml(a.diagramCaption || a.title)}" loading="lazy"><figcaption>${escapeHtml(
+        )}" alt="${escapeHtml(a.diagramCaption || a.title)}" decoding="async"><figcaption>${escapeHtml(
           a.diagramCaption || a.title
         )}</figcaption></figure>`
       : '';
