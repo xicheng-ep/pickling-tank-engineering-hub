@@ -72,7 +72,7 @@ const PERMANENT_REDLINE_RULES = [
   { label: 'Toxic Made-in-China profile link', regex: /made-in-china\.com/gi },
   { label: 'Legacy plastic-xc.com WP typo (Baoan District)', regex: /\bbao['’ -]?an\b/gi },
   { label: 'Legacy plastic-xc.com WP postal typo (+518000)', regex: /\+518000\b/g },
-  { label: 'Unverified YouTube channel URL', regex: /youtube\.com\/@XichengEP/gi },
+  { label: 'Unverified YouTube channel URL', regex: /youtube\.com\/@XichengEP\b/gi },
   { label: 'Dead GitHub OpenAbatement 404 link', regex: /github\.com\/OpenAbatement/gi },
 ];
 
@@ -545,6 +545,31 @@ async function main() {
       totalJsonLdBlocks++;
       try {
         const parsed = JSON.parse(jsonLdBlocks[i]);
+        const rawLdStr = JSON.stringify(parsed);
+        if (/"@type"\s*:\s*"Product"/i.test(rawLdStr)) {
+          htmlMetaErrors++;
+          failures.push(`[JSON-LD — GSC Product Guard] dist/${htmlFile.relPath} emits bare @type:Product.`);
+        }
+        const graphNodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        for (const gn of graphNodes) {
+          if (gn['@type'] === 'TechArticle' && !gn.image) {
+            htmlMetaErrors++;
+            failures.push(`[JSON-LD] dist/${htmlFile.relPath} TechArticle missing image.`);
+          }
+          if (gn['@type'] === 'BreadcrumbList') {
+            const items = gn.itemListElement || [];
+            if (items.length < 2) {
+              htmlMetaErrors++;
+              failures.push(`[JSON-LD] dist/${htmlFile.relPath} BreadcrumbList has < 2 items.`);
+            }
+            for (const li of items) {
+              if (String(li.item || '').includes('#')) {
+                htmlMetaErrors++;
+                failures.push(`[JSON-LD] dist/${htmlFile.relPath} BreadcrumbList item has #hash anchor.`);
+              }
+            }
+          }
+        }
         for (const u of collectSameAsUrls(parsed)) {
           if (isPbnSiblingDomain(u, SIBLING_XICHENG_DOMAINS)) {
             sameAsViolations++;

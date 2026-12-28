@@ -90,7 +90,7 @@ const DEFAULT_FALLBACK_CONFIG = {
   },
   seo: {
     indexNowKey: '55d2dcbbcfd3b7f1f8956a72a1be0001',
-    ogImage: '/assets/media/fat-hydrostatic-leak-test-yard.webp',
+    ogImage: '/assets/media/og-card.jpg',
     twitterCard: 'summary_large_image',
     aiBotsAllowed: [
       'OAI-SearchBot',
@@ -1457,50 +1457,37 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
   const offerCatalog = {
     '@type': 'OfferCatalog',
     name: 'XICHENG EP Tank Engineering & Full-Line Thermoplastic Equipment Catalog',
+    url: ensureHttpsUrl(parent.url, 'https://plastic-xc.com'),
     itemListElement: [
       {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Product',
-          name: 'DVS 2205-5 Rectangular PP-H & PVDF Acid Pickling, Galvanizing & Electroplating Tanks (0.2–80 m³)',
-          description: 'Custom rectangular pickling, hot-dip galvanizing (up to 13–15 m modular 40HQ lines), anodizing & plating baths with PP-encapsulated steel girth ribs (<= L/300), sacrificial wear skids, and 25 kV spark + 24h hydrostatic FAT.',
-          material: 'Beta-Nucleated Virgin PP-H, UL94 V-0 PPs, PVC-U, CPVC, PVDF',
-        },
+        '@type': 'OfferCatalog',
+        position: 1,
+        name: 'DVS 2205-5 Rectangular PP-H & PVDF Acid Pickling, Galvanizing & Electroplating Tanks (0.2–80 m³)',
+        description: 'Custom rectangular pickling, hot-dip galvanizing (up to 13–15 m modular 40HQ lines), anodizing & plating baths with PP-encapsulated steel girth ribs (<= L/300), sacrificial wear skids, and 25 kV spark + 24h hydrostatic FAT. Materials: Beta-Nucleated Virgin PP-H, UL94 V-0 PPs, PVC-U, CPVC, PVDF.',
       },
       {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Product',
-          name: 'DVS 2205-2 Vertical Cylindrical Chemical & Bulk Acid Storage Tanks (1–80 m³)',
-          description: 'Stepped-wall atmospheric vertical flat-bottom silos (Ø1,000–4,200 mm, 10–35 mm wall) for HCl, H2SO4, NaOH, and NaOCl service with open atmospheric breather/vent-scrubber nozzles.',
-          material: 'UV-Stabilized Virgin PP-H, CPVC, PVDF',
-        },
+        '@type': 'OfferCatalog',
+        position: 2,
+        name: 'DVS 2205-2 Vertical Cylindrical Chemical & Bulk Acid Storage Tanks (1–80 m³)',
+        description: 'Stepped-wall atmospheric vertical flat-bottom silos (Ø1,000–4,200 mm, 10–35 mm wall) for HCl, H2SO4, NaOH, and NaOCl service with open atmospheric breather/vent-scrubber nozzles. Materials: UV-Stabilized Virgin PP-H, CPVC, PVDF.',
       },
       {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Product',
-          name: 'EPA 40 CFR 264.175 & CIRIA C736 110% Integral Double-Wall Secondary Containment Bund Tanks',
-          description: 'Factory-welded tank-in-tank double-wall chemical vessels with sealed 110% annular containment, rain skirt, optical/float interstitial leak sensors, and dual 24-hour hydrostatic FAT.',
-          material: 'Virgin PP-H, PVDF',
-        },
+        '@type': 'OfferCatalog',
+        position: 3,
+        name: 'EPA 40 CFR 264.175 & CIRIA C736 110% Integral Double-Wall Secondary Containment Bund Tanks',
+        description: 'Factory-welded tank-in-tank double-wall chemical vessels with sealed 110% annular containment, rain skirt, optical/float interstitial leak sensors, and dual 24-hour hydrostatic FAT. Materials: Virgin PP-H, PVDF.',
       },
       {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Product',
-          name: 'ACGIH VS-70 Open-Surface Lateral Slot & Push-Pull Rim-Exhaust Hoods',
-          description: 'Custom-fabricated PP-H and PVDF lateral slot and push-pull rim-exhaust capture manifolds (10 m/s slot velocity) with injection-molded fittings (<450 mm) relaying acid mist to wet scrubbers.',
-          material: 'Virgin PP-H, UL94 V-0 PPs, PVDF (Zero FRP in HF)',
-        },
+        '@type': 'OfferCatalog',
+        position: 4,
+        name: 'ACGIH VS-70 Open-Surface Lateral Slot & Push-Pull Rim-Exhaust Hoods',
+        description: 'Custom-fabricated PP-H and PVDF lateral slot and push-pull rim-exhaust capture manifolds (10 m/s slot velocity) with injection-molded fittings (<450 mm) relaying acid mist to wet scrubbers. Materials: Virgin PP-H, UL94 V-0 PPs, PVDF (Zero FRP in HF).',
       },
       {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Product',
-          name: 'XICHENG EP LTD Flagship Full-Line Corrosion-Resistant Systems (20 Categories / ~90 SKUs via plastic-xc.com)',
-          description: 'Turnkey wet scrubbers, activated carbon VOC adsorbers, laboratory fume hoods, PP/FRP centrifugal blowers, industrial PP/PPs/PVC/PVDF sheets, ducts, dampers, packing media, welders & pumps (MOQ 1 Set, 15–30 working days).',
-        },
+        '@type': 'OfferCatalog',
+        position: 5,
+        name: 'XICHENG EP LTD Flagship Full-Line Corrosion-Resistant Systems (20 Categories / ~90 SKUs via plastic-xc.com)',
+        description: 'Turnkey wet scrubbers, activated carbon VOC adsorbers, laboratory fume hoods, PP/FRP centrifugal blowers, industrial PP/PPs/PVC/PVDF sheets, ducts, dampers, packing media, welders & pumps (MOQ 1 Set, 15–30 working days).',
       },
     ],
   };
@@ -1566,7 +1553,12 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
         areaServed: 'Worldwide',
       },
     ],
-    sameAs: [config.github.repoUrl],
+    sameAs: [
+      config.github.repoUrl,
+      `https://github.com/${config.github.org}`,
+      'https://www.youtube.com/@XICHENGEPLTD',
+      'https://www.linkedin.com/company/clean-air-clear-skies/',
+    ],
     parentOrganization: {
       '@type': ['Organization', 'Manufacturer'],
       name: parent.name,
@@ -1580,7 +1572,11 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
       telephone: config.publisher.telephone,
       address: postalAddress,
       location: facilityLocations,
-      sameAs: [`https://github.com/${config.github.org}`],
+      sameAs: [
+        `https://github.com/${config.github.org}`,
+        'https://www.youtube.com/@XICHENGEPLTD',
+        'https://www.linkedin.com/company/clean-air-clear-skies/',
+      ],
     },
   };
 
@@ -1595,14 +1591,24 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
     publisher: { '@id': orgId },
   };
 
+  const cleanSchemaCrumbs = [
+    { name: 'XICHENG EP Registry', item: `https://${config.github.org}.github.io/` },
+    ...breadcrumbs
+      .filter((c) => !String(c.path || '').includes('#'))
+      .map((c, idx) => ({
+        name: idx === 0 && c.path === '/' ? (config.site.shortName || config.site.name) : c.name,
+        item: urlHelpers.abs(c.path),
+      })),
+  ];
+
   const breadcrumbNode = {
     '@type': 'BreadcrumbList',
     '@id': breadcrumbId,
-    itemListElement: breadcrumbs.map((c, idx) => ({
+    itemListElement: cleanSchemaCrumbs.map((c, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       name: c.name,
-      item: urlHelpers.abs(c.path),
+      item: c.item,
     })),
   };
 
@@ -2306,7 +2312,7 @@ async function build() {
   const homeMediaPreviewHtml = buildMediaGalleryHtml(config, urlHelpers, { featuredOnly: true });
   const diagramRibUrl = urlHelpers.rel('/assets/diagrams/dvs2205-pickling-tank-rib-section.svg');
   const diagramHoodUrl = urlHelpers.rel('/assets/diagrams/rim-exhaust-push-pull-hood.svg');
-  const ogImageUrl = urlHelpers.abs(config.seo?.ogImage || '/assets/media/fat-hydrostatic-leak-test-yard.webp');
+  const ogImageUrl = urlHelpers.abs(config.seo?.ogImage || '/assets/media/og-card.jpg');
   const rssUrl = urlHelpers.abs('/feed.xml');
   const llmsTxtAbsUrl = urlHelpers.abs('/llms.txt');
   const titleSuffix = String(config.site.titleSuffix || `| ${config.site.shortName}`).trim();
@@ -2560,6 +2566,13 @@ async function build() {
         headline: a.title,
         alternativeHeadline: a.subtitle || undefined,
         description: a.description || a.directAnswer,
+        image: {
+          '@type': 'ImageObject',
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          caption: a.title,
+        },
         articleSection: a.category,
         datePublished: a.datePublished,
         dateModified: a.dateModified,
@@ -2588,10 +2601,11 @@ async function build() {
         ? a.diagram
         : `/assets/diagrams/${a.diagram}`
       : '';
+    const diagramHeight = diagramRelPath.includes('rim-exhaust') ? 580 : 610;
     const relatedDiagramHtml = diagramRelPath
       ? `<figure class="din-figure article-din-figure"><div class="din-figure-canvas"><img src="${escapeHtml(
           urlHelpers.rel(diagramRelPath)
-        )}" alt="${escapeHtml(a.diagramCaption || a.title)}" decoding="async"></div><figcaption class="din-figure-caption"><span>${escapeHtml(
+        )}" alt="${escapeHtml(a.diagramCaption || a.title)}" width="960" height="${diagramHeight}" loading="lazy" decoding="async"></div><figcaption class="din-figure-caption"><span>${escapeHtml(
           a.diagramCaption || a.title
         )}</span><a class="din-figure-link" href="${escapeHtml(urlHelpers.rel(diagramRelPath))}">Open SVG &nearr;</a></figcaption></figure>`
       : '';
