@@ -1492,6 +1492,20 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
     ],
   };
 
+  const logoObject = {
+    '@type': 'ImageObject',
+    url: `${siteUrl}/assets/media/xicheng-logo.webp`,
+    width: 250,
+    height: 250,
+  };
+
+  const orgImageObject = {
+    '@type': 'ImageObject',
+    url: `${siteUrl}/assets/media/og-card.jpg`,
+    width: 1200,
+    height: 630,
+  };
+
   // STRICT ANTI-PBN:
   // Organization.url = https://pickling-tank.com; parentOrganization.url = https://plastic-xc.com;
   // sameAs holds ONLY GitHub org/repo URLs (NEVER any of the 4 XICHENG commercial domains).
@@ -1505,12 +1519,8 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
       'XICHENG EP Tank Engineering is the dedicated industrial thermoplastic pickling, galvanizing, electroplating, and chemical storage tank division of XICHENG EP LTD (深圳市熙诚环保科技有限公司, flagship plastic-xc.com, founded 2009). Operating 4 China production bases (Shaoguan, Kunshan, Hai\'an, Mingguang), 30+ domestic subsidiary factories, and 2 Vietnam branches (Bac Giang est. 2023 & Ho Chi Minh City), we deliver 0.2–80 m³ DVS 2205 / EN 12573 tanks, 110% bunds, and ACGIH VS-70 rim-exhaust hoods with 11 live certifications, 25 kV spark + 24h hydrostatic FAT, MOQ 1 Set, and 15–30 working-day lead time.',
     foundingDate: parent.established || '2009',
     url: ensureHttpsUrl(config.publisher.url, 'https://pickling-tank.com'),
-    logo: {
-      '@type': 'ImageObject',
-      url: `${siteUrl}/assets/media/xicheng-logo.webp`,
-      width: 250,
-      height: 250,
-    },
+    logo: logoObject,
+    image: orgImageObject,
     email: config.publisher.email,
     telephone: config.publisher.telephone,
     address: postalAddress,
@@ -1568,6 +1578,8 @@ function buildBaseGraphNodes(config, urlHelpers, canonicalUrl, breadcrumbs) {
         'Direct OEM manufacturer founded in 2009 producing 20 categories (~90 SKUs) of industrial thermoplastic wet scrubbers, VOC activated carbon systems, PP-H/PVDF pickling and chemical storage tanks, laboratory fume hoods, PP/FRP fans, sheets, ducts, dampers, and fittings across 4 China production bases, 30+ domestic factories, and 2 Vietnam branches (2,600+ systems delivered across 60+ countries).',
       url: ensureHttpsUrl(parent.url, 'https://plastic-xc.com'),
       foundingDate: parent.established || '2009',
+      logo: logoObject,
+      image: orgImageObject,
       email: config.publisher.email,
       telephone: config.publisher.telephone,
       address: postalAddress,
@@ -1712,10 +1724,26 @@ function buildImageObjectNodes(config, urlHelpers, orgId, { featuredOnly = false
   });
 }
 
+function normalizeJsonLdDates(value) {
+  if (Array.isArray(value)) return value.map(normalizeJsonLdDates);
+  if (value && typeof value === 'object') {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      if ((k === 'datePublished' || k === 'dateModified') && typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+        out[k] = `${v}T00:00:00Z`;
+      } else {
+        out[k] = normalizeJsonLdDates(v);
+      }
+    }
+    return out;
+  }
+  return value;
+}
+
 function wrapJsonLdScript(graphNodes) {
   return `<script type="application/ld+json">\n${safeJsonForHtmlScript({
     '@context': 'https://schema.org',
-    '@graph': graphNodes,
+    '@graph': normalizeJsonLdDates(graphNodes),
   })}\n</script>`;
 }
 

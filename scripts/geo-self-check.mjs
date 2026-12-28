@@ -551,10 +551,28 @@ async function main() {
           failures.push(`[JSON-LD — GSC Product Guard] dist/${htmlFile.relPath} emits bare @type:Product.`);
         }
         const graphNodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        const isoTzRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
         for (const gn of graphNodes) {
-          if (gn['@type'] === 'TechArticle' && !gn.image) {
-            htmlMetaErrors++;
-            failures.push(`[JSON-LD] dist/${htmlFile.relPath} TechArticle missing image.`);
+          if (gn['@type'] === 'TechArticle') {
+            if (!gn.image) {
+              htmlMetaErrors++;
+              failures.push(`[JSON-LD] dist/${htmlFile.relPath} TechArticle missing image.`);
+            }
+            if (!isoTzRe.test(String(gn.datePublished || '')) || !isoTzRe.test(String(gn.dateModified || ''))) {
+              htmlMetaErrors++;
+              failures.push(`[JSON-LD] dist/${htmlFile.relPath} TechArticle datePublished/dateModified missing ISO-8601 timezone offset.`);
+            }
+          }
+          const types = Array.isArray(gn['@type']) ? gn['@type'] : [gn['@type']];
+          if (types.includes('Manufacturer')) {
+            if (!gn.image) {
+              htmlMetaErrors++;
+              failures.push(`[JSON-LD] dist/${htmlFile.relPath} Manufacturer missing image property.`);
+            }
+            if (gn.parentOrganization && !gn.parentOrganization.image) {
+              htmlMetaErrors++;
+              failures.push(`[JSON-LD] dist/${htmlFile.relPath} parentOrganization Manufacturer missing image property.`);
+            }
           }
           if (gn['@type'] === 'BreadcrumbList') {
             const items = gn.itemListElement || [];
