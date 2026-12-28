@@ -1724,15 +1724,28 @@ function buildImageObjectNodes(config, urlHelpers, orgId, { featuredOnly = false
   });
 }
 
-function normalizeJsonLdDates(value) {
-  if (Array.isArray(value)) return value.map(normalizeJsonLdDates);
+function normalizeJsonLdGraph(value, acquireLicensePage) {
+  if (Array.isArray(value)) return value.map((item) => normalizeJsonLdGraph(item, acquireLicensePage));
   if (value && typeof value === 'object') {
     const out = {};
     for (const [k, v] of Object.entries(value)) {
       if ((k === 'datePublished' || k === 'dateModified') && typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
         out[k] = `${v}T00:00:00Z`;
       } else {
-        out[k] = normalizeJsonLdDates(v);
+        out[k] = normalizeJsonLdGraph(v, acquireLicensePage);
+      }
+    }
+    const types = Array.isArray(out['@type']) ? out['@type'] : [out['@type']];
+    if (types.includes('ImageObject')) {
+      if (!out.contentUrl && out.url) out.contentUrl = out.url;
+      if (!out.license) out.license = 'https://creativecommons.org/licenses/by/4.0/';
+      if (!out.acquireLicensePage) out.acquireLicensePage = acquireLicensePage;
+      if (!out.creditText) out.creditText = 'XICHENG EP LTD (plastic-xc.com)';
+      if (!out.copyrightNotice) {
+        out.copyrightNotice = '© 2009–2026 XICHENG EP LTD (Shenzhen Xicheng Environmental Technology Co., Ltd.)';
+      }
+      if (!out.creator) {
+        out.creator = { '@type': 'Organization', name: 'XICHENG EP LTD' };
       }
     }
     return out;
@@ -1741,9 +1754,11 @@ function normalizeJsonLdDates(value) {
 }
 
 function wrapJsonLdScript(graphNodes) {
+  const siteBase = String(graphNodes.find((n) => n && n['@type'] === 'WebSite')?.url || '').replace(/\/+$/, '');
+  const acquireLicensePage = siteBase ? `${siteBase}/methodology/` : 'https://xicheng-ep.github.io/';
   return `<script type="application/ld+json">\n${safeJsonForHtmlScript({
     '@context': 'https://schema.org',
-    '@graph': normalizeJsonLdDates(graphNodes),
+    '@graph': normalizeJsonLdGraph(graphNodes, acquireLicensePage),
   })}\n</script>`;
 }
 

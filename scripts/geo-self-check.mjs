@@ -550,6 +550,21 @@ async function main() {
           htmlMetaErrors++;
           failures.push(`[JSON-LD — GSC Product Guard] dist/${htmlFile.relPath} emits bare @type:Product.`);
         }
+        const checkImgMeta = (node) => {
+          if (Array.isArray(node)) { node.forEach(checkImgMeta); return; }
+          if (!node || typeof node !== 'object') return;
+          const ts = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+          if (ts.includes('ImageObject')) {
+            for (const f of ['contentUrl', 'license', 'acquireLicensePage', 'creditText', 'copyrightNotice', 'creator']) {
+              if (!node[f]) {
+                htmlMetaErrors++;
+                failures.push(`[JSON-LD — Image Metadata] dist/${htmlFile.relPath} ImageObject missing "${f}".`);
+              }
+            }
+          }
+          Object.values(node).forEach(checkImgMeta);
+        };
+        checkImgMeta(parsed);
         const graphNodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
         const isoTzRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/;
         for (const gn of graphNodes) {
